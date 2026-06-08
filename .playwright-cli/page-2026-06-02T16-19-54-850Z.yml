@@ -1,0 +1,716 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - link "Dashboard" [ref=e4] [cursor=pointer]:
+        - /url: index.html
+        - img [ref=e5]
+        - text: Dashboard
+      - generic [ref=e8]: AIG Life Q4 2024 Rates
+      - generic [ref=e11]: Review
+      - generic [ref=e13]: EXL
+    - generic [ref=e14]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: SM
+            - generic [ref=e20]: Here are the rate files for AIG Life Q4 2024.
+          - generic [ref=e21]:
+            - generic [ref=e22]:
+              - generic [ref=e23]: PDF
+              - text: AIG_LifeQ4_2024_RateManual.pdf
+            - generic [ref=e24]:
+              - generic [ref=e25]: XLS
+              - text: AIG_SupplementalRates_v3.xlsx
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - generic [ref=e29]: PDF
+              - text: AIG_LifeQ4_2024_RateManual.pdf
+            - generic [ref=e30]:
+              - generic [ref=e31]: Pages
+              - generic [ref=e32]: "42"
+              - generic [ref=e33]: Tables found
+              - generic [ref=e34]: "3"
+            - paragraph [ref=e35]: Tables found
+            - generic [ref=e36]:
+              - generic [ref=e37]:
+                - strong [ref=e38]: Table 1
+                - text: · p12 · 180r × 6c
+                - generic [ref=e39]: AGE · GENDER · FACE_BAND · SMOKER_STATUS · RATE_VALUE · RATE_TABLE_ID
+              - generic [ref=e40]:
+                - strong [ref=e41]: Table 2
+                - text: · p14 · 67r × 5c
+                - generic [ref=e42]: AGE · RTG_CLS · FACE_BAND · RATE_VALUE · RATE_TABLE_ID
+              - generic [ref=e43]:
+                - strong [ref=e44]: Table 3
+                - text: · p18 · 24r × 4c
+                - generic [ref=e45]: BAND_LOW · BAND_HIGH · FLAT_EXTRA · NOTES
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - generic [ref=e48]: XLS
+              - text: AIG_SupplementalRates_v3.xlsx
+            - generic [ref=e49]:
+              - generic [ref=e50]: Sheets
+              - generic [ref=e51]: "3"
+              - generic [ref=e52]: Tables found
+              - generic [ref=e53]: "2"
+            - paragraph [ref=e54]: Sheets found
+            - generic [ref=e55]:
+              - generic [ref=e56]: COI_Rates
+              - generic [ref=e57]: Rider_Rates
+              - generic [ref=e58]: Lookup_Tables
+            - paragraph [ref=e59]: Tables found
+            - generic [ref=e60]:
+              - generic [ref=e61]:
+                - strong [ref=e62]: Table 1
+                - text: · COI_Rates · 120r × 7c
+                - generic [ref=e63]: INSURED_AGE · INSURED_SEX · SMOKER_STATUS · FACE_BAND · COI_RATE · EFF_DATE · EXP_DATE
+              - generic [ref=e64]:
+                - strong [ref=e65]: Table 2
+                - text: · Rider_Rates · 48r × 5c
+                - generic [ref=e66]: AGE · RIDER_TYPE · GENDER · RATE · NOTES
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - img [ref=e70]
+            - generic [ref=e72]:
+              - text: "Documents are ready. What would you like to extract? For example:"
+              - emphasis [ref=e73]: "'Get COI rates from Table 1'"
+              - text: or
+              - emphasis [ref=e74]: "'Extract all mortality rates'"
+              - text: .
+          - button "Copy" [ref=e76] [cursor=pointer]:
+            - img [ref=e77]
+            - text: Copy
+        - generic [ref=e81]:
+          - generic [ref=e82]: SM
+          - generic [ref=e83]: Get COI rates from Table 1.
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - img [ref=e87]
+            - generic [ref=e89]: Got it — building an extraction plan for Table 1. I have a few questions before I proceed.
+          - button "Copy" [ref=e91] [cursor=pointer]:
+            - img [ref=e92]
+            - text: Copy
+        - generic [ref=e96] [cursor=pointer]:
+          - img [ref=e97]
+          - generic [ref=e99]: Clarification needed
+          - generic [ref=e100]: Table 1 · p12
+          - img [ref=e147]
+        - generic [ref=e149]:
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - img [ref=e163]
+              - generic [ref=e165]: Almost there — one more thing before I can finalize the plan.
+            - button "Copy" [ref=e167] [cursor=pointer]:
+              - img [ref=e168]
+              - text: Copy
+          - generic [ref=e172] [cursor=pointer]:
+            - img [ref=e173]
+            - generic [ref=e175]: Clarification needed
+            - generic [ref=e176]: Table 2 · Flat Extra
+            - img [ref=e177]
+          - generic [ref=e192]:
+            - generic [ref=e193]:
+              - img [ref=e195]
+              - generic [ref=e197]:
+                - text: Plan ready —
+                - strong [ref=e198]: 2 tables
+                - text: identified, all column mappings resolved. Review and confirm when ready.
+            - generic [ref=e199]:
+              - button "Copy" [ref=e200] [cursor=pointer]:
+                - img [ref=e201]
+                - text: Copy
+              - button [ref=e204] [cursor=pointer]:
+                - img [ref=e205]
+              - button [ref=e207] [cursor=pointer]:
+                - img [ref=e208]
+              - button "Retry" [ref=e210] [cursor=pointer]:
+                - img [ref=e211]
+                - text: Retry
+          - generic [ref=e214]:
+            - generic [ref=e215]:
+              - generic [ref=e216]:
+                - heading "Extraction Plan" [level=2] [ref=e217]
+                - paragraph [ref=e218]: AIG_LifeQ4_2024_RateManual.pdf · 2 tables matched · all clarifications resolved
+              - button "Toggle plan" [ref=e219] [cursor=pointer]:
+                - img [ref=e220]
+            - generic [ref=e222]:
+              - generic [ref=e223]:
+                - heading "Clarification answers" [level=3] [ref=e224]
+                - list [ref=e225]:
+                  - listitem [ref=e226]:
+                    - text: "RTG_CLS column mapping:"
+                    - strong [ref=e227]: RATING_CLASS
+                  - listitem [ref=e228]:
+                    - text: "Rate category:"
+                    - strong [ref=e229]: PR — Premium Rates
+                  - listitem [ref=e230]:
+                    - text: "Policy scope:"
+                    - strong [ref=e231]: Individual
+                  - listitem [ref=e232]:
+                    - text: "Flat extra unit:"
+                    - strong [ref=e233]: Per mille (‰)
+                  - listitem [ref=e234]:
+                    - text: "Maximum flat extra duration:"
+                    - strong [ref=e235]: 5 years
+              - generic [ref=e236]:
+                - heading "Tables to extract" [level=3] [ref=e237]
+                - list [ref=e238]:
+                  - listitem [ref=e239]:
+                    - paragraph [ref=e240]: T001 — Mortality / COI (High confidence · 94%)
+                    - paragraph [ref=e241]: AIG_LifeQ4_2024_RateManual.pdf · p12 · Table 1
+                    - list [ref=e242]:
+                      - listitem [ref=e243]:
+                        - code [ref=e244]: AGE
+                        - text: →
+                        - code [ref=e245]: INSURED_AGE
+                      - listitem [ref=e246]:
+                        - code [ref=e247]: GENDER
+                        - text: →
+                        - code [ref=e248]: INSURED_SEX
+                      - listitem [ref=e249]:
+                        - code [ref=e250]: FACE_BAND
+                        - text: →
+                        - code [ref=e251]: FACE_AMOUNT_BAND
+                      - listitem [ref=e252]:
+                        - code [ref=e253]: SMOKER_STATUS
+                        - text: →
+                        - code [ref=e254]: SMOKER_STATUS
+                      - listitem [ref=e255]:
+                        - code [ref=e256]: RATE_VALUE
+                        - text: →
+                        - code [ref=e257]: RATE
+                  - listitem [ref=e258]:
+                    - paragraph [ref=e259]: T002 — Flat Extra (Medium confidence · 71%)
+                    - paragraph [ref=e260]: AIG_LifeQ4_2024_RateManual.pdf · p14 · Table 2
+                    - list [ref=e261]:
+                      - listitem [ref=e262]:
+                        - code [ref=e263]: AGE
+                        - text: →
+                        - code [ref=e264]: INSURED_AGE
+                      - listitem [ref=e265]:
+                        - code [ref=e266]: RTG_CLS
+                        - text: →
+                        - code [ref=e267]: RATING_CLASS
+                      - listitem [ref=e268]:
+                        - code [ref=e269]: FACE_BAND
+                        - text: →
+                        - code [ref=e270]: FACE_AMOUNT_BAND
+                      - listitem [ref=e271]:
+                        - code [ref=e272]: FLAT_EXTRA
+                        - text: →
+                        - code [ref=e273]: FLAT_EXTRA_RATE
+                      - listitem [ref=e274]:
+                        - code [ref=e275]: RATE_VALUE
+                        - text: →
+                        - code [ref=e276]: RATE
+            - generic [ref=e277]:
+              - generic [ref=e278]: Need changes? Send a correction via chat, then confirm.
+              - generic [ref=e279]:
+                - generic [ref=e280]:
+                  - img [ref=e281]
+                  - text: Plan confirmed
+                - button "Confirmed":
+                  - img
+                  - text: Confirmed
+          - generic [ref=e283]:
+            - generic [ref=e284]:
+              - img [ref=e286]
+              - generic [ref=e288]: Plan confirmed — starting extraction on T001 and T002 in parallel.
+            - button "Copy" [ref=e290] [cursor=pointer]:
+              - img [ref=e291]
+              - text: Copy
+          - button "TOOL extract_rates 247 rows · 2 tables · 1.4s" [ref=e305] [cursor=pointer]:
+            - generic [ref=e306]:
+              - img [ref=e307]
+              - text: TOOL
+            - generic [ref=e310]: extract_rates
+            - generic [ref=e311]: 247 rows · 2 tables · 1.4s
+            - img [ref=e312]
+          - generic [ref=e314]:
+            - generic [ref=e315]:
+              - img [ref=e317]
+              - generic [ref=e319]:
+                - text: Extraction complete —
+                - strong [ref=e320]: 247 rows
+                - text: across 2 tables. Review the results below and approve to export, or reject with feedback to re-extract.
+            - button "Copy" [ref=e322] [cursor=pointer]:
+              - img [ref=e323]
+              - text: Copy
+          - generic [ref=e326]:
+            - generic [ref=e327]:
+              - generic [ref=e328]:
+                - paragraph [ref=e329]: Extracted Rates
+                - paragraph [ref=e330]: AIG Life Q4 2024 · 2 tables · 247 rows · review before export
+              - generic [ref=e331]:
+                - generic [ref=e332]: Pending Review
+                - button "Full screen" [ref=e333] [cursor=pointer]:
+                  - img [ref=e334]
+            - generic [ref=e336]:
+              - button "T001 — Mortality / COI 180" [ref=e337] [cursor=pointer]
+              - button "T002 — Flat Extra 67" [ref=e338] [cursor=pointer]
+            - generic [ref=e339]:
+              - table [ref=e341]:
+                - rowgroup [ref=e342]:
+                  - row "INSURED_AGE INSURED_SEX FACE_AMOUNT_BAND SMOKER_STATUS RATE" [ref=e343]:
+                    - columnheader "INSURED_AGE" [ref=e344]
+                    - columnheader "INSURED_SEX" [ref=e345]
+                    - columnheader "FACE_AMOUNT_BAND" [ref=e346]
+                    - columnheader "SMOKER_STATUS" [ref=e347]
+                    - columnheader "RATE" [ref=e348]
+                - rowgroup [ref=e349]:
+                  - row "25 M 0–249,999 NS 0.82" [ref=e350]:
+                    - cell "25" [ref=e351]
+                    - cell "M" [ref=e352]
+                    - cell "0–249,999" [ref=e353]
+                    - cell "NS" [ref=e354]
+                    - cell "0.82" [ref=e355]
+                  - row "25 M 250,000–499,999 NS 0.79" [ref=e356]:
+                    - cell "25" [ref=e357]
+                    - cell "M" [ref=e358]
+                    - cell "250,000–499,999" [ref=e359]
+                    - cell "NS" [ref=e360]
+                    - cell "0.79" [ref=e361]
+                  - row "25 F 0–249,999 NS 0.61" [ref=e362]:
+                    - cell "25" [ref=e363]
+                    - cell "F" [ref=e364]
+                    - cell "0–249,999" [ref=e365]
+                    - cell "NS" [ref=e366]
+                    - cell "0.61" [ref=e367]
+                  - row "25 F 250,000–499,999 NS 0.58" [ref=e368]:
+                    - cell "25" [ref=e369]
+                    - cell "F" [ref=e370]
+                    - cell "250,000–499,999" [ref=e371]
+                    - cell "NS" [ref=e372]
+                    - cell "0.58" [ref=e373]
+                  - row "30 M 0–249,999 NS 1.04" [ref=e374]:
+                    - cell "30" [ref=e375]
+                    - cell "M" [ref=e376]
+                    - cell "0–249,999" [ref=e377]
+                    - cell "NS" [ref=e378]
+                    - cell "1.04" [ref=e379]
+                  - row "30 M 250,000–499,999 NS 0.99" [ref=e380]:
+                    - cell "30" [ref=e381]
+                    - cell "M" [ref=e382]
+                    - cell "250,000–499,999" [ref=e383]
+                    - cell "NS" [ref=e384]
+                    - cell "0.99" [ref=e385]
+                  - row "30 F 0–249,999 NS 0.77" [ref=e386]:
+                    - cell "30" [ref=e387]
+                    - cell "F" [ref=e388]
+                    - cell "0–249,999" [ref=e389]
+                    - cell "NS" [ref=e390]
+                    - cell "0.77" [ref=e391]
+                  - row "35 M 0–249,999 NS 1.52" [ref=e392]:
+                    - cell "35" [ref=e393]
+                    - cell "M" [ref=e394]
+                    - cell "0–249,999" [ref=e395]
+                    - cell "NS" [ref=e396]
+                    - cell "1.52" [ref=e397]
+                  - row "35 M 0–249,999 SM 3.21" [ref=e398]:
+                    - cell "35" [ref=e399]
+                    - cell "M" [ref=e400]
+                    - cell "0–249,999" [ref=e401]
+                    - cell "SM" [ref=e402]
+                    - cell "3.21" [ref=e403]
+                  - row "35 F 0–249,999 NS 1.08" [ref=e404]:
+                    - cell "35" [ref=e405]
+                    - cell "F" [ref=e406]
+                    - cell "0–249,999" [ref=e407]
+                    - cell "NS" [ref=e408]
+                    - cell "1.08" [ref=e409]
+                  - row "40 M 0–249,999 NS 2.38" [ref=e410]:
+                    - cell "40" [ref=e411]
+                    - cell "M" [ref=e412]
+                    - cell "0–249,999" [ref=e413]
+                    - cell "NS" [ref=e414]
+                    - cell "2.38" [ref=e415]
+                  - row "40 M 0–249,999 SM 5.07" [ref=e416]:
+                    - cell "40" [ref=e417]
+                    - cell "M" [ref=e418]
+                    - cell "0–249,999" [ref=e419]
+                    - cell "SM" [ref=e420]
+                    - cell "5.07" [ref=e421]
+                  - row "40 F 0–249,999 NS 1.61" [ref=e422]:
+                    - cell "40" [ref=e423]
+                    - cell "F" [ref=e424]
+                    - cell "0–249,999" [ref=e425]
+                    - cell "NS" [ref=e426]
+                    - cell "1.61" [ref=e427]
+                  - row "45 M 0–249,999 NS 3.91" [ref=e428]:
+                    - cell "45" [ref=e429]
+                    - cell "M" [ref=e430]
+                    - cell "0–249,999" [ref=e431]
+                    - cell "NS" [ref=e432]
+                    - cell "3.91" [ref=e433]
+                  - row "45 F 0–249,999 NS 2.44" [ref=e434]:
+                    - cell "45" [ref=e435]
+                    - cell "F" [ref=e436]
+                    - cell "0–249,999" [ref=e437]
+                    - cell "NS" [ref=e438]
+                    - cell "2.44" [ref=e439]
+              - generic [ref=e440]: Showing 15 of 180 rows · 5 columns extracted
+            - generic [ref=e441]:
+              - generic [ref=e442]: Review the extracted values — approve to export as CSV or reject to correct.
+              - generic [ref=e443]:
+                - button "Reject" [ref=e444] [cursor=pointer]:
+                  - img [ref=e445]
+                  - text: Reject
+                - button "Approve & Export" [ref=e447] [cursor=pointer]:
+                  - img [ref=e448]
+                  - text: Approve & Export
+          - generic [ref=e589]:
+            - generic [ref=e590]:
+              - img [ref=e592]
+              - generic [ref=e594]: Almost there — one more thing before I can finalize the plan.
+            - button "Copy" [ref=e596] [cursor=pointer]:
+              - img [ref=e597]
+              - text: Copy
+          - generic [ref=e600]:
+            - generic [ref=e601]:
+              - img [ref=e602]
+              - generic [ref=e604]: Clarification needed
+              - generic [ref=e605]: Table 2 · Flat Extra
+            - generic [ref=e606]:
+              - paragraph [ref=e607]: Should flat extra amounts be extracted per mille or as a percentage?
+              - paragraph [ref=e608]: Affects how RATE_VALUE is scaled in the output.
+              - generic [ref=e609]:
+                - button "Per mille (‰)" [ref=e610] [cursor=pointer]
+                - button "Percentage (%)" [ref=e611] [cursor=pointer]
+            - generic [ref=e612]:
+              - paragraph [ref=e613]: What is the maximum flat extra duration (years)?
+              - paragraph [ref=e614]: Leave blank if not applicable.
+              - textbox "e.g. 5 or N/A" [ref=e615]
+            - generic [ref=e616]:
+              - button "Skip — use defaults" [ref=e617] [cursor=pointer]
+              - button "Submit answers" [ref=e618] [cursor=pointer]:
+                - img [ref=e619]
+                - text: Submit answers
+          - generic [ref=e632]:
+            - generic [ref=e633]:
+              - img [ref=e635]
+              - generic [ref=e637]:
+                - text: Plan ready —
+                - strong [ref=e638]: 2 tables
+                - text: identified, all column mappings resolved. Review and confirm when ready.
+            - generic [ref=e639]:
+              - button "Copy" [ref=e640] [cursor=pointer]:
+                - img [ref=e641]
+                - text: Copy
+              - button [ref=e644] [cursor=pointer]:
+                - img [ref=e645]
+              - button [ref=e647] [cursor=pointer]:
+                - img [ref=e648]
+              - button "Retry" [ref=e650] [cursor=pointer]:
+                - img [ref=e651]
+                - text: Retry
+          - generic [ref=e654]:
+            - generic [ref=e655]:
+              - generic [ref=e656]:
+                - heading "Extraction Plan" [level=2] [ref=e657]
+                - paragraph [ref=e658]: AIG_LifeQ4_2024_RateManual.pdf · 2 tables matched · all clarifications resolved
+              - button "Toggle plan" [ref=e659] [cursor=pointer]:
+                - img [ref=e660]
+            - generic [ref=e662]:
+              - generic [ref=e663]:
+                - heading "Clarification answers" [level=3] [ref=e664]
+                - list [ref=e665]:
+                  - listitem [ref=e666]:
+                    - text: "RTG_CLS column mapping:"
+                    - strong [ref=e667]: RATING_CLASS
+                  - listitem [ref=e668]:
+                    - text: "Rate category:"
+                    - strong [ref=e669]: PR — Premium Rates
+                  - listitem [ref=e670]:
+                    - text: "Policy scope:"
+                    - strong [ref=e671]: Individual
+                  - listitem [ref=e672]:
+                    - text: "Flat extra unit:"
+                    - strong [ref=e673]: Per mille (‰)
+                  - listitem [ref=e674]:
+                    - text: "Maximum flat extra duration:"
+                    - strong [ref=e675]: 5 years
+              - generic [ref=e676]:
+                - heading "Tables to extract" [level=3] [ref=e677]
+                - list [ref=e678]:
+                  - listitem [ref=e679]:
+                    - paragraph [ref=e680]: T001 — Mortality / COI (High confidence · 94%)
+                    - paragraph [ref=e681]: AIG_LifeQ4_2024_RateManual.pdf · p12 · Table 1
+                    - list [ref=e682]:
+                      - listitem [ref=e683]:
+                        - code [ref=e684]: AGE
+                        - text: →
+                        - code [ref=e685]: INSURED_AGE
+                      - listitem [ref=e686]:
+                        - code [ref=e687]: GENDER
+                        - text: →
+                        - code [ref=e688]: INSURED_SEX
+                      - listitem [ref=e689]:
+                        - code [ref=e690]: FACE_BAND
+                        - text: →
+                        - code [ref=e691]: FACE_AMOUNT_BAND
+                      - listitem [ref=e692]:
+                        - code [ref=e693]: SMOKER_STATUS
+                        - text: →
+                        - code [ref=e694]: SMOKER_STATUS
+                      - listitem [ref=e695]:
+                        - code [ref=e696]: RATE_VALUE
+                        - text: →
+                        - code [ref=e697]: RATE
+                  - listitem [ref=e698]:
+                    - paragraph [ref=e699]: T002 — Flat Extra (Medium confidence · 71%)
+                    - paragraph [ref=e700]: AIG_LifeQ4_2024_RateManual.pdf · p14 · Table 2
+                    - list [ref=e701]:
+                      - listitem [ref=e702]:
+                        - code [ref=e703]: AGE
+                        - text: →
+                        - code [ref=e704]: INSURED_AGE
+                      - listitem [ref=e705]:
+                        - code [ref=e706]: RTG_CLS
+                        - text: →
+                        - code [ref=e707]: RATING_CLASS
+                      - listitem [ref=e708]:
+                        - code [ref=e709]: FACE_BAND
+                        - text: →
+                        - code [ref=e710]: FACE_AMOUNT_BAND
+                      - listitem [ref=e711]:
+                        - code [ref=e712]: FLAT_EXTRA
+                        - text: →
+                        - code [ref=e713]: FLAT_EXTRA_RATE
+                      - listitem [ref=e714]:
+                        - code [ref=e715]: RATE_VALUE
+                        - text: →
+                        - code [ref=e716]: RATE
+            - generic [ref=e717]:
+              - generic [ref=e718]: Need changes? Send a correction via chat, then confirm.
+              - button "Confirm & Extract" [ref=e720] [cursor=pointer]:
+                - img [ref=e721]
+                - text: Confirm & Extract
+          - generic [ref=e724]:
+            - generic [ref=e725]:
+              - img [ref=e727]
+              - generic [ref=e729]: Plan confirmed — starting extraction on T001 and T002 in parallel.
+            - button "Copy" [ref=e731] [cursor=pointer]:
+              - img [ref=e732]
+              - text: Copy
+          - button "TOOL extract_rates 247 rows · 2 tables · 1.4s" [ref=e746] [cursor=pointer]:
+            - generic [ref=e747]:
+              - img [ref=e748]
+              - text: TOOL
+            - generic [ref=e751]: extract_rates
+            - generic [ref=e752]: 247 rows · 2 tables · 1.4s
+            - img [ref=e753]
+          - generic [ref=e755]:
+            - generic [ref=e756]:
+              - img [ref=e758]
+              - generic [ref=e760]:
+                - text: Extraction complete —
+                - strong [ref=e761]: 247 rows
+                - text: across 2 tables. Review the results below and approve to export, or reject with feedback to re-extract.
+            - button "Copy" [ref=e763] [cursor=pointer]:
+              - img [ref=e764]
+              - text: Copy
+          - generic [ref=e767]:
+            - generic [ref=e768]:
+              - generic [ref=e769]:
+                - paragraph [ref=e770]: Extracted Rates
+                - paragraph [ref=e771]: AIG Life Q4 2024 · 2 tables · 247 rows · review before export
+              - generic [ref=e772]:
+                - generic [ref=e773]: Pending Review
+                - button "Full screen" [ref=e774] [cursor=pointer]:
+                  - img [ref=e775]
+            - generic [ref=e777]:
+              - button "T001 — Mortality / COI 180" [ref=e778] [cursor=pointer]
+              - button "T002 — Flat Extra 67" [ref=e779] [cursor=pointer]
+            - generic [ref=e780]:
+              - table [ref=e782]:
+                - rowgroup [ref=e783]:
+                  - row "INSURED_AGE INSURED_SEX FACE_AMOUNT_BAND SMOKER_STATUS RATE" [ref=e784]:
+                    - columnheader "INSURED_AGE" [ref=e785]
+                    - columnheader "INSURED_SEX" [ref=e786]
+                    - columnheader "FACE_AMOUNT_BAND" [ref=e787]
+                    - columnheader "SMOKER_STATUS" [ref=e788]
+                    - columnheader "RATE" [ref=e789]
+                - rowgroup [ref=e790]:
+                  - row "25 M 0–249,999 NS 0.82" [ref=e791]:
+                    - cell "25" [ref=e792]
+                    - cell "M" [ref=e793]
+                    - cell "0–249,999" [ref=e794]
+                    - cell "NS" [ref=e795]
+                    - cell "0.82" [ref=e796]
+                  - row "25 M 250,000–499,999 NS 0.79" [ref=e797]:
+                    - cell "25" [ref=e798]
+                    - cell "M" [ref=e799]
+                    - cell "250,000–499,999" [ref=e800]
+                    - cell "NS" [ref=e801]
+                    - cell "0.79" [ref=e802]
+                  - row "25 F 0–249,999 NS 0.61" [ref=e803]:
+                    - cell "25" [ref=e804]
+                    - cell "F" [ref=e805]
+                    - cell "0–249,999" [ref=e806]
+                    - cell "NS" [ref=e807]
+                    - cell "0.61" [ref=e808]
+                  - row "25 F 250,000–499,999 NS 0.58" [ref=e809]:
+                    - cell "25" [ref=e810]
+                    - cell "F" [ref=e811]
+                    - cell "250,000–499,999" [ref=e812]
+                    - cell "NS" [ref=e813]
+                    - cell "0.58" [ref=e814]
+                  - row "30 M 0–249,999 NS 1.04" [ref=e815]:
+                    - cell "30" [ref=e816]
+                    - cell "M" [ref=e817]
+                    - cell "0–249,999" [ref=e818]
+                    - cell "NS" [ref=e819]
+                    - cell "1.04" [ref=e820]
+                  - row "30 M 250,000–499,999 NS 0.99" [ref=e821]:
+                    - cell "30" [ref=e822]
+                    - cell "M" [ref=e823]
+                    - cell "250,000–499,999" [ref=e824]
+                    - cell "NS" [ref=e825]
+                    - cell "0.99" [ref=e826]
+                  - row "30 F 0–249,999 NS 0.77" [ref=e827]:
+                    - cell "30" [ref=e828]
+                    - cell "F" [ref=e829]
+                    - cell "0–249,999" [ref=e830]
+                    - cell "NS" [ref=e831]
+                    - cell "0.77" [ref=e832]
+                  - row "35 M 0–249,999 NS 1.52" [ref=e833]:
+                    - cell "35" [ref=e834]
+                    - cell "M" [ref=e835]
+                    - cell "0–249,999" [ref=e836]
+                    - cell "NS" [ref=e837]
+                    - cell "1.52" [ref=e838]
+                  - row "35 M 0–249,999 SM 3.21" [ref=e839]:
+                    - cell "35" [ref=e840]
+                    - cell "M" [ref=e841]
+                    - cell "0–249,999" [ref=e842]
+                    - cell "SM" [ref=e843]
+                    - cell "3.21" [ref=e844]
+                  - row "35 F 0–249,999 NS 1.08" [ref=e845]:
+                    - cell "35" [ref=e846]
+                    - cell "F" [ref=e847]
+                    - cell "0–249,999" [ref=e848]
+                    - cell "NS" [ref=e849]
+                    - cell "1.08" [ref=e850]
+                  - row "40 M 0–249,999 NS 2.38" [ref=e851]:
+                    - cell "40" [ref=e852]
+                    - cell "M" [ref=e853]
+                    - cell "0–249,999" [ref=e854]
+                    - cell "NS" [ref=e855]
+                    - cell "2.38" [ref=e856]
+                  - row "40 M 0–249,999 SM 5.07" [ref=e857]:
+                    - cell "40" [ref=e858]
+                    - cell "M" [ref=e859]
+                    - cell "0–249,999" [ref=e860]
+                    - cell "SM" [ref=e861]
+                    - cell "5.07" [ref=e862]
+                  - row "40 F 0–249,999 NS 1.61" [ref=e863]:
+                    - cell "40" [ref=e864]
+                    - cell "F" [ref=e865]
+                    - cell "0–249,999" [ref=e866]
+                    - cell "NS" [ref=e867]
+                    - cell "1.61" [ref=e868]
+                  - row "45 M 0–249,999 NS 3.91" [ref=e869]:
+                    - cell "45" [ref=e870]
+                    - cell "M" [ref=e871]
+                    - cell "0–249,999" [ref=e872]
+                    - cell "NS" [ref=e873]
+                    - cell "3.91" [ref=e874]
+                  - row "45 F 0–249,999 NS 2.44" [ref=e875]:
+                    - cell "45" [ref=e876]
+                    - cell "F" [ref=e877]
+                    - cell "0–249,999" [ref=e878]
+                    - cell "NS" [ref=e879]
+                    - cell "2.44" [ref=e880]
+              - generic [ref=e881]: Showing 15 of 180 rows · 5 columns extracted
+            - generic [ref=e882]:
+              - generic [ref=e883]: Review the extracted values — approve to export as CSV or reject to correct.
+              - generic [ref=e884]:
+                - button "Reject" [ref=e885] [cursor=pointer]:
+                  - img [ref=e886]
+                  - text: Reject
+                - button "Approve & Export" [ref=e888] [cursor=pointer]:
+                  - img [ref=e889]
+                  - text: Approve & Export
+      - generic [ref=e131]:
+        - textbox "Type a message or correction…" [ref=e133]
+        - generic [ref=e134]:
+          - generic [ref=e135]:
+            - generic [ref=e136]:
+              - button "Attach" [ref=e137] [cursor=pointer]:
+                - img [ref=e138]
+                - text: Attach
+              - generic: Add PDF or Excel files
+            - generic [ref=e141]:
+              - combobox [ref=e142] [cursor=pointer]:
+                - option "Claude Sonnet 4.6" [selected]
+                - option "Claude Opus 4.8"
+                - option "Claude Haiku 4.5"
+              - generic: Select model
+          - generic [ref=e143]:
+            - button [disabled] [ref=e144]:
+              - img [ref=e145]
+            - generic: Send message
+  - generic [ref=e451]:
+    - generic [ref=e452]:
+      - generic [ref=e453]: Extracted Rates
+      - generic [ref=e454]: AIG Life Q4 2024 · 2 tables · 247 rows
+      - button "Close" [ref=e455] [cursor=pointer]:
+        - img [ref=e456]
+        - text: Close
+    - generic [ref=e458]:
+      - button "Mortality / COI 180" [ref=e891] [cursor=pointer]
+      - button "Flat Extra 67" [ref=e892] [cursor=pointer]
+    - generic [ref=e461]:
+      - generic [ref=e893]: Filter
+      - combobox "INSURED_AGE" [ref=e894] [cursor=pointer]:
+        - option "(All)" [selected]
+        - option "25"
+        - option "30"
+        - option "35"
+        - option "40"
+        - option "45"
+      - combobox "INSURED_SEX" [ref=e895] [cursor=pointer]:
+        - option "(All)" [selected]
+        - option "F"
+        - option "M"
+      - combobox "FACE_AMOUNT_BAND" [ref=e896] [cursor=pointer]:
+        - option "(All)" [selected]
+        - option "0–249,999"
+        - option "250,000–499,999"
+      - combobox "SMOKER_STATUS" [ref=e897] [cursor=pointer]:
+        - option "(All)"
+        - option "NS"
+        - option "SM" [selected]
+      - generic [ref=e898]:
+        - generic [ref=e899]: RATE
+        - spinbutton [ref=e900]
+        - generic [ref=e901]: –
+        - spinbutton [ref=e902]
+      - generic [ref=e904]: 2 of 180 rows
+      - button "Clear filters" [ref=e905] [cursor=pointer]:
+        - img [ref=e906]
+        - text: Clear filters
+    - generic [ref=e477]:
+      - table [ref=e1007]:
+        - rowgroup [ref=e1008]:
+          - row "INSURED_AGE INSURED_SEX FACE_AMOUNT_BAND SMOKER_STATUS RATE" [ref=e1009]:
+            - columnheader "INSURED_AGE" [ref=e1010]
+            - columnheader "INSURED_SEX" [ref=e1011]
+            - columnheader "FACE_AMOUNT_BAND" [ref=e1012]
+            - columnheader "SMOKER_STATUS" [ref=e1013]
+            - columnheader "RATE" [ref=e1014]
+        - rowgroup [ref=e1015]:
+          - row "35 M 0–249,999 SM 3.21" [ref=e1016]:
+            - cell "35" [ref=e1017]
+            - cell "M" [ref=e1018]
+            - cell "0–249,999" [ref=e1019]
+            - cell "SM" [ref=e1020]
+            - cell "3.21" [ref=e1021]
+          - row "40 M 0–249,999 SM 5.07" [ref=e1022]:
+            - cell "40" [ref=e1023]
+            - cell "M" [ref=e1024]
+            - cell "0–249,999" [ref=e1025]
+            - cell "SM" [ref=e1026]
+            - cell "5.07" [ref=e1027]
+      - generic [ref=e578]: Showing 2 of 180 rows · 5 columns extracted

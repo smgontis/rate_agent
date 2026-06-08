@@ -1,0 +1,145 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - link "Dashboard" [ref=e4] [cursor=pointer]:
+      - /url: index.html
+      - img [ref=e5]
+      - text: Dashboard
+    - generic [ref=e8]: AIG Life Q4 2024 Rates
+    - generic [ref=e11]: Planning
+    - generic [ref=e13]: EXL
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: SM
+          - generic [ref=e19]: Here are the rate files for AIG Life Q4 2024.
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - generic [ref=e22]: PDF
+            - text: AIG_LifeQ4_2024_RateManual.pdf
+          - generic [ref=e23]:
+            - generic [ref=e24]: XLS
+            - text: AIG_SupplementalRates_v3.xlsx
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]: PDF
+            - text: AIG_LifeQ4_2024_RateManual.pdf
+          - generic [ref=e29]:
+            - generic [ref=e30]: Pages
+            - generic [ref=e31]: "42"
+            - generic [ref=e32]: Tables found
+            - generic [ref=e33]: "3"
+          - paragraph [ref=e34]: Tables found
+          - generic [ref=e35]:
+            - generic [ref=e36]:
+              - strong [ref=e37]: Table 1
+              - text: · p12 · 180r × 6c
+              - generic [ref=e38]: AGE · GENDER · FACE_BAND · SMOKER_STATUS · RATE_VALUE · RATE_TABLE_ID
+            - generic [ref=e39]:
+              - strong [ref=e40]: Table 2
+              - text: · p14 · 67r × 5c
+              - generic [ref=e41]: AGE · RTG_CLS · FACE_BAND · RATE_VALUE · RATE_TABLE_ID
+            - generic [ref=e42]:
+              - strong [ref=e43]: Table 3
+              - text: · p18 · 24r × 4c
+              - generic [ref=e44]: BAND_LOW · BAND_HIGH · FLAT_EXTRA · NOTES
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: XLS
+            - text: AIG_SupplementalRates_v3.xlsx
+          - generic [ref=e48]:
+            - generic [ref=e49]: Sheets
+            - generic [ref=e50]: "3"
+            - generic [ref=e51]: Tables found
+            - generic [ref=e52]: "2"
+          - paragraph [ref=e53]: Sheets found
+          - generic [ref=e54]:
+            - generic [ref=e55]: COI_Rates
+            - generic [ref=e56]: Rider_Rates
+            - generic [ref=e57]: Lookup_Tables
+          - paragraph [ref=e58]: Tables found
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - strong [ref=e61]: Table 1
+              - text: · COI_Rates · 120r × 7c
+              - generic [ref=e62]: INSURED_AGE · INSURED_SEX · SMOKER_STATUS · FACE_BAND · COI_RATE · EFF_DATE · EXP_DATE
+            - generic [ref=e63]:
+              - strong [ref=e64]: Table 2
+              - text: · Rider_Rates · 48r × 5c
+              - generic [ref=e65]: AGE · RIDER_TYPE · GENDER · RATE · NOTES
+      - generic [ref=e66]:
+        - generic [ref=e67]:
+          - img [ref=e69]
+          - generic [ref=e71]:
+            - text: "Documents are ready. What would you like to extract? For example:"
+            - emphasis [ref=e72]: "'Get COI rates from Table 1'"
+            - text: or
+            - emphasis [ref=e73]: "'Extract all mortality rates'"
+            - text: .
+        - button "Copy" [ref=e75] [cursor=pointer]:
+          - img [ref=e76]
+          - text: Copy
+      - generic [ref=e80]:
+        - generic [ref=e81]: SM
+        - generic [ref=e82]: Get COI rates from Table 1.
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - img [ref=e86]
+          - generic [ref=e88]: Got it — building an extraction plan for Table 1. I have a few questions before I proceed.
+        - button "Copy" [ref=e90] [cursor=pointer]:
+          - img [ref=e91]
+          - text: Copy
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - img [ref=e96]
+          - generic [ref=e98]: Clarification needed
+          - generic [ref=e99]: Table 1 · p12
+        - generic [ref=e100]:
+          - paragraph [ref=e101]:
+            - text: The column
+            - code [ref=e102]: RTG_CLS
+            - text: was detected in Table 1. Which CIR field should it map to?
+          - paragraph [ref=e103]: "Detected columns: RTG_CLS · AGE · FACE_BAND · RATE_VALUE · RATE_TABLE_ID"
+          - textbox "e.g. RATING_CLASS" [ref=e104]
+        - generic [ref=e105]:
+          - paragraph [ref=e106]: What LifePRO rate category does this table contain?
+          - paragraph [ref=e107]: Used to set the correct extraction schema.
+          - generic [ref=e108]:
+            - button "PR — Premium Rates" [ref=e109] [cursor=pointer]
+            - button "DB — Death Benefits" [ref=e110] [cursor=pointer]
+            - button "DI — Declared Interest" [ref=e111] [cursor=pointer]
+            - button "CV — Cash Values" [ref=e112] [cursor=pointer]
+            - button "Other" [ref=e113] [cursor=pointer]
+        - generic [ref=e114]:
+          - paragraph [ref=e115]: Is this table for individual or group policies?
+          - generic [ref=e116]:
+            - button "Individual" [ref=e117] [cursor=pointer]
+            - button "Group" [ref=e118] [cursor=pointer]
+        - generic [ref=e119]:
+          - paragraph [ref=e120]: Anything else to guide extraction? (optional)
+          - textbox "e.g. exclude rows where RATE_VALUE = 0" [ref=e121]
+        - generic [ref=e122]:
+          - button "Skip — use defaults" [ref=e123] [cursor=pointer]
+          - button "Submit answers" [ref=e124] [cursor=pointer]:
+            - img [ref=e125]
+            - text: Submit answers
+    - generic [ref=e130]:
+      - textbox "Type a message or correction…" [ref=e132]
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - generic [ref=e135]:
+            - button "Attach" [ref=e136] [cursor=pointer]:
+              - img [ref=e137]
+              - text: Attach
+            - generic: Add PDF or Excel files
+          - generic [ref=e140]:
+            - combobox [ref=e141] [cursor=pointer]:
+              - option "Claude Sonnet 4.6" [selected]
+              - option "Claude Opus 4.8"
+              - option "Claude Haiku 4.5"
+            - generic: Select model
+        - generic [ref=e142]:
+          - button [disabled] [ref=e143]:
+            - img [ref=e144]
+          - generic: Send message

@@ -1,0 +1,100 @@
+- generic [ref=e1]:
+  - generic [ref=e119] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e120]:
+      - img [ref=e121]
+    - generic [ref=e125]:
+      - button "Open issues overlay" [ref=e126]:
+        - generic [ref=e127]:
+          - generic [ref=e128]: "0"
+          - generic [ref=e129]: "1"
+        - generic [ref=e130]: Issue
+      - button "Collapse issues badge" [ref=e131]:
+        - img [ref=e132]
+  - alert [ref=e124]
+  - generic [ref=e134]:
+    - complementary [ref=e135]:
+      - generic [ref=e136]:
+        - img [ref=e138]
+        - generic [ref=e140]:
+          - generic [ref=e141]: EXL Service
+          - generic [ref=e142]: Rate Extraction
+      - button "New session" [ref=e144]:
+        - img [ref=e145]
+        - text: New session
+      - navigation [ref=e147]:
+        - link "2024 Annuitization Mortality with Improvement Exported" [ref=e148] [cursor=pointer]:
+          - /url: /session/2bccd702-b9eb-476d-b58c-a92f7185bf1a
+          - generic [ref=e150]:
+            - paragraph [ref=e151]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e152]: Exported
+        - link "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2 Jun 1" [ref=e153] [cursor=pointer]:
+          - /url: /session/83372260-313b-4d53-b856-5feea19a39e0
+          - generic [ref=e155]:
+            - paragraph [ref=e156]: Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2
+            - paragraph [ref=e157]: Jun 1
+        - link "Session Jun 2 Jun 2" [ref=e158] [cursor=pointer]:
+          - /url: /session/f98a8105-f986-4e2e-ad18-d30c6ab98123
+          - generic [ref=e160]:
+            - paragraph [ref=e161]: Session Jun 2
+            - paragraph [ref=e162]: Jun 2
+        - link "HVWL_CV-Rates Jun 2" [ref=e163] [cursor=pointer]:
+          - /url: /session/f3ec4ad0-355a-4a85-9a17-6cb2d5bd78fd
+          - generic [ref=e165]:
+            - paragraph [ref=e166]: HVWL_CV-Rates
+            - paragraph [ref=e167]: Jun 2
+        - link "Session Jun 2 Jun 2" [ref=e168] [cursor=pointer]:
+          - /url: /session/4c6014e6-8465-4c9c-9f83-fc62a4920580
+          - generic [ref=e170]:
+            - paragraph [ref=e171]: Session Jun 2
+            - paragraph [ref=e172]: Jun 2
+        - link "HVWL_CV-Rates Jun 2" [ref=e246] [cursor=pointer]:
+          - /url: /session/83d1e86c-6ab1-4ec4-b76e-26b032e89a13
+          - generic [ref=e175]:
+            - paragraph [ref=e176]: HVWL_CV-Rates
+            - paragraph [ref=e177]: Jun 2
+      - generic [ref=e178]:
+        - link "All sessions" [ref=e179] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e180]
+          - text: All sessions
+        - generic [ref=e182]:
+          - generic [ref=e183]: S
+          - generic [ref=e184]: sm_gontis
+          - button "Sign out" [ref=e185]:
+            - img [ref=e186]
+    - generic [ref=e188]:
+      - banner [ref=e189]:
+        - heading "HVWL_CV-Rates" [level=1] [ref=e247]
+        - generic [ref=e194]:
+          - generic [ref=e198]: Parse
+          - generic [ref=e203]: Plan
+          - generic [ref=e208]: Extract
+          - generic [ref=e213]: Review
+          - generic [ref=e218]: Export
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - generic [ref=e222]:
+            - generic [ref=e272]:
+              - generic [ref=e273]:
+                - img [ref=e275]
+                - generic [ref=e278]: You
+              - generic [ref=e280]:
+                - img [ref=e281]
+                - generic [ref=e283]: HVWL_CV-Rates.xlsx
+              - generic [ref=e284]:
+                - generic [ref=e285]: Extract rates
+                - generic [ref=e287]:
+                  - generic [ref=e288]: XLS
+                  - generic [ref=e289]: HVWL_CV-Rates.xlsx
+            - generic:
+              - generic [ref=e232]:
+                - button [ref=e234] [cursor=pointer]:
+                  - img
+                - textbox "Ask about the extraction, or click + to upload a rate card…" [active] [ref=e257]
+                - button [ref=e270] [cursor=pointer]:
+                  - img
+              - generic: AI can make mistakes. Please verify important information.
+          - generic [ref=e228]:
+            - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e229]
+            - button "Send" [disabled]
+        - generic [ref=e294]: Parsing uploaded documents…

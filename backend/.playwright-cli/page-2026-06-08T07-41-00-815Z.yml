@@ -1,0 +1,67 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e59] [cursor=pointer]:
+    - img [ref=e60]
+  - alert [ref=e63]
+  - generic [ref=e125]:
+    - complementary [ref=e126]:
+      - generic [ref=e127]:
+        - img [ref=e129]
+        - generic [ref=e131]:
+          - generic [ref=e132]: EXL Service
+          - generic [ref=e133]: Rate Extraction
+      - button "New session" [ref=e135]:
+        - img [ref=e136]
+        - text: New session
+      - navigation [ref=e138]:
+        - link "Session Jun 8 Jun 8" [ref=e139] [cursor=pointer]:
+          - /url: /session/ef5d891a-b2ce-4ae6-abec-bf1f02978cdd
+          - generic [ref=e141]:
+            - paragraph [ref=e142]: Session Jun 8
+            - paragraph [ref=e143]: Jun 8
+        - link "2024 Annuitization Mortality with Improvement Jun 8" [ref=e144] [cursor=pointer]:
+          - /url: /session/f57692d7-7c6b-4657-9335-28355c3a6bc2
+          - generic [ref=e146]:
+            - paragraph [ref=e147]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e148]: Jun 8
+      - generic [ref=e149]:
+        - link "All sessions" [ref=e150] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e151]
+          - text: All sessions
+        - generic [ref=e153]:
+          - generic [ref=e154]: S
+          - generic [ref=e155]: sm_gontis
+          - button "Sign out" [ref=e156]:
+            - img [ref=e157]
+    - generic [ref=e159]:
+      - banner [ref=e160]:
+        - heading "Session Jun 8" [level=1] [ref=e163]
+        - generic [ref=e165]:
+          - generic [ref=e169]: Parse
+          - generic [ref=e174]: Plan
+          - generic [ref=e179]: Extract
+          - generic [ref=e184]: Review
+          - generic [ref=e189]: Export
+      - generic [ref=e192]:
+        - generic:
+          - generic:
+            - img
+          - generic:
+            - paragraph: Upload a rate card to get started
+            - paragraph:
+              - text: Click
+              - strong: +
+              - text: to attach a PDF or Excel file, or type a question below
+        - generic [ref=e202]:
+          - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e204]
+          - generic [ref=e205]:
+            - generic [ref=e206]:
+              - button [ref=e207] [cursor=pointer]:
+                - img
+              - button "Select model" [ref=e209]:
+                - img [ref=e210]
+                - generic [ref=e213]: Haiku 4.5
+                - img [ref=e214]
+            - generic [ref=e216]:
+              - button [disabled]:
+                - img

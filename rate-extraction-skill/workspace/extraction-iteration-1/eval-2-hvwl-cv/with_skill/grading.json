@@ -1,0 +1,22 @@
+{
+  "eval_id": 2,
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Response explains that CLASS-BASE-SUB rows act as section boundaries separating different issue ages",
+      "passed": true,
+      "evidence": "Summary confirms: 'CLASS-BASE-SUB header row' is the section boundary marker, one block per issue age."
+    },
+    {
+      "text": "Response explains how to parse duration range headers like '1 - 10' and '11 X 20' to extract start/end values",
+      "passed": true,
+      "evidence": "Summary: 'Duration range labels like 1 - 10 and 11 X 20 both use different separators but extract the first number as the range start.'"
+    },
+    {
+      "text": "Response states Attained_Age = Issue_Age + Duration (or equivalent)",
+      "passed": true,
+      "evidence": "Summary: 'Attained Age = Issue_Age + Duration'"
+    }
+  ],
+  "pass_rate": 1.0
+}

@@ -1,0 +1,27 @@
+{
+  "eval_id": 1,
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Response explains that Male/Female columns must be unpivoted (melted) into separate rows",
+      "passed": true,
+      "evidence": "Line 106: uses pd.DataFrame.melt to unpivot MALE/FEMALE columns — correct."
+    },
+    {
+      "text": "Response sets Band=0 for A100 (no band dimension in raw file)",
+      "passed": false,
+      "evidence": "Line 45: 'Band = Age value' — sets Band to the age integer, not 0. Incorrect for this system."
+    },
+    {
+      "text": "Response does NOT hardcode a Rate ID value — treats it as a parameter or asks the user",
+      "passed": false,
+      "evidence": "Line 142: Rate ID = sequential integer starting at 1. Hardcoded generation without asking user."
+    },
+    {
+      "text": "Response does NOT hardcode 'issue_age' or 'PM' as Rate Type — treats it as user-directed",
+      "passed": false,
+      "evidence": "Line 43: Rate Type hardcoded as 'Age Banded' — not a valid segment code in this system."
+    }
+  ],
+  "pass_rate": 0.25
+}

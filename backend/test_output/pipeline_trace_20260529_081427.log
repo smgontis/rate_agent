@@ -1,0 +1,29 @@
+13:44:29.433  WARNING   src.parser.pdf_parser                     parse_raw: expected 'kids' to be a list, got str — returning empty result
+13:44:29.518  ERROR     src.agent.reviewers.drift_detector        Drift detection failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 35, in run_drift_detection
+    await _detect_rising_corrections()
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 47, in _detect_rising_corrections
+    rows = await execute_query(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<35 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 2321, in _execute_mock_call
+    raise effect
+RuntimeError: db unavailable
+13:44:29.531  INFO      src.agent.reviewers.memory_reviewer       Memory reviewer: CONTEXT.md updated (237 chars)
+13:44:29.542  INFO      src.agent.reviewers.memory_reviewer       Memory reviewer: CONTEXT.md updated (237 chars)
+13:44:29.549  INFO      src.agent.reviewers.synthesis             Synthesis: no correction clusters above threshold
+13:44:29.556  ERROR     src.agent.reviewers.synthesis             Synthesis check failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 34, in run_synthesis_check
+    clusters = await _find_correction_clusters()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 99, in _find_correction_clusters
+    "format_name": row["format_name"],
+                   ~~~^^^^^^^^^^^^^^^
+KeyError: 'format_name'
+13:44:29.565  INFO      src.agent.reviewers.skill_reviewer        Skill reviewer: session was clean (no corrections), skipping
+13:44:29.581  INFO      src.agent.reviewers.skill_reviewer        Skill reviewer finished: No skill updates needed.
+13:44:29.590  INFO      src.agent.reviewers.post_session          Firing background reviewers for thread=test-thread format=unknown corrections=0

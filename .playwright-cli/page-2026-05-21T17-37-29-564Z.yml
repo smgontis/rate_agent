@@ -1,0 +1,89 @@
+- generic:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert
+  - generic:
+    - complementary:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - generic: EXL Service
+          - generic: Rate Extraction
+      - generic:
+        - button:
+          - img
+          - text: New session
+      - navigation:
+        - link:
+          - /url: /session/981d664a-66b5-4bfe-bf7c-b72fe3c93b3b
+          - generic:
+            - paragraph: Session May 21
+            - paragraph: May 21
+        - link:
+          - /url: /session/40120f7b-2135-40c9-99f5-5cbbad480687
+          - generic:
+            - paragraph: Session May 21
+            - paragraph: May 21
+        - link:
+          - /url: /session/3874b604-e7bd-4849-95a9-fa265ca499db
+          - generic:
+            - paragraph: Session May 21
+            - paragraph: May 21
+        - link:
+          - /url: /session/d1ea5b65-2fc1-4f57-970b-075fbbf95bba
+          - generic:
+            - paragraph: Session May 21
+            - paragraph: May 21
+        - link:
+          - /url: /session/023d72e3-2ff0-4dc9-896d-142225d595ce
+          - generic:
+            - paragraph: Session May 21
+            - paragraph: May 21
+      - generic:
+        - link:
+          - /url: /dashboard
+          - img
+          - text: All sessions
+        - generic:
+          - generic: S
+          - generic: sm_gontis
+          - button:
+            - img
+    - generic:
+      - banner:
+        - generic:
+          - heading [level=1]: Session May 21
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Parse
+            - generic:
+              - generic:
+                - generic: Plan
+            - generic:
+              - generic:
+                - generic: Extract
+            - generic:
+              - generic:
+                - generic: Review
+            - generic:
+              - generic:
+                - generic: Export
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic [ref=e255]:
+                  - button [expanded] [ref=e257] [cursor=pointer]:
+                    - img
+                  - textbox [ref=e262]:
+                    - /placeholder: Ask about the extraction, or click + to upload a rate card…
+                  - generic [ref=e261]:
+                    - button [disabled]:
+                      - img
+                - generic: AI can make mistakes. Please verify important information.
+  - menu [active] [ref=e263]:
+    - menuitem "Add attachments" [ref=e264]

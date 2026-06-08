@@ -1,0 +1,84 @@
+- generic [active] [ref=e10]:
+  - generic [ref=e11]:
+    - complementary [ref=e12]:
+      - generic [ref=e13]:
+        - img [ref=e15]
+        - generic [ref=e17]:
+          - generic [ref=e18]: EXL Service
+          - generic [ref=e19]: Rate Extraction
+      - button "New session" [ref=e21]:
+        - img [ref=e22]
+        - text: New session
+      - navigation [ref=e24]:
+        - link "HVWL_CV-Rates Jun 5" [ref=e25] [cursor=pointer]:
+          - /url: /session/130c9900-c4c5-4506-8c7a-fd7113b72cac
+          - generic [ref=e27]:
+            - paragraph [ref=e28]: HVWL_CV-Rates
+            - paragraph [ref=e29]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e30] [cursor=pointer]:
+          - /url: /session/38ef5e34-7eda-42b5-aeca-dde3c1c606fd
+          - generic [ref=e32]:
+            - paragraph [ref=e33]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e34]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e35] [cursor=pointer]:
+          - /url: /session/54739269-502e-4016-83d6-f92eb4f7a335
+          - generic [ref=e37]:
+            - paragraph [ref=e38]: Session Jun 5
+            - paragraph [ref=e39]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e40] [cursor=pointer]:
+          - /url: /session/21e14fe1-3c2f-40df-9656-3b8d44e6b63c
+          - generic [ref=e42]:
+            - paragraph [ref=e43]: Session Jun 5
+            - paragraph [ref=e44]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e45] [cursor=pointer]:
+          - /url: /session/141483a7-01fd-4998-9e31-65670e9be58f
+          - generic [ref=e47]:
+            - paragraph [ref=e48]: Session Jun 5
+            - paragraph [ref=e49]: Jun 5
+      - generic [ref=e50]:
+        - link "All sessions" [ref=e51] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e52]
+          - text: All sessions
+        - generic [ref=e54]:
+          - generic [ref=e55]: S
+          - generic [ref=e56]: sm_gontis
+          - button "Sign out" [ref=e57]:
+            - img [ref=e58]
+    - generic [ref=e60]:
+      - banner [ref=e61]:
+        - generic [ref=e62]:
+          - heading "HVWL_CV-Rates" [level=1] [ref=e64]
+          - generic [ref=e65]: · HVWL_CV-Rates.xlsx
+        - generic [ref=e67]:
+          - generic [ref=e71]: Parse
+          - generic [ref=e76]: Plan
+          - generic [ref=e81]: Extract
+          - generic [ref=e86]: Review
+          - generic [ref=e91]: Export
+      - generic [ref=e96]:
+        - generic [ref=e103]:
+          - generic [ref=e104]:
+            - img [ref=e106]
+            - generic [ref=e109]: You
+          - generic [ref=e111]: Here is the CV rates file for HVWL
+          - img [ref=e114]
+          - paragraph [ref=e119]: "I've received 1 file: \"HVWL_CV-Rates.xlsx\". I'll now parse the documents, identify rate formats, and build an extraction plan. I'll share the plan with you once it's ready."
+          - generic [ref=e154]:
+            - img [ref=e156]
+            - generic [ref=e159]: You
+          - generic [ref=e161]: Extract CV rates from the file
+        - generic [ref=e164]:
+          - button "Select model" [disabled] [ref=e167]:
+            - img [ref=e168]
+            - generic [ref=e171]: Claude Haiku 4.5
+            - img [ref=e172]
+          - generic [ref=e176]:
+            - button [ref=e178] [cursor=pointer]:
+              - img
+            - textbox "Processing… ask me anything about the extraction" [ref=e180]
+            - button [ref=e183] [cursor=pointer]:
+              - img
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e152]

@@ -1,0 +1,146 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "hvwl-fresh-test May 13" [ref=e16] [cursor=pointer]:
+          - /url: /session/df779f53-0ca9-4fe0-8047-0ec0aa42492f
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: hvwl-fresh-test
+            - paragraph [ref=e20]: May 13
+        - link "hvwl-postfix-test May 13" [ref=e21] [cursor=pointer]:
+          - /url: /session/ae31b87e-3b9b-4657-8a02-da74d3a548b9
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: hvwl-postfix-test
+            - paragraph [ref=e25]: May 13
+        - link "hvwl-reload-test May 13" [ref=e26] [cursor=pointer]:
+          - /url: /session/ba97d6ed-a41c-4406-9022-b09a0baa1641
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: hvwl-reload-test
+            - paragraph [ref=e30]: May 13
+        - link "test1 May 13" [ref=e31] [cursor=pointer]:
+          - /url: /session/d24708a6-eaa5-4795-8dc2-4417a02d3f1a
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: test1
+            - paragraph [ref=e35]: May 13
+        - link "rate_test1 May 13" [ref=e36] [cursor=pointer]:
+          - /url: /session/99af4a69-fb34-46ad-af1e-644f5d32b58b
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: rate_test1
+            - paragraph [ref=e40]: May 13
+        - link "rert2 May 13" [ref=e41] [cursor=pointer]:
+          - /url: /session/cb416085-a16f-4450-bb92-2d1d7a0da2f0
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: rert2
+            - paragraph [ref=e45]: May 13
+        - link "debug-test-1354 May 13" [ref=e46] [cursor=pointer]:
+          - /url: /session/fdeda39b-2f50-4bc6-b3df-7f8674b0131a
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: debug-test-1354
+            - paragraph [ref=e50]: May 13
+        - link "rate_test1 May 13" [ref=e51] [cursor=pointer]:
+          - /url: /session/8d405828-8d7e-4c6d-98d5-0a04e2dddb54
+          - generic [ref=e53]:
+            - paragraph [ref=e54]: rate_test1
+            - paragraph [ref=e55]: May 13
+        - link "excel-test-1435 May 13" [ref=e56] [cursor=pointer]:
+          - /url: /session/cc714391-1957-4400-adf8-c15fad8ba3dc
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: excel-test-1435
+            - paragraph [ref=e60]: May 13
+        - link "xlsx-fix-test May 13" [ref=e61] [cursor=pointer]:
+          - /url: /session/7fe9abff-239f-4621-992e-ec1f41657255
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: xlsx-fix-test
+            - paragraph [ref=e65]: May 13
+        - link "xlsx-test2 May 13" [ref=e66] [cursor=pointer]:
+          - /url: /session/54dc8adb-3fdb-4574-aea4-0286415df922
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: xlsx-test2
+            - paragraph [ref=e70]: May 13
+        - link "hvwl-test-summary May 13" [ref=e71] [cursor=pointer]:
+          - /url: /session/317d0d78-cf57-4a2d-8f02-5a4e4621d97a
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: hvwl-test-summary
+            - paragraph [ref=e75]: May 13
+      - generic [ref=e76]:
+        - link "All sessions" [ref=e77] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e78]
+          - text: All sessions
+        - generic [ref=e80]:
+          - generic [ref=e81]: S
+          - generic [ref=e82]: sm_gontis
+          - button "Sign out" [ref=e83]:
+            - img [ref=e84]
+    - generic [ref=e86]:
+      - banner [ref=e87]:
+        - generic [ref=e88]:
+          - heading "xlsx-test2" [level=1] [ref=e90]
+          - generic [ref=e91]: · HVWL_CV-Rates.xlsx
+        - generic [ref=e93]:
+          - generic [ref=e97]: Parse
+          - generic [ref=e102]: Plan
+          - generic [ref=e107]: Extract
+          - generic [ref=e112]: Review
+          - generic [ref=e117]: Export
+      - generic [ref=e121]:
+        - generic:
+          - generic [ref=e133]:
+            - button [ref=e135] [cursor=pointer]:
+              - img
+            - textbox "Type a message..." [ref=e137]
+            - generic [ref=e139]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.
+    - generic [ref=e160]:
+      - generic [ref=e161]:
+        - generic [ref=e162]:
+          - heading "New extraction session" [level=2] [ref=e163]
+          - button [ref=e164]:
+            - img [ref=e165]
+        - generic [ref=e167]:
+          - generic [ref=e169]:
+            - generic [ref=e170]: "1"
+            - generic [ref=e171]: Configure
+          - generic [ref=e174]:
+            - generic [ref=e175]: "2"
+            - generic [ref=e176]: Upload
+          - generic [ref=e179]:
+            - generic [ref=e180]: "3"
+            - generic [ref=e181]: Processing
+      - generic [ref=e182]:
+        - generic [ref=e183]:
+          - generic [ref=e184]: Session name
+          - textbox "Session name" [active] [ref=e185]:
+            - /placeholder: e.g. PathPRO Q2 2025 Rates
+        - generic [ref=e186]:
+          - generic [ref=e187]: Agent type
+          - generic [ref=e188] [cursor=pointer]:
+            - radio "Rate Extraction Agent Extracts rate tables from PDF and Excel documents into LifePRO format" [checked] [ref=e189]
+            - generic [ref=e190]:
+              - paragraph [ref=e191]: Rate Extraction Agent
+              - paragraph [ref=e192]: Extracts rate tables from PDF and Excel documents into LifePRO format
+        - generic [ref=e193]:
+          - button "Cancel" [ref=e194]
+          - button "Continue →" [ref=e195]
+  - generic [ref=e144] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e145]:
+      - img [ref=e146]
+    - generic [ref=e149]:
+      - button "Open issues overlay" [ref=e150]:
+        - generic [ref=e151]:
+          - generic [ref=e152]: "0"
+          - generic [ref=e153]: "1"
+        - generic [ref=e154]: Issue
+      - button "Collapse issues badge" [ref=e155]:
+        - img [ref=e156]
+  - alert [ref=e158]

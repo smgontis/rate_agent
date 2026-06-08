@@ -1,0 +1,123 @@
+- generic:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert
+  - generic:
+    - complementary:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - generic: EXL Service
+          - generic: Rate Extraction
+      - generic:
+        - button:
+          - img
+          - text: New session
+      - navigation:
+        - link:
+          - /url: /session/89e9f435-b304-48b7-ac66-de348b79d406
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/550aa9a3-1d79-4812-9b3a-bc71fa1d5635
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/339fdbd4-db6a-48bd-bfad-8c39f79d7e46
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/01f77844-5c76-4743-bf08-b0fad624f1b5
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/90275ad7-5ecf-447f-be78-c7735addf442
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/1643ef31-0fab-4c92-a4b1-f2f8e5a8310c
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/9d6e491b-9796-447c-852c-c969e440b371
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/6959a50e-7ea8-4b8f-88b3-c5729a4b5a59
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/7f1d93a7-9a3a-48b1-b212-e31e9e7ce2bd
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+        - link:
+          - /url: /session/4fc7bdea-f41f-4607-bf92-d23e20159bad
+          - generic:
+            - paragraph: Session May 22
+            - paragraph: May 22
+      - generic:
+        - link:
+          - /url: /dashboard
+          - img
+          - text: All sessions
+        - generic:
+          - generic: S
+          - generic: sm_gontis
+          - button:
+            - img
+    - generic:
+      - banner:
+        - generic:
+          - heading [level=1]: Session May 22
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Parse
+            - generic:
+              - generic:
+                - generic: Plan
+            - generic:
+              - generic:
+                - generic: Extract
+            - generic:
+              - generic:
+                - generic: Review
+            - generic:
+              - generic:
+                - generic: Export
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: PDF
+                      - generic:
+                        - generic: Navigator 1 2 3 Rate Card 5.3.25.pdf
+                        - generic: 94.1 KB
+                    - button: ✕
+              - generic:
+                - generic [ref=e345]:
+                  - button [expanded] [ref=e347] [cursor=pointer]:
+                    - img
+                  - textbox [ref=e379]:
+                    - /placeholder: Ask about the extraction, or click + to upload a rate card…
+                  - generic [ref=e351]:
+                    - button [disabled]:
+                      - img
+                - generic: AI can make mistakes. Please verify important information.
+  - menu [ref=e380]:
+    - menuitem "Add attachments" [active] [ref=e381]

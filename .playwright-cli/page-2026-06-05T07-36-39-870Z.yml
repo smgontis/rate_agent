@@ -1,0 +1,81 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "Session Jun 5 Jun 5" [ref=e16] [cursor=pointer]:
+          - /url: /session/130c9900-c4c5-4506-8c7a-fd7113b72cac
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: Session Jun 5
+            - paragraph [ref=e20]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e21] [cursor=pointer]:
+          - /url: /session/38ef5e34-7eda-42b5-aeca-dde3c1c606fd
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e25]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e26] [cursor=pointer]:
+          - /url: /session/54739269-502e-4016-83d6-f92eb4f7a335
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: Session Jun 5
+            - paragraph [ref=e30]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e31] [cursor=pointer]:
+          - /url: /session/21e14fe1-3c2f-40df-9656-3b8d44e6b63c
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: Session Jun 5
+            - paragraph [ref=e35]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e36] [cursor=pointer]:
+          - /url: /session/141483a7-01fd-4998-9e31-65670e9be58f
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: Session Jun 5
+            - paragraph [ref=e40]: Jun 5
+      - generic [ref=e41]:
+        - link "All sessions" [ref=e42] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e43]
+          - text: All sessions
+        - generic [ref=e45]:
+          - generic [ref=e46]: S
+          - generic [ref=e47]: sm_gontis
+          - button "Sign out" [ref=e48]:
+            - img [ref=e49]
+    - generic [ref=e51]:
+      - banner [ref=e52]:
+        - heading "Session Jun 5" [level=1] [ref=e55]
+        - generic [ref=e57]:
+          - generic [ref=e61]: Parse
+          - generic [ref=e66]: Plan
+          - generic [ref=e71]: Extract
+          - generic [ref=e76]: Review
+          - generic [ref=e81]: Export
+      - generic [ref=e84]:
+        - generic:
+          - generic:
+            - img
+          - generic:
+            - paragraph: Upload a rate card to get started
+            - paragraph:
+              - text: Click
+              - strong: +
+              - text: to attach a PDF or Excel file, or type a question below
+        - generic [ref=e96]:
+          - button "Select model" [ref=e99]:
+            - img [ref=e100]
+            - generic [ref=e103]: Claude Haiku 4.5
+            - img [ref=e104]
+          - generic [ref=e108]:
+            - button [ref=e110] [cursor=pointer]:
+              - img
+            - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e112]
+            - generic [ref=e114]:
+              - button [disabled]:
+                - img
+  - button "Open Next.js Dev Tools" [ref=e120] [cursor=pointer]:
+    - img [ref=e121]
+  - alert [ref=e124]

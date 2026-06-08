@@ -1,0 +1,35 @@
+
+========================================================================
+  REAL-DATA PIPELINE TRACE  20260605_070440
+========================================================================
+[07:04:40.805]  CONFIG  bucket=gen-ai-dev-team
+[07:04:40.805]  CONFIG  lambda_mcp_url=https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/
+[07:04:40.805]  CONFIG  bedrock_model=us.anthropic.claude-haiku-4-5-20251001
+[07:04:40.805]  CONFIG  region=us-east-1
+[07:04:40.805]  CONFIG  excel_file=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\Test data\2024 Annuitization Mortality with Improvement.xlsx
+[07:04:40.808]  CONFIG  trace_log=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_real_20260605_070440.log
+[07:04:40.812]  UPLOAD  2024 Annuitization Mortality with Improvement.xlsx  1,121,509 bytes  -> s3://gen-ai-dev-team/e2e-real-test/2024 Annuitization Mortality with Improvement.xlsx
+[07:04:44.064]  UPLOAD  Done.
+
+========================================================================
+  PIPELINE STREAM START  (real Bedrock + real MCP)
+========================================================================
+12:34:44.113  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=0 phase=idle
+12:34:44.114  INFO      src.agent.nodes.chat                                chat_node → ingest_node (first upload, 1 files)
+
+------------------------------------------------------------------------
+[07:04:44.114]  NODE  chat_node                                   phase=?  (+0.0s)
+------------------------------------------------------------------------
+[07:04:44.114]  STATE  messages=[1 msg(s)]
+12:34:44.114  INFO      src.agent.nodes.ingest                              ingest_node entered
+[07:04:44.115]  emit_state  phase=parsing
+[07:04:44.115]  emit_state  phase=parsing
+12:34:45.099  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+12:34:45.100  INFO      mcp.client.streamable_http                          Negotiated protocol version: 2025-06-18
+12:34:46.026  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 202 Accepted"
+12:34:46.933  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+12:34:47.883  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+12:34:47.884  INFO      mcp.client.streamable_http                          Negotiated protocol version: 2025-06-18
+12:34:48.899  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 202 Accepted"
+12:34:49.867  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+12:34:50.790  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"

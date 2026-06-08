@@ -1,0 +1,113 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction Agent
+      - generic [ref=e11]:
+        - generic [ref=e12]: sm_gontis
+        - button "Sign out" [ref=e13]
+    - main [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - heading "Sessions" [level=1] [ref=e17]
+          - paragraph [ref=e18]: All rate extraction sessions across users
+        - button "New session" [ref=e19]:
+          - img [ref=e20]
+          - text: New session
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - paragraph [ref=e24]: "5"
+          - paragraph [ref=e25]: Total sessions
+        - generic [ref=e26]:
+          - paragraph [ref=e27]: "1"
+          - paragraph [ref=e28]: In progress
+        - generic [ref=e29]:
+          - paragraph [ref=e30]: "1"
+          - paragraph [ref=e31]: Exported
+        - generic [ref=e32]:
+          - paragraph [ref=e33]: "0"
+          - paragraph [ref=e34]: Errors
+      - generic [ref=e35]:
+        - img [ref=e36]
+        - searchbox "Search by name, user, or agent type…" [ref=e38]
+      - table [ref=e40]:
+        - rowgroup [ref=e41]:
+          - row "Session name Created by Agent Status Created" [ref=e42]:
+            - columnheader "Session name" [ref=e43]
+            - columnheader "Created by" [ref=e44]
+            - columnheader "Agent" [ref=e45]
+            - columnheader "Status" [ref=e46]
+            - columnheader "Created" [ref=e47]
+            - columnheader [ref=e48]
+        - rowgroup [ref=e49]:
+          - row "2024 Annuitization Mortality with Improvement sm_gontis rate_extraction_agent Exported Jun 1, 2026, 04:10 PM Open" [ref=e50]:
+            - cell "2024 Annuitization Mortality with Improvement" [ref=e51]
+            - cell "sm_gontis" [ref=e52]
+            - cell "rate_extraction_agent" [ref=e53]
+            - cell "Exported" [ref=e54]:
+              - generic [ref=e55]: Exported
+            - cell "Jun 1, 2026, 04:10 PM" [ref=e56]
+            - cell "Open" [ref=e57]:
+              - generic [ref=e58]:
+                - link "Open" [ref=e59] [cursor=pointer]:
+                  - /url: /session/2bccd702-b9eb-476d-b58c-a92f7185bf1a
+                - button "Delete session" [ref=e60]:
+                  - img [ref=e61]
+          - row "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2 sm_gontis rate_extraction_agent Plan Ready Jun 1, 2026, 05:13 PM Open" [ref=e63]:
+            - cell "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2" [ref=e64]
+            - cell "sm_gontis" [ref=e65]
+            - cell "rate_extraction_agent" [ref=e66]
+            - cell "Plan Ready" [ref=e67]:
+              - generic [ref=e68]: Plan Ready
+            - cell "Jun 1, 2026, 05:13 PM" [ref=e69]
+            - cell "Open" [ref=e70]:
+              - generic [ref=e71]:
+                - link "Open" [ref=e72] [cursor=pointer]:
+                  - /url: /session/83372260-313b-4d53-b856-5feea19a39e0
+                - button "Delete session" [ref=e73]:
+                  - img [ref=e74]
+          - row "Session Jun 2 sm_gontis rate_extraction_agent Idle Jun 2, 2026, 01:58 PM Open" [ref=e76]:
+            - cell "Session Jun 2" [ref=e77]
+            - cell "sm_gontis" [ref=e78]
+            - cell "rate_extraction_agent" [ref=e79]
+            - cell "Idle" [ref=e80]:
+              - generic [ref=e81]: Idle
+            - cell "Jun 2, 2026, 01:58 PM" [ref=e82]
+            - cell "Open" [ref=e83]:
+              - generic [ref=e84]:
+                - link "Open" [ref=e85] [cursor=pointer]:
+                  - /url: /session/f98a8105-f986-4e2e-ad18-d30c6ab98123
+                - button "Delete session" [ref=e86]:
+                  - img [ref=e87]
+          - row "HVWL_CV-Rates sm_gontis rate_extraction_agent Idle Jun 2, 2026, 02:00 PM Open" [ref=e89]:
+            - cell "HVWL_CV-Rates" [ref=e90]
+            - cell "sm_gontis" [ref=e91]
+            - cell "rate_extraction_agent" [ref=e92]
+            - cell "Idle" [ref=e93]:
+              - generic [ref=e94]: Idle
+            - cell "Jun 2, 2026, 02:00 PM" [ref=e95]
+            - cell "Open" [ref=e96]:
+              - generic [ref=e97]:
+                - link "Open" [ref=e98] [cursor=pointer]:
+                  - /url: /session/f3ec4ad0-355a-4a85-9a17-6cb2d5bd78fd
+                - button "Delete session" [ref=e99]:
+                  - img [ref=e100]
+          - row "Session Jun 2 sm_gontis rate_extraction_agent Idle Jun 2, 2026, 02:02 PM Open" [ref=e102]:
+            - cell "Session Jun 2" [ref=e103]
+            - cell "sm_gontis" [ref=e104]
+            - cell "rate_extraction_agent" [ref=e105]
+            - cell "Idle" [ref=e106]:
+              - generic [ref=e107]: Idle
+            - cell "Jun 2, 2026, 02:02 PM" [ref=e108]
+            - cell "Open" [ref=e109]:
+              - generic [ref=e110]:
+                - link "Open" [ref=e111] [cursor=pointer]:
+                  - /url: /session/4c6014e6-8465-4c9c-9f83-fc62a4920580
+                - button "Delete session" [ref=e112]:
+                  - img [ref=e113]
+  - button "Open Next.js Dev Tools" [ref=e120] [cursor=pointer]:
+    - img [ref=e121]
+  - alert [ref=e124]

@@ -1,0 +1,10 @@
+{
+  "expectations": [
+    {"text": "Identifies CLASS-BASE-SUB as section boundary", "passed": true, "evidence": "Explains repeating section block pattern with CLASS-BASE-SUB header row"},
+    {"text": "Parses duration range headers correctly", "passed": true, "evidence": "parse_duration_start handles ' - ', ' X ', bare dash, and regex fallback"},
+    {"text": "Duration formula: range_start + (row_number - 1)", "passed": true, "evidence": "duration = start_dur + (row_number - 1)"},
+    {"text": "Attained Age = Issue_Age + Duration", "passed": true, "evidence": "attained_age = issue_age + duration"},
+    {"text": "Validates product code with regex", "passed": true, "evidence": "product_pattern = re.compile(r'^\\d+-\\d+-\\d+$')"},
+    {"text": "Output has all 10 columns including NFO DUR/AMT", "passed": true, "evidence": "Column order includes all 10 columns with NFO DUR, NFO AMT"}
+  ]
+}

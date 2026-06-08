@@ -1,0 +1,120 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e120] [cursor=pointer]:
+    - img [ref=e121]
+  - alert [ref=e124]
+  - generic [ref=e134]:
+    - complementary [ref=e135]:
+      - generic [ref=e136]:
+        - img [ref=e138]
+        - generic [ref=e140]:
+          - generic [ref=e141]: EXL Service
+          - generic [ref=e142]: Rate Extraction
+      - button "New session" [ref=e144]:
+        - img [ref=e145]
+        - text: New session
+      - navigation [ref=e147]:
+        - link "HVWL_CV-Rates Jun 2" [ref=e246] [cursor=pointer]:
+          - /url: /session/83d1e86c-6ab1-4ec4-b76e-26b032e89a13
+          - generic [ref=e175]:
+            - paragraph [ref=e176]: HVWL_CV-Rates
+            - paragraph [ref=e177]: Jun 2
+        - link "2024 Annuitization Mortality with Improvement Exported" [ref=e148] [cursor=pointer]:
+          - /url: /session/2bccd702-b9eb-476d-b58c-a92f7185bf1a
+          - generic [ref=e150]:
+            - paragraph [ref=e151]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e152]: Exported
+        - link "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2 Jun 1" [ref=e153] [cursor=pointer]:
+          - /url: /session/83372260-313b-4d53-b856-5feea19a39e0
+          - generic [ref=e155]:
+            - paragraph [ref=e156]: Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2
+            - paragraph [ref=e157]: Jun 1
+        - link "Session Jun 2 Jun 2" [ref=e158] [cursor=pointer]:
+          - /url: /session/f98a8105-f986-4e2e-ad18-d30c6ab98123
+          - generic [ref=e160]:
+            - paragraph [ref=e161]: Session Jun 2
+            - paragraph [ref=e162]: Jun 2
+        - link "HVWL_CV-Rates Jun 2" [ref=e163] [cursor=pointer]:
+          - /url: /session/f3ec4ad0-355a-4a85-9a17-6cb2d5bd78fd
+          - generic [ref=e165]:
+            - paragraph [ref=e166]: HVWL_CV-Rates
+            - paragraph [ref=e167]: Jun 2
+        - link "Session Jun 2 Jun 2" [ref=e168] [cursor=pointer]:
+          - /url: /session/4c6014e6-8465-4c9c-9f83-fc62a4920580
+          - generic [ref=e170]:
+            - paragraph [ref=e171]: Session Jun 2
+            - paragraph [ref=e172]: Jun 2
+      - generic [ref=e178]:
+        - link "All sessions" [ref=e179] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e180]
+          - text: All sessions
+        - generic [ref=e182]:
+          - generic [ref=e183]: S
+          - generic [ref=e184]: sm_gontis
+          - button "Sign out" [ref=e185]:
+            - img [ref=e186]
+    - generic [ref=e188]:
+      - banner [ref=e189]:
+        - generic [ref=e190]:
+          - heading "HVWL_CV-Rates" [level=1] [ref=e247]
+          - generic [ref=e441]: · HVWL_CV-Rates.xlsx
+        - generic [ref=e194]:
+          - generic [ref=e198]: Parse
+          - generic [ref=e203]: Plan
+          - generic [ref=e208]: Extract
+          - generic [ref=e213]: Review
+          - generic [ref=e218]: Export
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - generic [ref=e222]:
+            - generic [ref=e272]:
+              - generic [ref=e442]:
+                - img [ref=e444]
+                - generic [ref=e447]: You
+              - generic [ref=e449]: Extract rates
+              - img [ref=e452]
+              - generic [ref=e454]:
+                - button "5 steps completed Hide steps" [ref=e455]:
+                  - generic [ref=e458]: 5 steps completed
+                  - generic [ref=e459]: Hide steps
+                - list [ref=e460]:
+                  - listitem [ref=e461]:
+                    - img [ref=e462]
+                    - generic [ref=e465]: list_drift_alerts
+                  - listitem [ref=e466]:
+                    - img [ref=e467]
+                    - generic [ref=e470]: search_past_experiences
+                  - listitem [ref=e471]:
+                    - img [ref=e472]
+                    - generic [ref=e475]: get_workbook_metadata
+                  - listitem [ref=e476]:
+                    - img [ref=e477]
+                    - generic [ref=e480]: Loading skill
+                  - listitem [ref=e481]:
+                    - img [ref=e482]
+                    - generic [ref=e485]: Reading Excel data
+                    - generic [ref=e486]: · HVWL_CV-Rates
+              - generic [ref=e487]:
+                - heading "HVWL_CV-Rates.xlsx" [level=3] [ref=e488]
+                - generic [ref=e489]:
+                  - term [ref=e490]: Sheets
+                  - definition [ref=e491]: "1"
+                  - term [ref=e492]: Rate types
+                  - definition [ref=e493]: CV
+                - generic [ref=e494]:
+                  - paragraph [ref=e495]: Sheets found
+                  - generic [ref=e497]: HVWL_CV-Rates
+              - paragraph [ref=e501]: "I've received 1 file: \"HVWL_CV-Rates.xlsx\". I'll now parse the documents, identify rate formats, and build an extraction plan. I'll share the plan with you once it's ready."
+              - generic [ref=e554]: Plan confirmed
+            - generic:
+              - generic [ref=e232]:
+                - button [ref=e234] [cursor=pointer]:
+                  - img
+                - textbox "Ask about the extraction, or click + to upload a rate card…" [ref=e257]
+                - button [ref=e270] [cursor=pointer]:
+                  - img
+              - generic: AI can make mistakes. Please verify important information.
+          - generic [ref=e228]:
+            - textbox "Ask me about the extraction, request changes, or click + to upload…" [ref=e558]
+            - button "Send" [disabled]
+        - generic [ref=e561]: Extracting rate data from tables…

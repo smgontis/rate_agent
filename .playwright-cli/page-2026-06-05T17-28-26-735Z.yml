@@ -1,0 +1,148 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e59] [cursor=pointer]:
+    - img [ref=e60]
+  - alert [ref=e63]
+  - generic [ref=e359]:
+    - complementary [ref=e360]:
+      - generic [ref=e361]:
+        - img [ref=e363]
+        - generic [ref=e365]:
+          - generic [ref=e366]: EXL Service
+          - generic [ref=e367]: Rate Extraction
+      - button "New session" [ref=e369]:
+        - img [ref=e370]
+        - text: New session
+      - navigation [ref=e372]:
+        - link "Session Jun 5 Jun 5" [ref=e373] [cursor=pointer]:
+          - /url: /session/d609b1f4-d2be-4e37-a28e-fe4b016a2e09
+          - generic [ref=e375]:
+            - paragraph [ref=e376]: Session Jun 5
+            - paragraph [ref=e377]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e378] [cursor=pointer]:
+          - /url: /session/a4876571-a62c-4ca3-bfa3-2706b7149b94
+          - generic [ref=e380]:
+            - paragraph [ref=e381]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e382]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e383] [cursor=pointer]:
+          - /url: /session/a300d057-a8fe-44a0-8ad9-a6abe99e724b
+          - generic [ref=e385]:
+            - paragraph [ref=e386]: Session Jun 5
+            - paragraph [ref=e387]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e388] [cursor=pointer]:
+          - /url: /session/6eae6aff-bab1-47f9-948d-be1241245634
+          - generic [ref=e390]:
+            - paragraph [ref=e391]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e392]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e393] [cursor=pointer]:
+          - /url: /session/181ebae8-c276-497a-9dd0-403c5cc3651f
+          - generic [ref=e395]:
+            - paragraph [ref=e396]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e397]: Jun 5
+        - link "Session Jun 5 Error" [ref=e398] [cursor=pointer]:
+          - /url: /session/87bf6683-a390-47f1-b9dd-d2ec29b3e2b3
+          - generic [ref=e400]:
+            - paragraph [ref=e401]: Session Jun 5
+            - paragraph [ref=e402]: Error
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e403] [cursor=pointer]:
+          - /url: /session/57616412-c3d9-4b00-921e-159cb8dbaabd
+          - generic [ref=e405]:
+            - paragraph [ref=e406]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e407]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e408] [cursor=pointer]:
+          - /url: /session/760172e8-1249-4eec-a8b8-3065df278304
+          - generic [ref=e410]:
+            - paragraph [ref=e411]: Session Jun 5
+            - paragraph [ref=e412]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e413] [cursor=pointer]:
+          - /url: /session/9c303bee-c899-4e29-88dd-9c57dc967c84
+          - generic [ref=e415]:
+            - paragraph [ref=e416]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e417]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e418] [cursor=pointer]:
+          - /url: /session/a0e9e1a3-b8f2-41af-b08c-8fe7c6f864ab
+          - generic [ref=e420]:
+            - paragraph [ref=e421]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e422]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e423] [cursor=pointer]:
+          - /url: /session/9dfc7bf6-23bb-4e35-a80e-53904484cb97
+          - generic [ref=e425]:
+            - paragraph [ref=e426]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e427]: Jun 5
+        - link "Session Jun 5 Error" [ref=e428] [cursor=pointer]:
+          - /url: /session/237c8dcb-90fd-4e6b-a895-e281eba39f5d
+          - generic [ref=e430]:
+            - paragraph [ref=e431]: Session Jun 5
+            - paragraph [ref=e432]: Error
+        - link "Session Jun 5 Jun 5" [ref=e433] [cursor=pointer]:
+          - /url: /session/7d4e046d-b130-4176-aebe-57b4137333ba
+          - generic [ref=e435]:
+            - paragraph [ref=e436]: Session Jun 5
+            - paragraph [ref=e437]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e438] [cursor=pointer]:
+          - /url: /session/f83ef192-dc61-4d4f-b25f-f30e7979829e
+          - generic [ref=e440]:
+            - paragraph [ref=e441]: Session Jun 5
+            - paragraph [ref=e442]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e443] [cursor=pointer]:
+          - /url: /session/63b8f596-508b-4a2d-adbc-c04e47c57c66
+          - generic [ref=e445]:
+            - paragraph [ref=e446]: Session Jun 5
+            - paragraph [ref=e447]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e448] [cursor=pointer]:
+          - /url: /session/777c1f98-f7e6-4984-a925-120c31723bf7
+          - generic [ref=e450]:
+            - paragraph [ref=e451]: Session Jun 5
+            - paragraph [ref=e452]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e453] [cursor=pointer]:
+          - /url: /session/5880add2-1aa5-4959-a14c-25d1d7c3583b
+          - generic [ref=e455]:
+            - paragraph [ref=e456]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e457]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Parsing…" [ref=e458] [cursor=pointer]:
+          - /url: /session/71eecadc-e4da-4f76-bcb9-60fb859518b2
+          - generic [ref=e460]:
+            - paragraph [ref=e461]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e462]: Parsing…
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e463] [cursor=pointer]:
+          - /url: /session/9a2305dd-109c-4654-80da-16ddcd7e1e03
+          - generic [ref=e465]:
+            - paragraph [ref=e466]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e467]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e468] [cursor=pointer]:
+          - /url: /session/f3e81b1a-f2ab-4eb0-85d9-3f728aa87e37
+          - generic [ref=e470]:
+            - paragraph [ref=e471]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e472]: Jun 5
+      - generic [ref=e473]:
+        - link "All sessions" [ref=e474] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e475]
+          - text: All sessions
+        - generic [ref=e477]:
+          - generic [ref=e478]: S
+          - generic [ref=e479]: sm_gontis
+          - button "Sign out" [ref=e480]:
+            - img [ref=e481]
+    - generic [ref=e483]:
+      - banner [ref=e484]:
+        - heading "Session Jun 5" [level=1] [ref=e487]
+        - generic [ref=e489]:
+          - generic [ref=e493]: Parse
+          - generic [ref=e498]: Plan
+          - generic [ref=e503]: Extract
+          - generic [ref=e508]: Review
+          - generic [ref=e513]: Export
+      - generic [ref=e518]:
+        - generic [ref=e545]: hi
+        - generic [ref=e548]:
+          - textbox "Processing… ask me anything about the extraction" [ref=e550]
+          - generic [ref=e551]:
+            - generic [ref=e552]:
+              - button [ref=e553] [cursor=pointer]:
+                - img
+              - button "Select model" [disabled] [ref=e555]:
+                - img [ref=e556]
+                - generic [ref=e559]: Haiku 4.5
+                - img [ref=e560]
+            - button [ref=e563] [cursor=pointer]:
+              - img

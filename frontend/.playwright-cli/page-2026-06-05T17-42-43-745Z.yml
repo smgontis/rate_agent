@@ -1,0 +1,51 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - img [ref=e9]
+          - generic [ref=e11]:
+            - generic [ref=e12]: EXL Service
+            - generic [ref=e13]: Rate Extraction Agent
+        - heading "Extract insurance rates in minutes, not hours." [level=2] [ref=e14]:
+          - text: Extract insurance
+          - text: rates in minutes,
+          - text: not hours.
+        - paragraph [ref=e15]: AI-powered extraction from any PDF or Excel rate card — reviewed by you, exported to LifePRO format automatically.
+      - list [ref=e16]:
+        - listitem [ref=e17]:
+          - img [ref=e19]
+          - generic [ref=e21]:
+            - paragraph [ref=e22]: PDF & Excel ingestion
+            - paragraph [ref=e23]: Automatically parses rate card tables from any format
+        - listitem [ref=e24]:
+          - img [ref=e26]
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: Human-in-loop review
+            - paragraph [ref=e30]: Confirm the extraction plan before committing data
+        - listitem [ref=e31]:
+          - img [ref=e33]
+          - generic [ref=e35]:
+            - paragraph [ref=e36]: LifePRO CSV export
+            - paragraph [ref=e37]: One-click download in the exact upload format required
+      - paragraph [ref=e38]: Powered by Claude on AWS Bedrock · EXL Service
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - heading "Sign in" [level=1] [ref=e42]
+        - paragraph [ref=e43]: Welcome back — enter your credentials to continue.
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: Email address
+          - textbox "Email address" [ref=e47]:
+            - /placeholder: you@example.com
+        - generic [ref=e48]:
+          - generic [ref=e49]: Password
+          - textbox "Password" [ref=e50]:
+            - /placeholder: ••••••••
+        - button "Sign in" [ref=e51]
+      - paragraph [ref=e52]:
+        - text: No account?
+        - link "Create one" [ref=e53] [cursor=pointer]:
+          - /url: /signup
+  - button "Open Next.js Dev Tools" [ref=e59] [cursor=pointer]:
+    - img [ref=e60]

@@ -1,0 +1,12 @@
+{
+  "eval_id": 4,
+  "eval_name": "nationwide-db2-plan170",
+  "prompt": "I have a Nationwide premium rate file — it's a big Excel with sheets called GROSS_PREM and C_GROSS_PRM. I need to extract rates for plan code 170, both Male and Female, all bands. The GP_PLAN key for Male plan 170 would be 76001707 and Female would be 76001708. What are the steps and can you write the extraction script? I'll tell you the Rate ID and Rate Type once we agree on the approach.",
+  "assertions": [
+    {"id": "a4_identifies_nw_format", "text": "Response identifies this as Nationwide DB2 format (GP_PLAN/GP_AGE/GP_BAND/GP_BASIC_PREM structure)"},
+    {"id": "a4_gp_plan_key_explained", "text": "Response explains the GP_PLAN 8-digit key (at minimum: BasicPlan code in digits 5-7, Gender digit 8)"},
+    {"id": "a4_uw_discounts_explained", "text": "Response explains S/N/P/T UW class calculation from GP_BASIC_PREM, GP_NS_DISC, GP_PFD_DISC"},
+    {"id": "a4_no_hardcoded_rate_id", "text": "Response does NOT construct or hardcode a Rate ID — waits for user direction"},
+    {"id": "a4_no_hardcoded_rate_type", "text": "Response does NOT assume a Rate Type value — waits for user direction"}
+  ]
+}

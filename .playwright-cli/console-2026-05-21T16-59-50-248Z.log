@@ -1,0 +1,161 @@
+[     129ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     130ms] [LOG] [Fast Refresh] done in 108ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     232ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     291ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     426ms] [ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `CopilotKitProvider`.  @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[     466ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     470ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     472ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     473ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     474ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     475ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     602ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     603ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     605ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     605ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     605ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     606ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     638ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     639ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     641ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     641ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     642ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     642ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     656ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     657ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     815ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1060ms] [LOG] [Fast Refresh] done in 350ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1101ms] [ERROR] Agent execution failed: AGUIError: Cannot send event type 'RUN_ERROR': The run has already errored with 'RUN_ERROR'. No further events can be sent.
+    at http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:722:226
+    at Observable.init [as _subscribe] (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2141:33)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1992:28
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Observable._subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1312:24)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:937:35)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at o (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:876:19)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:859:33)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at ReplaySubject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1016:31)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:920:19)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2289:35
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[    1102ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1103ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1104ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1104ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1105ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1105ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1121ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1122ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1129ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1129ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1131ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1131ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1132ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1132ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1146ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1147ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1148ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1148ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1148ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1149ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1159ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1159ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1238ms] [ERROR] Agent execution failed: AGUIError: Cannot send event type 'RUN_ERROR': The run has already errored with 'RUN_ERROR'. No further events can be sent.
+    at http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:722:226
+    at Observable.init [as _subscribe] (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2141:33)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1992:28
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Observable._subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1312:24)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:937:35)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at o (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:876:19)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:859:33)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at ReplaySubject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1016:31)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:920:19)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2289:35
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[    1240ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1240ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1241ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1241ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 3874b604-e7bd-4849-95a9-fa265ca499db idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1242ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1242ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1250ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1250ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

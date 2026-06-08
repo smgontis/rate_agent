@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Preview — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    body { background: var(--exl-midnight); min-height: 100vh; padding: var(--space-3xl) var(--space-2xl); }
+
+    .hero {
+      max-width: 900px;
+      margin: 0 auto var(--space-3xl);
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--exl-orange);
+      margin-bottom: var(--space-sm);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: var(--space-md);
+    }
+    .hero p {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    /* grid */
+    .page-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .page-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+      display: block;
+    }
+    .page-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-1px);
+    }
+    .card-number {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--exl-orange);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0.06em;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.4;
+    }
+    .card-tag {
+      display: inline-block;
+      margin-top: var(--space-sm);
+      padding: 2px 7px;
+      background: rgba(251,78,11,0.15);
+      color: var(--brand-300);
+      border-radius: var(--radius-full);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .card-tag.admin { background: rgba(153,184,201,0.12); color: var(--exl-midnight-40); }
+    .card-tag.component { background: rgba(22,163,74,0.15); color: #4ade80; }
+
+    .section-divider {
+      max-width: 900px;
+      margin: var(--space-2xl) auto var(--space-md);
+      color: rgba(255,255,255,0.25);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .footer {
+      max-width: 900px;
+      margin: var(--space-3xl) auto 0;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero animate-fade-up">
+    <p class="hero-eyebrow">HTML Preview</p>
+    <h1>EXL Rate Extraction Agent<br/>Frontend Screens</h1>
+    <p>Static HTML previews of every screen, component, and phase state in the application. All styles derived directly from the codebase.</p>
+  </div>
+
+  <!-- AUTH PAGES -->
+  <div class="section-divider">Auth</div>
+  <div class="page-grid">
+    <a class="page-card animate-fade-up" href="01-login.html">
+      <div class="card-number">01</div>
+      <div class="card-title">Login</div>
+      <div class="card-desc">Email + password sign-in form. Brand panel on the left, form on the right. Two-column layout.</div>
+      <span class="card-tag">Auth</span>
+    </a>
+    <a class="page-card animate-fade-up" href="02-signup.html" style="animation-delay:0.05s;">
+      <div class="card-number">02</div>
+      <div class="card-title">Sign Up</div>
+      <div class="card-desc">Account creation form with name, email, password, confirm password, and strength indicator.</div>
+      <span class="card-tag">Auth</span>
+    </a>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="section-divider">Main App</div>
+  <div class="page-grid">
+    <a class="page-card animate-fade-up" href="03-dashboard.html" style="animation-delay:0.08s;">
+      <div class="card-number">03</div>
+      <div class="card-title">Dashboard</div>
+      <div class="card-desc">Session list with stats bar, search, phase badges, open/delete actions. New session modal inline.</div>
+      <span class="card-tag">Page</span>
+    </a>
+    <a class="page-card animate-fade-up" href="05-session.html" style="animation-delay:0.12s;">
+      <div class="card-number">05</div>
+      <div class="card-title">Session (Review Phase)</div>
+      <div class="card-desc">Full session layout: sidebar, phase strip, approval banner, rate table, chat, agent steps panel.</div>
+      <span class="card-tag">Page</span>
+    </a>
+    <a class="page-card animate-fade-up" href="05-session-v2.html" style="animation-delay:0.14s;">
+      <div class="card-number">05v2</div>
+      <div class="card-title">Session v2 — Chat Focus</div>
+      <div class="card-desc">Conversation + PromptInput only — ai-sdk.dev pattern, no sidebar or rate table. Interactive send demo.</div>
+      <span class="card-tag">Page</span>
+    </a>
+    <a class="page-card animate-fade-up" href="05-session-v2.1.html" style="animation-delay:0.16s;">
+      <div class="card-number">05v2.1</div>
+      <div class="card-title">Clarification Card</div>
+      <div class="card-desc">Focused view: clarifyQuestions HITL card in conversation. 4 question types, submit → thinking → plan ready.</div>
+      <span class="card-tag">States</span>
+    </a>
+    <a class="page-card animate-fade-up" href="05-session-v2.2.html" style="animation-delay:0.18s;">
+      <div class="card-number">05v2.2</div>
+      <div class="card-title">Session v2.2 — Full Flow</div>
+      <div class="card-desc">Complete journey: upload → summary cards → intent → 2-round clarification (collapsible, pills, kv-block) → plan card → confirm &amp; extract.</div>
+      <span class="card-tag">Page</span>
+    </a>
+    <a class="page-card animate-fade-up" href="06-session-phases.html" style="animation-delay:0.20s;">
+      <div class="card-number">06</div>
+      <div class="card-title">Session Phase States</div>
+      <div class="card-desc">All banner variants, phase timeline states, chat thinking animation, HITL interrupt messages, badge inventory.</div>
+      <span class="card-tag">States</span>
+    </a>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="section-divider">Admin Panel</div>
+  <div class="page-grid">
+    <a class="page-card animate-fade-up" href="07-admin-skill-drafts.html" style="animation-delay:0.22s;">
+      <div class="card-number">07</div>
+      <div class="card-title">Admin — Skill Drafts</div>
+      <div class="card-desc">Pending / Approved / Rejected tabs. Expandable diff view with dark code block. Approve/reject with notes.</div>
+      <span class="card-tag admin">Admin</span>
+    </a>
+    <a class="page-card animate-fade-up" href="08-admin-drift-alerts.html" style="animation-delay:0.26s;">
+      <div class="card-number">08</div>
+      <div class="card-title">Admin — Drift Alerts</div>
+      <div class="card-desc">Critical / Warning / Info severity alerts. Metric chips, resolve/delete actions, show resolved toggle.</div>
+      <span class="card-tag admin">Admin</span>
+    </a>
+    <a class="page-card animate-fade-up" href="09-admin-experiences.html" style="animation-delay:0.30s;">
+      <div class="card-number">09</div>
+      <div class="card-title">Admin — Skill Experiences</div>
+      <div class="card-desc">Per-session outcome table: format, result, correction count bar, flags, row counts. Paginated.</div>
+      <span class="card-tag admin">Admin</span>
+    </a>
+    <a class="page-card animate-fade-up" href="10-admin-synthesis-log.html" style="animation-delay:0.34s;">
+      <div class="card-number">10</div>
+      <div class="card-title">Admin — Synthesis Log</div>
+      <div class="card-desc">Timeline of auto-synthesis events: PATTERN / DRIFT / MANUAL triggers, linked sessions, approval status.</div>
+      <span class="card-tag admin">Admin</span>
+    </a>
+  </div>
+
+  <!-- DESIGN SYSTEM -->
+  <div class="section-divider">Design System</div>
+  <div class="page-grid">
+    <a class="page-card animate-fade-up" href="11-components.html" style="animation-delay:0.36s;">
+      <div class="card-number">11</div>
+      <div class="card-title">Component Library</div>
+      <div class="card-desc">All brand colors, typography scale, buttons, inputs, badges, cards, alerts, chat bubbles, upload zone, progress bars, source preview.</div>
+      <span class="card-tag component">Design System</span>
+    </a>
+    <a class="page-card animate-fade-up" href="design-system.css" style="animation-delay:0.40s;">
+      <div class="card-number">CSS</div>
+      <div class="card-title">design-system.css</div>
+      <div class="card-desc">Shared stylesheet with all CSS variables, resets, component classes, and animations. Imported by all HTML files.</div>
+      <span class="card-tag component">CSS</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    EXL Rate Extraction Agent — HTML Previews · Generated from codebase at LAI-1393
+  </div>
+
+</body>
+</html>

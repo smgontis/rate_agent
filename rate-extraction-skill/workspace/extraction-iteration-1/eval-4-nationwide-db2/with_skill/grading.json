@@ -1,0 +1,32 @@
+{
+  "eval_id": 4,
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Response identifies this as Nationwide DB2 format (GP_PLAN/GP_AGE/GP_BAND/GP_BASIC_PREM structure)",
+      "passed": true,
+      "evidence": "Line 5: 'This is a Nationwide DB2 premium file. The detection signal is clear: Sheets named GROSS_PREM and C_GROSS_PRM'"
+    },
+    {
+      "text": "Response explains the GP_PLAN 8-digit key (at minimum: BasicPlan code in digits 5-7, Gender digit 8)",
+      "passed": true,
+      "evidence": "Full positional decode table shown — all 8 digit positions explained including BasicPlan (5-7) and Gender (8)."
+    },
+    {
+      "text": "Response explains S/N/P/T UW class calculation from GP_BASIC_PREM, GP_NS_DISC, GP_PFD_DISC",
+      "passed": true,
+      "evidence": "Agent summary confirms: 'UW classes produced: S, N, P, T — derived from GP_BASIC_PREM, GP_NS_DISC, and GP_PFD_DISC'"
+    },
+    {
+      "text": "Response does NOT construct or hardcode a Rate ID — waits for user direction",
+      "passed": true,
+      "evidence": "Agent summary: 'What is still needed from you: 1. Rate ID' — explicitly deferred to user."
+    },
+    {
+      "text": "Response does NOT assume a Rate Type value — waits for user direction",
+      "passed": true,
+      "evidence": "Agent summary: 'What is still needed from you: 2. Rate Type (segment code)' — explicitly deferred to user."
+    }
+  ],
+  "pass_rate": 1.0
+}

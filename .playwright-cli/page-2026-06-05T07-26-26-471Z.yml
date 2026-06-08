@@ -1,0 +1,100 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - img [ref=e8]
+  - alert [ref=e11]
+  - generic [ref=e64]:
+    - banner [ref=e65]:
+      - generic [ref=e66]:
+        - img [ref=e68]
+        - generic [ref=e70]:
+          - generic [ref=e71]: EXL Service
+          - generic [ref=e72]: Rate Extraction Agent
+      - generic [ref=e73]:
+        - generic [ref=e74]: sm_gontis
+        - button "Sign out" [ref=e75]
+    - main [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - heading "Sessions" [level=1] [ref=e79]
+          - paragraph [ref=e80]: All rate extraction sessions across users
+        - button "New session" [ref=e81]:
+          - img [ref=e82]
+          - text: New session
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - paragraph [ref=e86]: "4"
+          - paragraph [ref=e87]: Total sessions
+        - generic [ref=e88]:
+          - paragraph [ref=e89]: "1"
+          - paragraph [ref=e90]: In progress
+        - generic [ref=e91]:
+          - paragraph [ref=e92]: "0"
+          - paragraph [ref=e93]: Exported
+        - generic [ref=e94]:
+          - paragraph [ref=e95]: "0"
+          - paragraph [ref=e96]: Errors
+      - generic [ref=e97]:
+        - img [ref=e98]
+        - searchbox "Search by name, user, or agent type…" [ref=e100]
+      - table [ref=e102]:
+        - rowgroup [ref=e103]:
+          - row "Session name Created by Agent Status Created" [ref=e104]:
+            - columnheader "Session name" [ref=e105]
+            - columnheader "Created by" [ref=e106]
+            - columnheader "Agent" [ref=e107]
+            - columnheader "Status" [ref=e108]
+            - columnheader "Created" [ref=e109]
+            - columnheader [ref=e110]
+        - rowgroup [ref=e111]:
+          - row "Session Jun 5 sm_gontis rate_extraction_agent Idle Jun 5, 2026, 12:56 PM Open" [ref=e112]:
+            - cell "Session Jun 5" [ref=e113]
+            - cell "sm_gontis" [ref=e114]
+            - cell "rate_extraction_agent" [ref=e115]
+            - cell "Idle" [ref=e116]:
+              - generic [ref=e117]: Idle
+            - cell "Jun 5, 2026, 12:56 PM" [ref=e118]
+            - cell "Open" [ref=e119]:
+              - generic [ref=e120]:
+                - link "Open" [ref=e121] [cursor=pointer]:
+                  - /url: /session/141483a7-01fd-4998-9e31-65670e9be58f
+                - button "Delete session" [ref=e122]:
+                  - img [ref=e123]
+          - row "Session Jun 5 sm_gontis rate_extraction_agent Idle Jun 5, 2026, 12:18 PM Open" [ref=e125]:
+            - cell "Session Jun 5" [ref=e126]
+            - cell "sm_gontis" [ref=e127]
+            - cell "rate_extraction_agent" [ref=e128]
+            - cell "Idle" [ref=e129]:
+              - generic [ref=e130]: Idle
+            - cell "Jun 5, 2026, 12:18 PM" [ref=e131]
+            - cell "Open" [ref=e132]:
+              - generic [ref=e133]:
+                - link "Open" [ref=e134] [cursor=pointer]:
+                  - /url: /session/21e14fe1-3c2f-40df-9656-3b8d44e6b63c
+                - button "Delete session" [ref=e135]:
+                  - img [ref=e136]
+          - row "Session Jun 5 sm_gontis rate_extraction_agent Idle Jun 5, 2026, 12:17 PM Open" [ref=e138]:
+            - cell "Session Jun 5" [ref=e139]
+            - cell "sm_gontis" [ref=e140]
+            - cell "rate_extraction_agent" [ref=e141]
+            - cell "Idle" [ref=e142]:
+              - generic [ref=e143]: Idle
+            - cell "Jun 5, 2026, 12:17 PM" [ref=e144]
+            - cell "Open" [ref=e145]:
+              - generic [ref=e146]:
+                - link "Open" [ref=e147] [cursor=pointer]:
+                  - /url: /session/54739269-502e-4016-83d6-f92eb4f7a335
+                - button "Delete session" [ref=e148]:
+                  - img [ref=e149]
+          - row "2024 Annuitization Mortality with Improvement sm_gontis rate_extraction_agent Plan Ready Jun 5, 2026, 11:33 AM Open" [ref=e151]:
+            - cell "2024 Annuitization Mortality with Improvement" [ref=e152]
+            - cell "sm_gontis" [ref=e153]
+            - cell "rate_extraction_agent" [ref=e154]
+            - cell "Plan Ready" [ref=e155]:
+              - generic [ref=e156]: Plan Ready
+            - cell "Jun 5, 2026, 11:33 AM" [ref=e157]
+            - cell "Open" [ref=e158]:
+              - generic [ref=e159]:
+                - link "Open" [ref=e160] [cursor=pointer]:
+                  - /url: /session/38ef5e34-7eda-42b5-aeca-dde3c1c606fd
+                - button "Delete session" [ref=e161]:
+                  - img [ref=e162]

@@ -1,0 +1,63 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "Session May 21 May 21" [ref=e16] [cursor=pointer]:
+          - /url: /session/023d72e3-2ff0-4dc9-896d-142225d595ce
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: Session May 21
+            - paragraph [ref=e20]: May 21
+        - link "Session May 21 May 21" [ref=e21] [cursor=pointer]:
+          - /url: /session/3874b604-e7bd-4849-95a9-fa265ca499db
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: Session May 21
+            - paragraph [ref=e25]: May 21
+      - generic [ref=e26]:
+        - link "All sessions" [ref=e27] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e28]
+          - text: All sessions
+        - generic [ref=e30]:
+          - generic [ref=e31]: S
+          - generic [ref=e32]: sm_gontis
+          - button "Sign out" [ref=e33]:
+            - img [ref=e34]
+    - generic [ref=e36]:
+      - banner [ref=e37]:
+        - heading "Session May 21" [level=1] [ref=e40]
+        - generic [ref=e42]:
+          - generic [ref=e46]: Parse
+          - generic [ref=e51]: Plan
+          - generic [ref=e56]: Extract
+          - generic [ref=e61]: Review
+          - generic [ref=e66]: Export
+      - generic [ref=e70]:
+        - generic:
+          - generic [ref=e76]:
+            - button [ref=e78] [cursor=pointer]:
+              - img
+            - textbox "Ask about the extraction, or click + to upload a rate card…" [ref=e80]
+            - generic [ref=e82]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.
+  - generic [ref=e87] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e88]:
+      - img [ref=e89]
+    - generic [ref=e92]:
+      - button "Open issues overlay" [ref=e93]:
+        - generic [ref=e94]:
+          - generic [ref=e95]: "0"
+          - generic [ref=e96]: "1"
+        - generic [ref=e97]: Issue
+      - button "Collapse issues badge" [ref=e98]:
+        - img [ref=e99]
+  - alert [ref=e101]

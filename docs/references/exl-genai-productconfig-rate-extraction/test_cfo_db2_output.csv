@@ -1,0 +1,25 @@
+Rate ID,Rate Type,Gender,Band,UW Class,Age,Rate
+12347,issue_age,M,0,S,25,100.5
+12347,issue_age,M,0,N,25,90.25
+12347,issue_age,M,0,P,25,85.15
+12347,issue_age,M,0,T,25,95.4
+12347,issue_age,M,1,S,25,110.25
+12347,issue_age,M,1,N,25,98.75
+12347,issue_age,M,1,P,25,92.95
+12347,issue_age,M,1,T,25,104.45
+12347,issue_age,M,2,S,25,120.0
+12347,issue_age,M,2,N,25,107.25
+12347,issue_age,M,2,P,25,100.75
+12347,issue_age,M,2,T,25,113.5
+12348,issue_age,F,0,S,30,150.75
+12348,issue_age,F,0,N,30,135.25
+12348,issue_age,F,0,P,30,127.45
+12348,issue_age,F,0,T,30,142.95
+12348,issue_age,F,5,S,30,160.5
+12348,issue_age,F,5,N,30,143.7
+12348,issue_age,F,5,P,30,135.3
+12348,issue_age,F,5,T,30,152.1
+56789,issue_age,U,10,S,35,200.25
+56789,issue_age,U,10,N,35,179.5
+56789,issue_age,U,10,P,35,169.0
+56789,issue_age,U,10,T,35,189.75

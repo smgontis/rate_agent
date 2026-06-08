@@ -1,0 +1,28 @@
+- generic [active] [ref=e11]:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e10]
+  - generic [ref=e64]:
+    - banner [ref=e65]:
+      - generic [ref=e66]:
+        - img [ref=e68]
+        - generic [ref=e70]:
+          - generic [ref=e71]: EXL Service
+          - generic [ref=e72]: Rate Extraction Agent
+      - generic [ref=e73]:
+        - generic [ref=e74]: sm_gontis
+        - button "Sign out" [ref=e75]
+    - main [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - heading "Sessions" [level=1] [ref=e79]
+          - paragraph [ref=e80]: All rate extraction sessions across users
+        - button "New session" [ref=e81]:
+          - img [ref=e82]
+          - text: New session
+      - generic [ref=e84]:
+        - img [ref=e85]
+        - searchbox "Search by name, user, or agent type…" [ref=e87]
+      - generic [ref=e89]:
+        - paragraph [ref=e90]: No sessions yet. Create one to get started.
+        - button "Create first session" [ref=e91]

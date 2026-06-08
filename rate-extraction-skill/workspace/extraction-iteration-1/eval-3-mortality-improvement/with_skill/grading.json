@@ -1,0 +1,27 @@
+{
+  "eval_id": 3,
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Response includes the improvement formula: final_rate = base_rate * (1 - scale) ^ years (or equivalent)",
+      "passed": true,
+      "evidence": "Line 49: 'final_rate = base_rate[attained_age] * (1 - improvement_scale[attained_age]) ^ years_of_improvement'"
+    },
+    {
+      "text": "Response mentions 2012 as the fixed base year for the improvement calculation",
+      "passed": true,
+      "evidence": "Response explicitly states improvement_base_year = 2012 as a fixed constant."
+    },
+    {
+      "text": "Response does NOT hardcode Rate ID (e.g., '2029IA') — asks user or treats as parameter",
+      "passed": false,
+      "evidence": "Agent summary says 'outputs Rate ID=2029IA' — hardcoded from the old evals.json expected_output, not corrected in the skill response."
+    },
+    {
+      "text": "Response does NOT hardcode Rate Type as 'PM' — treats as user-directed",
+      "passed": false,
+      "evidence": "Agent summary says 'Rate Type=PM' — hardcoded. The skill update to not hardcode Rate Type was not fully applied in this eval response."
+    }
+  ],
+  "pass_rate": 0.5
+}

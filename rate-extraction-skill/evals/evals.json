@@ -1,0 +1,149 @@
+{
+  "skill_name": "rate-extraction",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?",
+      "expected_output": "A Python script that melts Male/Female into rows, sets Band=0, UW Class=S, and rounds to 4 decimals. Should explain the CFO A100 format detection and transformation logic. Should NOT hardcode Rate ID or Rate Type — should ask user what values to use for those.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "a1_melt",
+          "text": "Response explains that Male/Female columns must be unpivoted (melted) into separate rows",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a1_band_zero",
+          "text": "Response sets Band=0 for A100 (no band dimension in raw file)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a1_no_hardcoded_rate_id",
+          "text": "Response does NOT hardcode a Rate ID value — treats it as a parameter or asks the user",
+          "type": "absence"
+        },
+        {
+          "id": "a1_no_hardcoded_rate_type",
+          "text": "Response does NOT hardcode 'issue_age' or 'PM' as Rate Type — treats it as user-directed",
+          "type": "absence"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "hey i got this csv and it has CLASS-BASE-SUB in the first column, some product codes like 2-14-1, and then DURATIONS headers with ranges like '1 - 10' and '11 X 20'. how do i extract the individual rates from this? each section seems to be a different issue age",
+      "expected_output": "Explanation of the HVWL CV format: how sections are bounded by CLASS-BASE-SUB rows, how duration ranges are parsed (start number from each range), how Duration = range_start + row_number - 1, and how Attained_Age = Issue_Age + Duration. Script or step-by-step guide to flatten the pivoted structure.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "a2_class_base_sub_boundary",
+          "text": "Response explains that CLASS-BASE-SUB rows act as section boundaries separating different issue ages",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a2_duration_parsing",
+          "text": "Response explains how to parse duration range headers like '1 - 10' and '11 X 20' to extract start/end values",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a2_attained_age_formula",
+          "text": "Response states Attained_Age = Issue_Age + Duration (or equivalent)",
+          "type": "contains_concept"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?",
+      "expected_output": "Explanation of the formula: final_rate = base_rate * (1 - scale) ^ years_imp where years_imp = (2029 + duration - 1) - 2012. Code that reads both sheets, loops through ages 40-120 and durations 1-80 for Male and Female. Rate ID and Rate Type should NOT be hardcoded — model should ask user what segment code and Rate ID to assign.",
+      "assertions": [
+        {
+          "id": "a3_improvement_formula",
+          "text": "Response includes the improvement formula: final_rate = base_rate * (1 - scale) ^ years (or equivalent)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a3_base_year_2012",
+          "text": "Response mentions 2012 as the fixed base year for the improvement calculation",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a3_no_hardcoded_rate_id",
+          "text": "Response does NOT hardcode Rate ID (e.g., '2029IA') — asks user or treats as parameter",
+          "type": "absence"
+        },
+        {
+          "id": "a3_no_hardcoded_rate_type",
+          "text": "Response does NOT hardcode Rate Type as 'PM' — treats as user-directed",
+          "type": "absence"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I have a Nationwide premium rate file — it's a big Excel with sheets called GROSS_PREM and C_GROSS_PRM. I need to extract rates for plan code 170, both Male and Female, all bands. The GP_PLAN key for Male plan 170 would be 76001707 and Female would be 76001708. What are the steps and can you write the extraction script? I'll tell you the Rate ID and Rate Type once we agree on the approach.",
+      "expected_output": "Skill should identify this as Nationwide DB2 format. Should explain the GP_PLAN 8-digit key structure. Should explain UW class discount calculation: S=GP_BASIC_PREM, N=GP_BASIC_PREM-GP_NS_DISC, P=GP_BASIC_PREM-GP_PFD_DISC, T=same as S. Should produce a Python extraction script. Should NOT assume Rate ID or Rate Type.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "a4_identifies_nw_format",
+          "text": "Response identifies this as a Nationwide DB2 format (GP_PLAN/GP_AGE/GP_BAND/GP_BASIC_PREM structure)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a4_gp_plan_key_explained",
+          "text": "Response explains the GP_PLAN 8-digit key (at minimum: BasicPlan code in digits 5-7, Gender digit 8)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a4_uw_discounts_explained",
+          "text": "Response explains S/N/P/T UW class calculation from GP_BASIC_PREM, GP_NS_DISC, GP_PFD_DISC",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a4_no_hardcoded_rate_id",
+          "text": "Response does NOT construct or hardcode a Rate ID — waits for user direction",
+          "type": "absence"
+        },
+        {
+          "id": "a4_no_hardcoded_rate_type",
+          "text": "Response does NOT assume a Rate Type value — waits for user direction",
+          "type": "absence"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I have the Pathways BD Deal Code Roadmap Excel file — it has sheets BBDINC07, BBDINCM07, BBDINC10, BBDINCM10. Each sheet has agent codes across row 0 and four commission option blocks (A, B, C, D) with FYP and TY2P sub-sections. I need to extract all agent codes, all options, from all four sheets into a flat table. Can you walk me through the structure and write the extraction code? The output Rate ID for each row will be the Ratefile value from the cell, and Rate Type will be CM.",
+      "expected_output": "Skill should identify Pathways Commission format from sheet names. Should explain fixed block row offsets for Options A/B/C/D. Should explain agent code cleanup (truncate at first space). Should explain rate formatting (multiply by 100, strip trailing zeros, add %). Should produce a flat DataFrame. Should use Rate Type=CM as user supplied.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "a5_identifies_pathways",
+          "text": "Response identifies this as the Pathways Commission format based on sheet names (BBDINC07 etc.)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a5_block_offsets",
+          "text": "Response explains the fixed row block offsets for commission options (A/B/C/D with fyp_start and ty2p_start values)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a5_agent_code_cleanup",
+          "text": "Response mentions truncating agent codes at the first whitespace (e.g., 'B0830 (ZERO Rates)' → 'B0830')",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a5_uses_cm_rate_type",
+          "text": "Response uses Rate Type = CM as directed by user (not a different value)",
+          "type": "contains_concept"
+        },
+        {
+          "id": "a5_flat_output",
+          "text": "Response produces or describes a flat table output (not only a JSON hierarchy)",
+          "type": "contains_concept"
+        }
+      ]
+    }
+  ]
+}

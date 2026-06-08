@@ -1,0 +1,295 @@
+- generic [ref=e10]:
+  - generic [ref=e11]:
+    - complementary [ref=e12]:
+      - generic [ref=e13]:
+        - img [ref=e15]
+        - generic [ref=e17]:
+          - generic [ref=e18]: EXL Service
+          - generic [ref=e19]: Rate Extraction
+      - button "New session" [ref=e21]:
+        - img [ref=e22]
+        - text: New session
+      - navigation [ref=e24]:
+        - link "hvwl-fresh-test May 13" [ref=e25] [cursor=pointer]:
+          - /url: /session/df779f53-0ca9-4fe0-8047-0ec0aa42492f
+          - generic [ref=e27]:
+            - paragraph [ref=e28]: hvwl-fresh-test
+            - paragraph [ref=e29]: May 13
+        - link "hvwl-postfix-test May 13" [ref=e30] [cursor=pointer]:
+          - /url: /session/ae31b87e-3b9b-4657-8a02-da74d3a548b9
+          - generic [ref=e32]:
+            - paragraph [ref=e33]: hvwl-postfix-test
+            - paragraph [ref=e34]: May 13
+        - link "hvwl-reload-test May 13" [ref=e35] [cursor=pointer]:
+          - /url: /session/ba97d6ed-a41c-4406-9022-b09a0baa1641
+          - generic [ref=e37]:
+            - paragraph [ref=e38]: hvwl-reload-test
+            - paragraph [ref=e39]: May 13
+        - link "test1 May 13" [ref=e40] [cursor=pointer]:
+          - /url: /session/d24708a6-eaa5-4795-8dc2-4417a02d3f1a
+          - generic [ref=e42]:
+            - paragraph [ref=e43]: test1
+            - paragraph [ref=e44]: May 13
+        - link "rate_test1 May 13" [ref=e45] [cursor=pointer]:
+          - /url: /session/99af4a69-fb34-46ad-af1e-644f5d32b58b
+          - generic [ref=e47]:
+            - paragraph [ref=e48]: rate_test1
+            - paragraph [ref=e49]: May 13
+        - link "rert2 May 13" [ref=e50] [cursor=pointer]:
+          - /url: /session/cb416085-a16f-4450-bb92-2d1d7a0da2f0
+          - generic [ref=e52]:
+            - paragraph [ref=e53]: rert2
+            - paragraph [ref=e54]: May 13
+        - link "debug-test-1354 May 13" [ref=e55] [cursor=pointer]:
+          - /url: /session/fdeda39b-2f50-4bc6-b3df-7f8674b0131a
+          - generic [ref=e57]:
+            - paragraph [ref=e58]: debug-test-1354
+            - paragraph [ref=e59]: May 13
+        - link "rate_test1 May 13" [ref=e60] [cursor=pointer]:
+          - /url: /session/8d405828-8d7e-4c6d-98d5-0a04e2dddb54
+          - generic [ref=e62]:
+            - paragraph [ref=e63]: rate_test1
+            - paragraph [ref=e64]: May 13
+        - link "excel-test-1435 May 13" [ref=e65] [cursor=pointer]:
+          - /url: /session/cc714391-1957-4400-adf8-c15fad8ba3dc
+          - generic [ref=e67]:
+            - paragraph [ref=e68]: excel-test-1435
+            - paragraph [ref=e69]: May 13
+        - link "xlsx-fix-test May 13" [ref=e70] [cursor=pointer]:
+          - /url: /session/7fe9abff-239f-4621-992e-ec1f41657255
+          - generic [ref=e72]:
+            - paragraph [ref=e73]: xlsx-fix-test
+            - paragraph [ref=e74]: May 13
+        - link "xlsx-test2 May 13" [ref=e75] [cursor=pointer]:
+          - /url: /session/54dc8adb-3fdb-4574-aea4-0286415df922
+          - generic [ref=e77]:
+            - paragraph [ref=e78]: xlsx-test2
+            - paragraph [ref=e79]: May 13
+        - link "hvwl-test-summary May 13" [ref=e80] [cursor=pointer]:
+          - /url: /session/317d0d78-cf57-4a2d-8f02-5a4e4621d97a
+          - generic [ref=e82]:
+            - paragraph [ref=e83]: hvwl-test-summary
+            - paragraph [ref=e84]: May 13
+      - generic [ref=e85]:
+        - link "All sessions" [ref=e86] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e87]
+          - text: All sessions
+        - generic [ref=e89]:
+          - generic [ref=e90]: S
+          - generic [ref=e91]: sm_gontis
+          - button "Sign out" [ref=e92]:
+            - img [ref=e93]
+    - generic [ref=e95]:
+      - banner [ref=e96]:
+        - generic [ref=e97]:
+          - heading "xlsx-test2" [level=1] [ref=e99]
+          - generic [ref=e100]: · HVWL_CV-Rates.xlsx
+        - generic [ref=e102]:
+          - generic [ref=e106]: Parse
+          - generic [ref=e111]: Plan
+          - generic [ref=e116]: Extract
+          - generic [ref=e121]: Review
+          - generic [ref=e126]: Export
+      - generic [ref=e130]:
+        - generic:
+          - generic [ref=e138]:
+            - button [ref=e140] [cursor=pointer]:
+              - img
+            - textbox "Type a message..." [ref=e142]
+            - generic [ref=e144]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.
+  - generic [active]:
+    - generic [ref=e157]:
+      - generic [ref=e158]:
+        - generic [ref=e159]:
+          - navigation [ref=e160]:
+            - button "previous" [disabled] [ref=e161]:
+              - img "previous" [ref=e162]
+            - generic [ref=e164]:
+              - generic [ref=e165]: 1/
+              - text: "1"
+            - button "next" [disabled] [ref=e166]:
+              - img "next" [ref=e167]
+          - img
+        - generic [ref=e169]:
+          - link "Next.js 16.2.4 (stale) Turbopack" [ref=e170] [cursor=pointer]:
+            - /url: https://nextjs.org/docs/messages/version-staleness
+            - img [ref=e171]
+            - generic "There is a newer version (16.2.6) available, upgrade recommended!" [ref=e173]: Next.js 16.2.4 (stale)
+            - generic [ref=e174]: Turbopack
+          - img
+      - generic [ref=e175]:
+        - dialog "Console Error" [ref=e176]:
+          - generic [ref=e179]:
+            - generic [ref=e180]:
+              - generic [ref=e181]:
+                - generic [ref=e183]: Console Error
+                - generic [ref=e184]:
+                  - button "Copy Error Info" [ref=e185] [cursor=pointer]:
+                    - img [ref=e186]
+                  - link "Go to related documentation" [ref=e188] [cursor=pointer]:
+                    - /url: https://react.dev/link/warning-keys
+                    - img [ref=e189]
+                  - button "Attach Node.js inspector" [ref=e191] [cursor=pointer]:
+                    - img [ref=e192]
+              - generic [ref=e201]:
+                - text: "Each child in a list should have a unique \"key\" prop. Check the render method of `CopilotKitProvider`. See"
+                - link "https://react.dev/link/warning-keys" [ref=e202] [cursor=pointer]:
+                  - /url: https://react.dev/link/warning-keys
+                - text: for more information.
+            - generic [ref=e204]:
+              - paragraph [ref=e206]:
+                - text: Call Stack
+                - generic [ref=e207]: "21"
+              - generic [ref=e208]:
+                - generic [ref=e209]:
+                  - text: createConsoleError
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e210] [cursor=pointer]:
+                    - img [ref=e211]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_115brz8._.js (2333:71)
+              - generic [ref=e213]:
+                - generic [ref=e214]:
+                  - text: handleConsoleError
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e215] [cursor=pointer]:
+                    - img [ref=e216]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_115brz8._.js (3119:54)
+              - generic [ref=e218]:
+                - generic [ref=e219]:
+                  - text: console.error
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e220] [cursor=pointer]:
+                    - img [ref=e221]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_115brz8._.js (3266:57)
+              - generic [ref=e223]:
+                - generic [ref=e224]:
+                  - text: <unknown>
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e225] [cursor=pointer]:
+                    - img [ref=e226]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (15127:29)
+              - generic [ref=e228]:
+                - generic [ref=e229]:
+                  - text: runWithFiberInDEV
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e230] [cursor=pointer]:
+                    - img [ref=e231]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (965:74)
+              - generic [ref=e233]:
+                - generic [ref=e234]:
+                  - text: warnForMissingKey
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e235] [cursor=pointer]:
+                    - img [ref=e236]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (15126:17)
+              - generic [ref=e238]:
+                - generic [ref=e239]:
+                  - text: warnOnInvalidKey
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e240] [cursor=pointer]:
+                    - img [ref=e241]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (4091:21)
+              - generic [ref=e243]:
+                - generic [ref=e244]:
+                  - text: warnOnInvalidKey
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e245] [cursor=pointer]:
+                    - img [ref=e246]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (4108:49)
+              - generic [ref=e248]:
+                - generic [ref=e249]:
+                  - text: reconcileChildrenArray
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e250] [cursor=pointer]:
+                    - img [ref=e251]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (4129:160)
+              - generic [ref=e253]:
+                - generic [ref=e254]:
+                  - text: reconcileChildFibersImpl
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e255] [cursor=pointer]:
+                    - img [ref=e256]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (4236:51)
+              - generic [ref=e258]:
+                - generic [ref=e259]:
+                  - text: <unknown>
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e260] [cursor=pointer]:
+                    - img [ref=e261]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (4261:39)
+              - generic [ref=e263]:
+                - generic [ref=e264]:
+                  - text: reconcileChildren
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e265] [cursor=pointer]:
+                    - img [ref=e266]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (5898:51)
+              - generic [ref=e268]:
+                - generic [ref=e269]:
+                  - text: updateContextProvider
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e270] [cursor=pointer]:
+                    - img [ref=e271]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (6538:9)
+              - generic [ref=e273]:
+                - generic [ref=e274]:
+                  - text: beginWork
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e275] [cursor=pointer]:
+                    - img [ref=e276]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (6774:24)
+              - generic [ref=e278]:
+                - generic [ref=e279]:
+                  - text: runWithFiberInDEV
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e280] [cursor=pointer]:
+                    - img [ref=e281]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (965:74)
+              - generic [ref=e283]:
+                - generic [ref=e284]:
+                  - text: performUnitOfWork
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e285] [cursor=pointer]:
+                    - img [ref=e286]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (9555:97)
+              - generic [ref=e288]:
+                - generic [ref=e289]:
+                  - text: workLoopConcurrentByScheduler
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e290] [cursor=pointer]:
+                    - img [ref=e291]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (9551:58)
+              - generic [ref=e293]:
+                - generic [ref=e294]:
+                  - text: renderRootConcurrent
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e295] [cursor=pointer]:
+                    - img [ref=e296]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (9534:71)
+              - generic [ref=e298]:
+                - generic [ref=e299]:
+                  - text: performWorkOnRoot
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e300] [cursor=pointer]:
+                    - img [ref=e301]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (9061:150)
+              - generic [ref=e303]:
+                - generic [ref=e304]:
+                  - text: performWorkOnRootViaSchedulerTask
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e305] [cursor=pointer]:
+                    - img [ref=e306]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js (10255:9)
+              - generic [ref=e308]:
+                - generic [ref=e309]:
+                  - text: MessagePort.performWorkUntilDeadline
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e310] [cursor=pointer]:
+                    - img [ref=e311]
+                - text: file:///C:/Users/sm_gontis/OneDrive%20-%20EXLService.com%20(I)%20Pvt.%20Ltd/Desktop/Jira/LAI-1393/frontend/.next/dev/static/chunks/node_modules_next_dist_compiled_0rpq4pf._.js (2647:64)
+          - generic [ref=e313]: "1"
+          - generic [ref=e314]: "2"
+        - contentinfo [ref=e315]:
+          - region "Error feedback" [ref=e316]:
+            - paragraph [ref=e317]:
+              - link "Was this helpful?" [ref=e318] [cursor=pointer]:
+                - /url: https://nextjs.org/telemetry#error-feedback
+            - button "Mark as helpful" [ref=e319] [cursor=pointer]:
+              - img [ref=e320]
+            - button "Mark as not helpful" [ref=e323] [cursor=pointer]:
+              - img [ref=e324]
+    - generic [ref=e5] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e6]:
+        - img [ref=e7]
+      - generic [ref=e145]:
+        - button "Open issues overlay" [ref=e146]:
+          - generic [ref=e147]:
+            - generic [ref=e148]: "0"
+            - generic [ref=e149]: "1"
+          - generic [ref=e150]: Issue
+        - button "Collapse issues badge" [ref=e151]:
+          - img [ref=e152]
+  - alert [ref=e154]

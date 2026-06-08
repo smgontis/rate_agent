@@ -1,0 +1,5818 @@
+{
+  "BBDINC07": {
+    "B0851": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0851IB07A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0851IB07B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0851IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0851IB07C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0851IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0850IB07A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0850IB07B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0850IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0850IB07C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0850IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0841": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0841IB07A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0841IB07B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0841IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0841IB07C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0841IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0840": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0840IB07A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0840IB07B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0840IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0840IB07C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0840IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0810IB07A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0810IB07B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0810IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0810IB07C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0810IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0805IB07A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0805IB07B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0805IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B0805IB07C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0805IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1051": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1051IB07A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1051IB07B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1051IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1051IB07C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1051IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1050": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1050IB07A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1050IB07B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1050IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1050IB07C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1050IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1041": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1041IB07A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1041IB07B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1041IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1041IB07C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1041IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1040": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1040IB07A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1040IB07B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1040IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1040IB07C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1040IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1030": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1020": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1010": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1010IB07A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1010IB07B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1010IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1010IB07C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1010IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1005": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1005IB07A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1005IB07B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1005IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B1005IB07C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1005IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "TOP50": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "TOP50IB07A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "TOP50IB07B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "TOP50IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "TOP50IB07C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "TOP50IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3850IB07A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3850IB07B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3850IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3850IB07C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3850IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3850IB07D",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3850IBT7D",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3810IB07A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3810IB07B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3810IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3810IB07C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3810IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3810IB07D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3810IBT7D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    },
+    "B3805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3805IB07A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3805IB07B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3805IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3805IB07C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3805IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB07",
+          "Ratefile": "B3805IB07D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3805IBT7D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    }
+  },
+  "BBDINCM07": {
+    "B0851": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0851IBM7A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0851IBM7B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0851IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0851IBM7C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0851IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0850IBM7A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0850IBM7B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0850IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0850IBM7C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0850IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0841": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0841IBM7A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0841IBM7B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0841IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0841IBM7C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0841IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0840": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0840IBM7A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0840IBM7B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0840IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0840IBM7C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0840IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0810IBM7A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0810IBM7B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0810IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0810IBM7C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0810IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0805IBM7A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0805IBM7B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0805IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B0805IBM7C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B0805IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1051": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1051IBM7A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1051IBM7B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1051IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1051IBM7C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1051IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1050": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1050IBM7A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1050IBM7B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1050IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1050IBM7C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1050IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1041": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1041IBM7A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1041IBM7B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1041IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1041IBM7C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1041IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1040": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1040IBM7A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1040IBM7B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1040IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1040IBM7C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1040IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1030": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1020": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1010": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1010IBM7A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1010IBM7B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1010IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1010IBM7C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1010IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1005": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1005IBM7A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1005IBM7B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1005IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B1005IBM7C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B1005IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "TOP50": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "TOP50IBM7A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "TOP50IBM7B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "TOP50IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "TOP50IBM7C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "TOP50IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3850IBM7A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3850IBM7B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3850IBT7B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3850IBM7C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3850IBT7C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3850IBM7D",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3850IBT7D",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3810IBM7A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3810IBM7B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3810IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3810IBM7C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3810IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3810IBM7D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3810IBT7D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    },
+    "B3805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3805IBM7A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3805IBM7B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3805IBT7B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3805IBM7C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3805IBT7C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM07",
+          "Ratefile": "B3805IBM7D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT07",
+          "Ratefile": "B3805IBT7D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    }
+  },
+  "BBDINC10": {
+    "B0851": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0851IB10A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0851IB10B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0851IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0851IB10C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0851IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0850IB10A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0850IB10B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0850IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0850IB10C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0850IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0841": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0841IB10A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0841IB10B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0841IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0841IB10C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0841IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0840": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0840IB10A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0840IB10B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0840IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0840IB10C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0840IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0810IB10A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0810IB10B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0810IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0810IB10C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0810IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0805IB10A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0805IB10B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0805IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B0805IB10C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0805IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1051": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1051IB10A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1051IB10B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1051IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1051IB10C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1051IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1050": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1050IB10A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1050IB10B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1050IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1050IB10C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1050IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1041": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1041IB10A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1041IB10B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1041IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1041IB10C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1041IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1040": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1040IB10A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1040IB10B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1040IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1040IB10C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1040IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1030": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1020": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1010": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1010IB10A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1010IB10B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1010IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1010IB10C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1010IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1005": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1005IB10A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1005IB10B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1005IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B1005IB10C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1005IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "TOP50": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "TOP50IB10A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "TOP50IB10B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "TOP50IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "TOP50IB10C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "TOP50IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3850IB10A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3850IB10B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3850IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3850IB10C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3850IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3850IB10D",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3850IBT1D",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3810IB10A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3810IB10B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3810IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3810IB10C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3810IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3810IB10D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3810IBT1D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    },
+    "B3805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3805IB10A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3805IB10B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3805IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3805IB10C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3805IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IB10",
+          "Ratefile": "B3805IB10D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B3805IBT1D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    }
+  },
+  "BBDINCM10": {
+    "B0851": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0851IBM1A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0851IBM1B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0851IBM1C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0850IBM1A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0850IBM1B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0850IBM1C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0841": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0841IBM1A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0841IBM1B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0841IBM1C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0840": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0840IBM1A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0840IBM1B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0840IBM1C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0810IBM1A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0810IBM1B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0810IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0810IBM1C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0810IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B0805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0805IBM1A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0805IBM1B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0805IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B0805IBM1C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B0805IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1051": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1051IBM1A",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1051IBM1B",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1051IBM1C",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1050": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1050IBM1A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1050IBM1B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1050IBM1C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1041": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1041IBM1A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1041IBM1B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1041IBM1C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1040": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1040IBM1A",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1040IBM1B",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1040IBM1C",
+          "age_0_70": "1%",
+          "age_71_75": "1%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1030": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1020": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1010": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1010IBM1A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1010IBM1B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1010IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1010IBM1C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1010IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B1005": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1005IBM1A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1005IBM1B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1005IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B1005IBM1C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "B1005IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "TOP50": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "TOP50IBM1A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "TOP50IBM1B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "TOP50IBM1C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3850": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3850IBM1A",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3850IBM1B",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3850IBT1B",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3850IBM1C",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3850IBT1C",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3850IBM1D",
+          "age_0_70": "0.1%",
+          "age_71_75": "0.1%",
+          "age_76_85": "0.1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3850IBT1D",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3830": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3820": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "ZERO",
+          "age_0_70": "0%",
+          "age_71_75": "0%",
+          "age_76_85": "0%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      }
+    },
+    "B3810": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3810IBM1A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3810IBM1B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3810IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3810IBM1C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3810IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3810IBM1D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3810IBT1D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    },
+    "B3805": {
+      "A": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3805IBM1A",
+          "age_0_70": "6%",
+          "age_71_75": "6%",
+          "age_76_85": "4.25%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "ZERO",
+          "age_0_70_durations_2_to_99": "0%",
+          "age_71_75_durations_2_to_99": "0%",
+          "age_76_85_durations_2_to_99": "0%"
+        }
+      },
+      "B": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3805IBM1B",
+          "age_0_70": "3%",
+          "age_71_75": "3%",
+          "age_76_85": "2%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3805IBT1B",
+          "age_0_70_durations_2_to_99": "0.125%",
+          "age_71_75_durations_2_to_99": "0.125%",
+          "age_76_85_durations_2_to_99": "0.1%"
+        }
+      },
+      "C": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3805IBM1C",
+          "age_0_70": "1.25%",
+          "age_71_75": "1.25%",
+          "age_76_85": "1%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3805IBT1C",
+          "age_0_70_durations_2_to_99": "0.25%",
+          "age_71_75_durations_2_to_99": "0.25%",
+          "age_76_85_durations_2_to_99": "0.2125%"
+        }
+      },
+      "D": {
+        "FYP": {
+          "Commission Class": "IBM10",
+          "Ratefile": "B3805IBM1D",
+          "age_0_70": "0.625%",
+          "age_71_75": "0.625%",
+          "age_76_85": "0.38%"
+        },
+        "TY2P": {
+          "Commission Class": "IBT10",
+          "Ratefile": "BT3805IBT1D",
+          "age_0_70_durations_2_to_99": "0.5%",
+          "age_71_75_durations_2_to_99": "0.5%",
+          "age_76_85_durations_2_to_99": "0.425%"
+        }
+      }
+    }
+  }
+}

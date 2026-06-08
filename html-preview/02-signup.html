@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    body { height: 100vh; overflow: hidden; }
+    .auth-layout {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      height: 100vh;
+    }
+    .brand-panel {
+      background: var(--exl-midnight);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-3xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .panel-logo { position: relative; z-index: 1; }
+    .panel-hero { position: relative; z-index: 1; margin-top: var(--space-4xl); }
+    .panel-hero h1 {
+      font-size: 1.875rem; font-weight: 700;
+      color: #fff; line-height: 1.25;
+      margin-bottom: var(--space-xl); max-width: 320px;
+    }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-md); }
+    .feature-item { display: flex; align-items: center; gap: var(--space-sm); color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+    .feature-dot { width: 6px; height: 6px; background: var(--exl-orange); border-radius: 50%; flex-shrink: 0; }
+    .panel-footer { position: relative; z-index: 1; color: rgba(255,255,255,0.35); font-size: 0.75rem; letter-spacing: 0.04em; }
+    .form-panel { display: flex; align-items: center; justify-content: center; background: var(--surface); }
+    .form-box { width: 100%; max-width: 420px; padding: 0 var(--space-lg); }
+    .form-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--exl-orange); margin-bottom: var(--space-sm); }
+    .form-box h2 { font-size: 1.75rem; font-weight: 700; color: var(--exl-midnight); margin-bottom: var(--space-xs); }
+    .form-sub { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: var(--space-xl); }
+    .form-group { margin-bottom: var(--space-md); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    .form-footer-link { margin-top: var(--space-lg); text-align: center; font-size: 0.875rem; color: var(--ink-muted); }
+    .form-footer-link a { color: var(--exl-midnight); font-weight: 600; text-decoration: underline; }
+    .password-strength { margin-top: 6px; }
+    .strength-bar { display: flex; gap: 4px; margin-bottom: 4px; }
+    .strength-seg { flex: 1; height: 3px; border-radius: 2px; background: var(--surface-border); transition: background 0.2s; }
+    .strength-seg.filled-weak   { background: var(--danger); }
+    .strength-seg.filled-fair   { background: var(--warning); }
+    .strength-seg.filled-strong { background: var(--success); }
+    .strength-label { font-size: 0.72rem; color: var(--ink-faint); }
+    .strength-label.weak   { color: var(--danger); }
+    .strength-label.fair   { color: var(--warning); }
+    .strength-label.strong { color: var(--success); }
+  </style>
+</head>
+<body>
+<div class="auth-layout">
+
+  <!-- LEFT BRAND PANEL -->
+  <aside class="brand-panel">
+    <div class="panel-logo">
+      <div class="brand-mark">
+        <div class="brand-icon">EXL</div>
+        <div class="brand-text">
+          <span class="service">EXL Service</span>
+          <span class="product">Rate Extraction Agent</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel-hero">
+      <h1>Extract insurance rates in minutes, not hours.</h1>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-dot"></span> PDF &amp; Excel rate manual ingestion</li>
+        <li class="feature-item"><span class="feature-dot"></span> Human-in-the-loop review &amp; correction</li>
+        <li class="feature-item"><span class="feature-dot"></span> LifePRO-ready CSV export</li>
+      </ul>
+    </div>
+    <div class="panel-footer">Powered by Claude on AWS Bedrock</div>
+  </aside>
+
+  <!-- RIGHT FORM PANEL -->
+  <main class="form-panel">
+    <div class="form-box animate-fade-up">
+      <p class="form-eyebrow">Create account</p>
+      <h2>Get started</h2>
+      <p class="form-sub">Create your EXL Rate Extraction account.</p>
+
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First name</label>
+            <input class="input" id="first-name" type="text" placeholder="Jane" autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last name</label>
+            <input class="input" id="last-name" type="text" placeholder="Smith" autocomplete="family-name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Work email</label>
+          <input class="input" id="email" type="email" placeholder="jane@exlservice.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input class="input" id="password" type="password" placeholder="Create a password" autocomplete="new-password" />
+          <!-- Password strength indicator -->
+          <div class="password-strength">
+            <div class="strength-bar">
+              <div class="strength-seg filled-strong"></div>
+              <div class="strength-seg filled-strong"></div>
+              <div class="strength-seg filled-strong"></div>
+              <div class="strength-seg"></div>
+            </div>
+            <span class="strength-label strong">Strong</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm password</label>
+          <input class="input" id="confirm-password" type="password" placeholder="Repeat password" autocomplete="new-password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full" style="margin-top: var(--space-lg);">
+          Create account
+        </button>
+      </form>
+
+      <p class="form-footer-link">
+        Already have an account? <a href="01-login.html">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>

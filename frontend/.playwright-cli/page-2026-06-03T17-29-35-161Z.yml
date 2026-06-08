@@ -1,0 +1,82 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "2024 Annuitization Mortality with Improvement Jun 3" [ref=e16] [cursor=pointer]:
+          - /url: /session/6b594c1f-8e21-4fc1-b27a-dbd8ec129ab0
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e20]: Jun 3
+        - link "2024 Annuitization Mortality with Improvement Jun 3" [ref=e21] [cursor=pointer]:
+          - /url: /session/18c343e1-2b13-4149-9e68-3a29176a9f8b
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e25]: Jun 3
+        - link "Session Jun 3 Jun 3" [ref=e26] [cursor=pointer]:
+          - /url: /session/53ed7ede-3fc9-4b27-a4bc-b026cc90b072
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: Session Jun 3
+            - paragraph [ref=e30]: Jun 3
+        - link "Session Jun 3 Jun 3" [ref=e31] [cursor=pointer]:
+          - /url: /session/d159a9a3-fea4-4460-a706-e3c8abfd114e
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: Session Jun 3
+            - paragraph [ref=e35]: Jun 3
+        - link "Session Jun 3 Jun 3" [ref=e36] [cursor=pointer]:
+          - /url: /session/9c27bd51-f18e-41dd-b10b-b7957ce34ff0
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: Session Jun 3
+            - paragraph [ref=e40]: Jun 3
+        - link "Session Jun 3 Jun 3" [ref=e41] [cursor=pointer]:
+          - /url: /session/1663347b-0f6e-485b-befd-4e04cbd572dd
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: Session Jun 3
+            - paragraph [ref=e45]: Jun 3
+      - generic [ref=e46]:
+        - link "All sessions" [ref=e47] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e48]
+          - text: All sessions
+        - generic [ref=e50]:
+          - generic [ref=e51]: S
+          - generic [ref=e52]: sm_gontis
+          - button "Sign out" [ref=e53]:
+            - img [ref=e54]
+    - generic [ref=e56]:
+      - banner [ref=e57]:
+        - heading "Session Jun 3" [level=1] [ref=e60]
+        - generic [ref=e62]:
+          - generic [ref=e66]: Parse
+          - generic [ref=e71]: Plan
+          - generic [ref=e76]: Extract
+          - generic [ref=e81]: Review
+          - generic [ref=e86]: Export
+      - generic [ref=e90]:
+        - generic [ref=e97]:
+          - img [ref=e99]
+          - generic [ref=e101]:
+            - paragraph [ref=e102]: Upload a rate card to get started
+            - paragraph [ref=e103]:
+              - text: Click
+              - strong [ref=e104]: +
+              - text: to attach a PDF or Excel file, or type a question below
+        - generic [ref=e106]:
+          - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e107]
+          - generic [ref=e108]:
+            - generic "Attach files" [ref=e109]:
+              - button [ref=e110] [cursor=pointer]:
+                - img [ref=e111]
+            - generic "Send message" [ref=e113]:
+              - button [disabled]:
+                - img
+  - button "Open Next.js Dev Tools" [ref=e119] [cursor=pointer]:
+    - img [ref=e120]
+  - alert [ref=e123]

@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── EXL Brand Colors ──────────────────────────────────────────── */
+  /* Primary */
+  --color-exl-orange:       #FB4E0B;  /* Pantone 172 C — hero CTA accent */
+  --color-exl-orange-hover: #E04409;  /* darkened for hover states */
+  --color-exl-orange-press: #C73A07;  /* deeper for active/press */
+  --color-exl-midnight:     #005071;  /* Pantone 3025 C — primary headings, dark surfaces */
+  --color-exl-slate:        #2E3643;  /* Pantone 433 C — body text, secondary elements */
+
+  /* Tints */
+  --color-exl-midnight-70:  #4D8BA5;
+  --color-exl-midnight-40:  #99B8C9;
+  --color-exl-slate-70:     #636B76;
+  --color-exl-slate-40:     #A9AEB5;
+  --color-exl-light-blue:   #DCF3FA;  /* Pantone 628 C — tinted section backgrounds */
+  --color-exl-light-blue-50:#EDF9FC;  /* lightest surface tint */
+
+  /* Semantic aliases (used by Tailwind utilities) */
+  --color-brand-600: #FB4E0B;  /* maps .text-brand-600 → orange */
+  --color-brand-700: #E04409;
+  --color-brand-50:  #FFF2EE;
+  --color-brand-100: #FFE0D5;
+  --color-brand-200: #FFBDAA;
+  --color-brand-300: #FF9980;
+  --color-brand-400: #FF7A5C;
+  --color-brand-500: #FB4E0B;
+  --color-brand-900: #7A1E00;
+
+  --color-surface:        #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #EDF9FC;   /* Light Blue 50% — EXL tinted surface */
+  --color-surface-border: #E5E7EB;
+
+  --color-ink:       #005071;   /* Midnight Blue — primary text */
+  --color-ink-muted: #636B76;   /* Slate Gray 70% */
+  --color-ink-faint: #A9AEB5;   /* Slate Gray 40% — placeholder, disabled */
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger:  #dc2626;
+
+  /* ── EXL Typography ────────────────────────────────────────────── */
+  --font-sans: "Yantramanav", "Calibri", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── EXL Spacing Scale ─────────────────────────────────────────── */
+  --exl-spacing-xs:  4px;
+  --exl-spacing-sm:  8px;
+  --exl-spacing-md:  16px;
+  --exl-spacing-lg:  24px;
+  --exl-spacing-xl:  32px;
+  --exl-spacing-2xl: 48px;
+  --exl-spacing-3xl: 64px;
+  --exl-spacing-4xl: 80px;
+
+  /* ── Animations (retained) ─────────────────────────────────────── */
+  --animate-fade-up:       fade-up 0.25s ease-out both;
+  --animate-fade-in:       fade-in 0.2s ease-out both;
+  --animate-slide-in-left: slide-in-left 0.2s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+}
+
+@layer base {
+  :root {
+    --font-yantramanav: "Yantramanav", "Calibri", "Helvetica Neue", Arial, sans-serif;
+    --font-jetbrains:   "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans;
+    font-weight: 300;
+    /* EXL: global -0.01em letter-spacing on Yantramanav (brand spec) */
+    letter-spacing: -0.01em;
+  }
+
+  /* EXL: sentence case enforced — headings inherit, never uppercase */
+  h1, h2, h3, h4, h5, h6 {
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--color-exl-midnight);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-exl-midnight);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ── Buttons ────────────────────────────────────────────────────── */
+
+  /* Primary CTA — EXL Orange */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3 rounded
+           text-white text-sm font-bold
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+    background-color: var(--color-exl-orange);
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover  { background-color: var(--color-exl-orange-hover); }
+  .btn-primary:active { background-color: var(--color-exl-orange-press); transform: scale(0.98); }
+
+  /* Secondary — Midnight Blue outline */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3 rounded
+           text-sm font-medium bg-transparent
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+    color: var(--color-exl-midnight);
+    border: 2px solid var(--color-exl-midnight);
+    letter-spacing: -0.01em;
+  }
+  .btn-secondary:hover { background-color: var(--color-exl-midnight); color: #fff; }
+
+  /* Ghost — orange text link style */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded
+           text-sm font-medium bg-transparent border-0
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+    color: var(--color-exl-orange);
+    letter-spacing: -0.01em;
+  }
+  .btn-ghost:hover { background-color: var(--color-exl-light-blue-50); color: var(--color-exl-orange-hover); }
+
+  /* Danger */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded
+           text-sm font-semibold
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+    background-color: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+  }
+  .btn-danger:hover { background-color: rgba(220, 38, 38, 0.2); }
+
+  .btn-ghost-danger {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded
+           text-sm font-medium bg-transparent border-0
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+    color: #dc2626;
+  }
+  .btn-ghost-danger:hover { background-color: rgba(220, 38, 38, 0.1); }
+
+  /* ── Form Input ─────────────────────────────────────────────────── */
+  .input {
+    @apply w-full text-sm bg-white transition-all duration-150;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1px solid #B0B7C3;
+    color: var(--color-exl-slate);
+    font-family: var(--font-yantramanav);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .input::placeholder { color: var(--color-exl-slate-40); }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-exl-midnight);
+    box-shadow: 0 0 0 2px var(--color-exl-midnight);
+    box-shadow: 0 0 0 2px rgba(0, 80, 113, 0.25);
+  }
+
+  /* ── Card ───────────────────────────────────────────────────────── */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-surface-border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(46, 54, 67, 0.12); }
+
+  /* ── Badge ──────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Section alternating backgrounds ──────────────────────────── */
+  .section-white { background-color: #FFFFFF; }
+  .section-tint  { background-color: var(--color-exl-light-blue-50); }
+  .section-dark  {
+    background-color: var(--color-exl-midnight);
+    color: #FFFFFF;
+  }
+  .section-dark h1,
+  .section-dark h2,
+  .section-dark h3 { color: #FFFFFF; }
+
+  /* ── Navigation ─────────────────────────────────────────────────── */
+  .nav-exl {
+    background-color: var(--color-exl-midnight);
+    padding: 0 var(--exl-spacing-3xl);
+    height: 64px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-exl a {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-exl a:hover { color: var(--color-exl-orange); }
+}
+
+/* ── CopilotKit: EXL brand theme override ───────────────────────────── */
+/* Targets the [data-copilotkit] scope so we only override inside the chat */
+[data-copilotkit] {
+  /* min-height:0 so BoundScrollView gets a bounded height and auto-scroll fires */
+  min-height: 0;
+
+  /* Fonts */
+  --cpk-default-font-family: "Yantramanav", "Calibri", "Helvetica Neue", Arial, sans-serif;
+  --cpk-default-mono-font-family: "JetBrains Mono", ui-monospace, monospace;
+
+  /* EXL Orange as the primary interactive color (send button, user bubble, links) */
+  --primary: 22.7 96.5% 51%;          /* oklch approx for #FB4E0B */
+  --primary-foreground: 0 0% 100%;    /* white text on orange */
+
+  /* EXL Midnight Blue as foreground / text */
+  --foreground: 200.8 100% 22.2%;     /* oklch approx for #005071 */
+  --card-foreground: 200.8 100% 22.2%;
+
+  /* EXL Light Blue 50% as surface tint (chat background) */
+  --background: 195 77.8% 97%;        /* oklch approx for #EDF9FC */
+  --card: 0 0% 100%;                  /* white cards */
+
+  /* Borders */
+  --border: 220 13% 91%;              /* #E5E7EB */
+  --input:  220 13% 91%;
+
+  /* EXL Midnight Blue focus ring */
+  --ring: 200.8 100% 22.2%;
+
+  /* EXL 4px standard button radius */
+  --radius: 0.25rem;
+
+  /* Muted text */
+  --muted-foreground: 220 8.9% 43.9%; /* #636B76 */
+}
+
+/* hide copy button and collapse its space entirely */
+[data-testid="copilot-copy-button"],
+[data-copilotkit] [data-testid="copilot-copy-button"],
+[data-copilotkit] button[aria-label*="copy" i],
+[data-copilotkit] button[aria-label*="Copy" i] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
+
+
+/* Hide CopilotKit's reasoning message container entirely.
+   ReasoningMessage is the only div[data-message-id] WITHOUT a data-testid or data-copilotkit attribute.
+   Assistant/user messages have data-testid="copilot-assistant-message" / "copilot-user-message".
+   Our custom before slot renders as a sibling BEFORE this div, so it is unaffected. */
+[data-message-id]:not([data-testid]):not([data-copilotkit]) {
+  display: none !important;
+}
+
+/* Indent assistant message content to clear the floating robot avatar (w-7=28px + 16px gap) */
+[data-testid="copilot-assistant-message"] {
+  padding-left: 3rem !important;
+}
+
+/* Hide all CopilotKit loading indicators and the streaming cursor dot */
+[data-testid="copilot-loading-cursor"],
+[data-copilotkit] [data-testid="copilot-loading-cursor"],
+[data-copilotkit] [data-testid="activity-indicator"],
+[data-copilotkit] .copilotkit-activity-indicator,
+[data-copilotkit] [class*="ActivityIndicator"],
+[data-copilotkit] [class*="activity-indicator"],
+[data-copilotkit] .cpk\:animate-pulse-cursor,
+[data-copilotkit] [class*="animate-pulse-cursor"],
+[data-copilotkit] [class*="pulse-cursor"] {
+  display: none !important;
+}
+
+/* BUG-014: truncate long attachment filenames with ellipsis instead of wrapping mid-word */
+[data-copilotkit] [data-attachment-name],
+[data-copilotkit] .copilotkit-attachment span,
+[data-copilotkit] [class*="attachment"] span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Shimmer animation for running agent step labels */
+@keyframes shimmer-sweep {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.shimmer-text {
+  color: #64748b;
+  background: linear-gradient(
+    90deg,
+    #64748b 20%,
+    #c8d8e8 50%,
+    #64748b 80%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 2s linear infinite;
+}

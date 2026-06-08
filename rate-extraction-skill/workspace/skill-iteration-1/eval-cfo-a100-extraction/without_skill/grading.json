@@ -1,0 +1,10 @@
+{
+  "expectations": [
+    {"text": "Explains melt/unpivot of Male+Female columns", "passed": true, "evidence": "Describes melting Male/Female using pd.melt with value_vars=['Male', 'Female']"},
+    {"text": "Lists all 7 standard output columns", "passed": true, "evidence": "Output columns listed in table and code: Rate ID, Rate Type, Gender, Band, UW Class, Age, Rate"},
+    {"text": "Rate Type set to issue_age", "passed": true, "evidence": "melted_df['Rate Type'] = 'issue_age'"},
+    {"text": "Band=0 and UW Class=S", "passed": true, "evidence": "melted_df['Band'] = 0, melted_df['UW Class'] = 'S'"},
+    {"text": "Rounds rates to 4 decimal places", "passed": true, "evidence": "melted_df['Rate'] = melted_df['Rate'].round(4)"},
+    {"text": "Drops zero/negative rates", "passed": true, "evidence": "melted_df = melted_df[melted_df['Rate'] > 0]"}
+  ]
+}

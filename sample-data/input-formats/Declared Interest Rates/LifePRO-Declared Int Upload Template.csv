@@ -1,0 +1,4 @@
+Rate ID,Rate Type,Rule,Effective Date,Start Date,Declared Rate,Investment Code,Rate Duration Period Code,Duration,Multiplier
+SAMPLEID,A1,0,20000101,,4,,Y,2,1
+SAMPLEID,A1,0,20000101,,3.5,,Y,4,1
+SAMPLEID2,A1,0,20000101,20230701,2.75,,,,1

@@ -1,0 +1,100 @@
+[     448ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     531ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     603ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:0
+[     729ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     803ms] [LOG] [Fast Refresh] done in 179ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74457ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74459ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74460ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74460ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74460ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74461ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74553ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74554ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74558ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74558ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74559ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74559ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74583ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74584ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74584ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74584ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74584ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74584ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74592ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74593ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74729ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74977ms] [LOG] [Fast Refresh] done in 358ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   74989ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/api/state/981d664a-66b5-4bfe-bf7c-b72fe3c93b3b:0
+[   75018ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75019ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75019ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75019ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75019ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75019ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75024ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75024ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75025ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75025ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75025ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75025ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75028ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75029ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75084ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/api/state/981d664a-66b5-4bfe-bf7c-b72fe3c93b3b:0
+[   75106ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75106ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75107ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75107ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75107ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75107ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75110ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75110ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75129ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/api/state/981d664a-66b5-4bfe-bf7c-b72fe3c93b3b:0
+[   75156ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/api/state/981d664a-66b5-4bfe-bf7c-b72fe3c93b3b:0
+[   75163ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   75177ms] [LOG] [Fast Refresh] done in 116ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  164618ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  164633ms] [LOG] [Fast Refresh] done in 129ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226417ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226417ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226417ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226417ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226417ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226417ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226418ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226420ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226420ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226420ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226421ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226421ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226421ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226422ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226422ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226423ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226424ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226424ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226424ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226424ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226424ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226440ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226440ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226505ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226505ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226506ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226506ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 981d664a-66b5-4bfe-bf7c-b72fe3c93b3b idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226506ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226506ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226512ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  226512ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  979040ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  979063ms] [LOG] [Fast Refresh] done in 131ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  979680ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  979758ms] [LOG] [Fast Refresh] done in 178ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  979974ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  980100ms] [LOG] [Fast Refresh] done in 232ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  985997ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  986009ms] [LOG] [Fast Refresh] done in 118ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5028698ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5028748ms] [LOG] [Fast Refresh] done in 150ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5070485ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5070497ms] [LOG] [Fast Refresh] done in 115ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

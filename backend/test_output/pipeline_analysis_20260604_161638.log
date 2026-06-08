@@ -1,0 +1,13 @@
+21:46:47.745  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+21:46:47.746  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+21:46:47.749  INFO      src.agent.nodes.ingest                         ingest_node entered
+21:46:59.673  INFO      src.agent.nodes.ingest                         Uploaded Excel cache to S3: analysis-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+21:46:59.682  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+21:46:59.709  INFO      src.agent.nodes.chat                           chat_node → END (last message is not HumanMessage — reconnect replay)
+21:46:59.720  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+21:46:59.720  INFO      src.agent.nodes.chat                           chat_node → plan_generation_node (user intent: Extract all rates)
+21:46:59.723  INFO      src.agent.nodes.plan                           plan_generation_node entered
+21:47:57.621  INFO      src.agent.nodes.plan                           plan_confirmation_hitl_node entered
+21:47:57.624  INFO      src.agent.nodes.extract                        extraction_node entered
+21:48:00.503  INFO      src.agent.nodes.export                         approval_hitl_node entered
+21:48:00.505  INFO      src.agent.nodes.export                         export_node entered

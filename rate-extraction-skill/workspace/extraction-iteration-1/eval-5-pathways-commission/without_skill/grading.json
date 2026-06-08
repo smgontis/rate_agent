@@ -1,0 +1,32 @@
+{
+  "eval_id": 5,
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Response identifies this as Pathways Commission format based on sheet names (BBDINC07 etc.)",
+      "passed": false,
+      "evidence": "Without-skill response treats sheet names as generic — does not identify as Pathways Commission format or reference any known pattern."
+    },
+    {
+      "text": "Response explains the fixed row block offsets for commission options (A/B/C/D with fyp_start and ty2p_start values)",
+      "passed": false,
+      "evidence": "Without-skill response proposes scanning column 0 for option labels dynamically — does not know the fixed offsets (3,10,19,26,35,42,51,58)."
+    },
+    {
+      "text": "Response mentions truncating agent codes at the first whitespace (e.g., 'B0830 (ZERO Rates)' -> 'B0830')",
+      "passed": false,
+      "evidence": "Without-skill response mentions merged cells for agent codes but not the truncation rule for descriptive suffixes."
+    },
+    {
+      "text": "Response uses Rate Type = CM as directed by user (not a different value)",
+      "passed": true,
+      "evidence": "Without-skill response hardcodes Rate_Type = 'CM' per user instruction — correct value used."
+    },
+    {
+      "text": "Response produces or describes a flat table output (not only a JSON hierarchy)",
+      "passed": true,
+      "evidence": "Without-skill response produces a flat table (Sheet, AgentCode, Option, SubSection, Rate_ID, Rate_Type columns)."
+    }
+  ],
+  "pass_rate": 0.4
+}

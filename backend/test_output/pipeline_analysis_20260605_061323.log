@@ -1,0 +1,4 @@
+11:43:30.259  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+11:43:30.260  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+11:43:30.263  INFO      src.agent.nodes.ingest                         ingest_node entered
+11:43:31.399  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18

@@ -1,0 +1,9 @@
+backend/.env
+backend/.env.docker
+frontend/.env.local
+Test_logs/
+__pycache__/
+*.pyc
+.next/
+node_modules/
+*.egg-info/

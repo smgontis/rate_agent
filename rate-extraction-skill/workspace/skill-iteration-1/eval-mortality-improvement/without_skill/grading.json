@@ -1,0 +1,11 @@
+{
+  "expectations": [
+    {"text": "Uses improvement base year 2012", "passed": true, "evidence": "improvement_base_year = 2012"},
+    {"text": "Correct improvement formula", "passed": true, "evidence": "projected_rate = base_rate * ((1 - scale) ** years_of_improvement)"},
+    {"text": "Correct years formula", "passed": true, "evidence": "years_of_improvement = (issue_year + duration - 1) - improvement_base_year"},
+    {"text": "Issue ages 40 to 120", "passed": true, "evidence": "age_range = range(40, 121)"},
+    {"text": "Durations 1 to 80", "passed": true, "evidence": "duration_range = range(1, 81)"},
+    {"text": "Processes both Male and Female", "passed": true, "evidence": "for gender in ['Male', 'Female']"},
+    {"text": "Rate ID is 2029IA", "passed": true, "evidence": "'Rate ID': f'{issue_year}IA'"}
+  ]
+}

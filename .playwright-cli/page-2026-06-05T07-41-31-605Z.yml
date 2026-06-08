@@ -1,0 +1,113 @@
+- generic:
+  - generic:
+    - complementary:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - generic: EXL Service
+          - generic: Rate Extraction
+      - generic:
+        - button:
+          - img
+          - text: New session
+      - navigation:
+        - link:
+          - /url: /session/130c9900-c4c5-4506-8c7a-fd7113b72cac
+          - generic:
+            - paragraph: HVWL_CV-Rates
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/38ef5e34-7eda-42b5-aeca-dde3c1c606fd
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/54739269-502e-4016-83d6-f92eb4f7a335
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/21e14fe1-3c2f-40df-9656-3b8d44e6b63c
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/141483a7-01fd-4998-9e31-65670e9be58f
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+      - generic:
+        - link:
+          - /url: /dashboard
+          - img
+          - text: All sessions
+        - generic:
+          - generic: S
+          - generic: sm_gontis
+          - button:
+            - img
+    - generic:
+      - banner:
+        - generic:
+          - heading [level=1]: HVWL_CV-Rates
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Parse
+            - generic:
+              - generic:
+                - generic: Plan
+            - generic:
+              - generic:
+                - generic: Extract
+            - generic:
+              - generic:
+                - generic: Review
+            - generic:
+              - generic:
+                - generic: Export
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - img
+              - generic:
+                - paragraph: Upload a rate card to get started
+                - paragraph:
+                  - text: Click
+                  - strong: +
+                  - text: to attach a PDF or Excel file, or type a question below
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: XLS
+                        - generic:
+                          - generic: HVWL_CV-Rates.xlsx
+                          - generic: 2.2 MB
+                      - button: ✕
+                - generic:
+                  - generic:
+                    - generic:
+                      - button:
+                        - img
+                        - generic: Claude Haiku 4.5
+                        - img
+                  - generic [ref=e137]:
+                    - button [expanded] [ref=e139] [cursor=pointer]:
+                      - img
+                    - textbox [ref=e157]:
+                      - /placeholder: Upload a rate card (PDF/Excel) to get started, or ask what I can do…
+                    - generic [ref=e143]:
+                      - button [disabled]:
+                        - img
+  - button "Open Next.js Dev Tools" [ref=e120] [cursor=pointer]:
+    - img [ref=e121]
+  - alert
+  - menu [active] [ref=e158]:
+    - menuitem "Add attachments" [ref=e159]

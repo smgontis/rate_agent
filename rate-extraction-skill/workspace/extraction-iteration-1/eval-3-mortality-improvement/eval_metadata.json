@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "mortality-improvement-formula",
+  "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?",
+  "assertions": [
+    {"id": "a3_improvement_formula", "text": "Response includes the improvement formula: final_rate = base_rate * (1 - scale) ^ years (or equivalent)"},
+    {"id": "a3_base_year_2012", "text": "Response mentions 2012 as the fixed base year for the improvement calculation"},
+    {"id": "a3_no_hardcoded_rate_id", "text": "Response does NOT hardcode Rate ID (e.g., '2029IA') — asks user or treats as parameter"},
+    {"id": "a3_no_hardcoded_rate_type", "text": "Response does NOT hardcode Rate Type as 'PM' — treats as user-directed"}
+  ]
+}

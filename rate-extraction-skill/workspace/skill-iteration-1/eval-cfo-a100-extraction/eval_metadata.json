@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "cfo-a100-extraction",
+  "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?",
+  "assertions": []
+}

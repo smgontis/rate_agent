@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session v2.2 — Full Flow — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .app-shell { height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      background: var(--exl-midnight); height: 52px; flex-shrink: 0;
+      display: flex; align-items: center; padding: 0 var(--space-lg); gap: var(--space-md);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.6); font-size: 0.8rem; text-decoration: none; transition: color 0.12s; }
+    .back-btn:hover { color: var(--exl-orange); }
+    .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+    .session-title { color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .nav-spacer { flex: 1; }
+    .nav-phase-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.08);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7);
+    }
+    .nav-phase-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; animation: pulse 1.4s infinite; }
+
+    /* ── CHAT SHELL ── */
+    .chat-shell { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; background: var(--surface-sunken); }
+
+    /* ═══════════════════════════
+       SUMMARY CARD
+       ═══════════════════════════ */
+    .summary-cards-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; animation: fade-up 0.25s ease-out both; flex-shrink: 0; }
+    .summary-card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--radius-md); padding: 14px 16px; min-width: 220px; max-width: 280px; flex: 1; }
+    .summary-card.pdf  { border-top: 3px solid #e53935; }
+    .summary-card.xlsx { border-top: 3px solid #217346; }
+    .sc-name { font-size: 0.875rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+    .sc-ext-badge { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; color: #fff; border-radius: 3px; padding: 2px 5px; flex-shrink: 0; }
+    .sc-ext-badge.pdf  { background: #e53935; }
+    .sc-ext-badge.xlsx { background: #217346; }
+    .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-bottom: 10px; }
+    .sc-dt { font-size: 0.78rem; color: var(--ink-muted); }
+    .sc-dd { font-size: 0.78rem; font-weight: 600; color: var(--ink); font-family: var(--font-mono); }
+    .sc-section-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 5px; }
+    .sc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .sc-chip { font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; background: var(--surface-sunken); border: 1px solid var(--surface-border); color: var(--ink-muted); }
+    .sc-table-row { font-size: 0.72rem; background: var(--surface-sunken); border: 1px solid var(--surface-border); border-radius: 5px; padding: 5px 9px; margin-bottom: 4px; }
+    .sc-table-row strong { color: var(--ink); font-weight: 600; }
+    .sc-table-row .sc-headers { margin-top: 3px; color: var(--ink-faint); font-family: var(--font-mono); font-size: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ═══════════════════════════
+       CONVERSATION
+       ═══════════════════════════ */
+    /* conv-scroll is the full-width scroll container — scrollbar sits at the screen edge */
+    .conv-scroll  { flex: 1; overflow-y: auto; }
+    /* conv-content is the centred inner column */
+    .conv-content { padding: 28px 24px 16px; display: flex; flex-direction: column; max-width: 760px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .msg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 22px; animation: fade-up 0.2s ease-out both; flex-shrink: 0; }
+    .msg.user      { align-items: flex-end; }
+    .msg.assistant { align-items: flex-start; max-width: 100%; }
+    .msg-content   { display: flex; align-items: flex-start; gap: 10px; }
+    .msg.user .msg-content { flex-direction: row-reverse; }
+    .msg-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .msg-avatar.user-av { background: var(--exl-midnight); color: #fff; }
+    .msg-avatar.ai-av   { background: var(--surface); color: var(--ink-muted); border: 1.5px solid var(--surface-border); }
+    .msg-response { font-size: 0.9375rem; line-height: 1.6; color: var(--ink); }
+    .msg.user .msg-response { background: var(--exl-midnight); color: #fff; padding: 10px 15px; border-radius: 18px 4px 18px 18px; max-width: 68%; }
+    .msg.user .msg-response code { background: rgba(255,255,255,0.18); color: #fff; border: none; }
+    .msg.assistant .msg-response { background: none; padding: 0; max-width: 100%; }
+    .msg-response code { font-family: var(--font-mono); font-size: 0.8rem; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 4px; padding: 1px 6px; color: var(--exl-midnight); }
+    .msg-attachments { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; margin-top: 5px; padding-right: 40px; }
+    .msg-attach-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 500; color: var(--ink-muted); }
+    .msg-attach-chip-ext { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; color: #fff; border-radius: 3px; padding: 1px 4px; }
+    .ext-pdf  { background: #e53935; }
+    .ext-xlsx { background: #217346; }
+    .ext-xls  { background: #1a5e39; }
+    .msg-actions { display: flex; align-items: center; gap: 2px; padding-left: 40px; opacity: 0; transition: opacity 0.15s; margin-top: 2px; }
+    .msg:hover .msg-actions { opacity: 1; }
+    .msg-actions.always-on { opacity: 1; }
+    .msg-action-btn { display: flex; align-items: center; gap: 4px; padding: 4px 8px; height: 28px; background: none; border: none; cursor: pointer; border-radius: 6px; color: var(--ink-faint); font-family: var(--font-sans); font-size: 0.72rem; font-weight: 500; transition: background 0.1s, color 0.1s; }
+    .msg-action-btn:hover  { background: var(--surface); color: var(--ink-muted); }
+    .msg-action-btn.copied { color: var(--success); }
+    .msg-thinking .msg-response { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); font-style: italic; font-size: 0.875rem; }
+    .thinking-dots { display: inline-flex; gap: 4px; align-items: center; }
+    .thinking-dots span { width: 5px; height: 5px; background: var(--ink-faint); border-radius: 50%; animation: thinking-blink 1.3s infinite; }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes thinking-blink { 0%,80%,100% { opacity: 0.25; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1); } }
+    .conv-scroll-btn { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; padding: 5px 14px; height: 32px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--radius-full); box-shadow: var(--shadow-sm); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; color: var(--ink-muted); cursor: pointer; transition: box-shadow 0.12s, background 0.12s; z-index: 10; }
+    .conv-scroll-btn:hover { background: var(--surface-sunken); box-shadow: var(--shadow-md); color: var(--ink); }
+
+    /* ═══════════════════════════
+       CLARIFICATION CARD (v2.1 rich style)
+       ═══════════════════════════ */
+    .clarify-card { background: var(--surface); border: 1.5px solid #FCD34D; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 22px; max-width: 540px; animation: fade-up 0.22s ease-out both; flex-shrink: 0; }
+
+    /* amber header — always visible */
+    .clarify-header { display: flex; align-items: center; gap: 8px; padding: 11px 16px 10px; background: rgba(253,230,138,0.22); border-bottom: 1px solid #FDE68A; cursor: default; transition: background 0.14s; }
+    .clarify-card.submitted .clarify-header { cursor: pointer; user-select: none; border-bottom-color: transparent; }
+    .clarify-card.submitted.open .clarify-header { border-bottom-color: #FDE68A; }
+    .clarify-card.submitted .clarify-header:hover { background: rgba(253,230,138,0.35); }
+    .clarify-header-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #92400E; flex: 1; }
+    .clarify-header-context { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; background: rgba(146,64,14,0.12); color: #92400E; border-radius: 3px; padding: 2px 7px; }
+    .clarify-chevron { display: none; color: #92400E; transition: transform 0.18s; }
+    .clarify-card.submitted .clarify-chevron { display: block; }
+    .clarify-card.submitted.open .clarify-chevron { transform: rotate(180deg); }
+
+    /* question blocks */
+    .clarify-q { padding: 14px 16px 12px; border-bottom: 1px solid var(--surface-border); }
+    .clarify-q:last-of-type { border-bottom: none; }
+    .clarify-card.submitted:not(.open) .clarify-q { display: none; }
+    .clarify-card.submitted.open .clarify-q { pointer-events: none; opacity: 0.75; }
+    .clarify-q-label { font-size: 0.875rem; font-weight: 500; color: var(--ink); margin-bottom: 4px; line-height: 1.45; }
+    .clarify-q-hint  { font-size: 0.72rem; color: var(--ink-faint); font-style: italic; margin-bottom: 10px; }
+
+    /* text input */
+    .clarify-input { width: 100%; padding: 8px 11px; border: 1.5px solid var(--surface-border); border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 0.875rem; color: var(--ink); background: var(--surface-sunken); outline: none; transition: border-color 0.12s; box-sizing: border-box; }
+    .clarify-input:focus { border-color: var(--exl-midnight-70); background: var(--surface); }
+
+    /* option pills */
+    .clarify-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+    .clarify-opt-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 20px; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; border: 1.5px solid var(--surface-border); background: var(--surface); color: var(--ink-muted); cursor: pointer; transition: all 0.12s; }
+    .clarify-opt-btn:hover   { border-color: var(--exl-midnight-40); color: var(--ink); }
+    .clarify-opt-btn.selected { background: var(--exl-midnight); color: #fff; border-color: var(--exl-midnight); }
+
+    /* footer — hidden once submitted */
+    .clarify-footer { padding: 10px 16px 12px; background: var(--surface-sunken); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .clarify-card.submitted .clarify-footer { display: none; }
+    .clarify-skip-btn { background: none; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.78rem; color: var(--ink-faint); padding: 4px 8px; border-radius: 5px; transition: color 0.12s, background 0.12s; }
+    .clarify-skip-btn:hover { color: var(--ink-muted); background: var(--surface); }
+    .clarify-submit-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: var(--radius-sm); background: var(--exl-midnight); color: #fff; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: var(--letter-spacing); transition: background 0.12s, transform 0.08s; }
+    .clarify-submit-btn:hover  { background: var(--exl-orange); }
+    .clarify-submit-btn:active { transform: scale(0.96); }
+
+    /* kv-block — dark code style, shown when .submitted.open */
+    .clarify-kv-block { display: none; padding: 10px 16px 14px; background: #0F1117; border-top: 1px solid rgba(255,255,255,0.06); }
+    .clarify-card.submitted.open .clarify-kv-block { display: block; }
+    .clarify-kv { display: grid; grid-template-columns: 160px 1fr; gap: 3px 12px; font-size: 0.75rem; line-height: 1.7; }
+    .clarify-kv-key { font-family: var(--font-mono); color: #7dd3fc; }
+    .clarify-kv-val { font-family: var(--font-mono); color: #86efac; }
+    .clarify-kv-val.is-null { color: #94a3b8; font-style: italic; }
+    .clarify-kv-val.is-bool { color: #f9a8d4; }
+    .clarify-kv-sep { grid-column: 1/-1; height: 1px; background: rgba(255,255,255,0.07); margin: 4px 0; }
+
+    /* ═══════════════════════════
+       TOOL RESULT BLOCK  (ai-sdk.dev/components/tool)
+       Expandable key-value card — shown inline after tool calls
+       ═══════════════════════════ */
+    .tool-result { margin-bottom: 22px; animation: fade-up 0.2s ease-out both; max-width: 480px; }
+    .tool-result-toggle {
+      display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 8px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: var(--radius-sm); cursor: pointer; user-select: none;
+      transition: background 0.12s; width: 100%; text-align: left;
+    }
+    .tool-result-toggle:hover { background: var(--surface-sunken); }
+    .tool-result-toggle.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+    .tool-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--exl-midnight); color: #fff; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; flex-shrink: 0; }
+    .tool-result-label { font-size: 0.78rem; font-weight: 500; color: var(--ink); flex: 1; }
+    .tool-result-meta  { font-size: 0.7rem; color: var(--ink-faint); font-family: var(--font-mono); }
+    .tool-result-chevron { color: var(--ink-faint); transition: transform 0.18s; flex-shrink: 0; }
+    .tool-result-toggle.open .tool-result-chevron { transform: rotate(180deg); }
+    .tool-result-body { display: none; background: #0F1117; border: 1px solid var(--surface-border); border-top: none; border-bottom-left-radius: var(--radius-sm); border-bottom-right-radius: var(--radius-sm); padding: 10px 14px 12px; overflow: hidden; }
+    .tool-result-body.open { display: block; }
+    .tool-kv { display: grid; grid-template-columns: 160px 1fr; gap: 2px 10px; font-size: 0.78rem; line-height: 1.6; }
+    .tool-key { font-family: var(--font-mono); font-size: 0.72rem; color: #7dd3fc; padding-top: 2px; }
+    .tool-val { font-family: var(--font-mono); font-size: 0.72rem; color: #86efac; word-break: break-word; }
+    .tool-val.null-val { color: #94a3b8; font-style: italic; }
+    .tool-val.bool-val { color: #f9a8d4; }
+    .tool-kv-sep { grid-column: 1/-1; height: 1px; background: rgba(255,255,255,0.06); margin: 6px 0; }
+
+    /* ═══════════════════════════
+       PLAN CARD — ai-sdk elements spec
+       ═══════════════════════════ */
+    .plan-card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; overflow: hidden; margin-bottom: 22px; animation: fade-up 0.22s ease-out both; max-width: 560px; flex-shrink: 0; }
+    .plan-card-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 24px; gap: 8px; }
+    .plan-card-header-left { flex: 1; min-width: 0; }
+    .plan-card-title { font-size: 1.5rem; font-weight: 600; line-height: 1; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 6px; }
+    .plan-card-desc  { font-size: 0.875rem; color: var(--ink-muted); line-height: 1.5; margin: 0; }
+    .plan-toggle-btn { width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: var(--ink-muted); transition: background 0.12s, color 0.12s; }
+    .plan-toggle-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+    .plan-card-body  { padding: 0 24px 24px; font-size: 0.875rem; line-height: 1.6; display: flex; flex-direction: column; gap: 20px; }
+    .plan-card.collapsed .plan-card-body { display: none; }
+    .plan-body-section h3 { font-size: 0.875rem; font-weight: 600; color: var(--ink); margin: 0 0 8px; }
+    .plan-body-section ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .plan-qa-item { color: var(--ink-muted); font-size: 0.875rem; }
+    .plan-qa-item strong { color: var(--ink); font-weight: 500; }
+    .plan-table-item { margin-bottom: 14px; }
+    .plan-table-item:last-child { margin-bottom: 0; }
+    .plan-table-item-title { font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .plan-table-item-meta  { font-size: 0.75rem; color: var(--ink-faint); margin-bottom: 6px; }
+    .plan-map-list { padding-left: 14px; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .plan-map-list li { color: var(--ink-muted); font-size: 0.875rem; }
+    .plan-map-list li code { font-family: var(--font-mono); font-size: 0.8rem; background: none; border: none; padding: 0; color: var(--ink); }
+    .plan-card-footer { padding: 0 24px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .plan-card-hint  { font-size: 0.75rem; color: var(--ink-faint); }
+    .plan-confirm-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; background: var(--exl-midnight); color: #fff; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: var(--letter-spacing); transition: background 0.12s, transform 0.08s; white-space: nowrap; }
+    .plan-confirm-btn:hover  { background: var(--exl-orange); }
+    .plan-confirm-btn:active { transform: scale(0.96); }
+    .plan-confirm-btn.confirmed { background: var(--success); cursor: default; pointer-events: none; }
+    .plan-submitted-chip { display: none; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--surface-border); font-size: 0.78rem; color: var(--ink-muted); }
+    .plan-submitted-chip.visible { display: inline-flex; }
+
+    /* ═══════════════════════════
+       PROMPT INPUT
+       ═══════════════════════════ */
+    .pi-outer { flex-shrink: 0; padding: 10px 24px 14px; background: var(--surface-sunken); border-top: 1px solid var(--surface-border); }
+    .pi-outer.interrupt-active { background: rgba(255,242,238,0.5); border-top-color: #FFCBBA; }
+    .pi-inner { max-width: 760px; margin: 0 auto; }
+    .pi-reply-badge { display: none; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--exl-orange-press); background: var(--brand-100); border-radius: 3px; padding: 1px 6px; margin-bottom: 6px; }
+    .interrupt-active .pi-reply-badge { display: inline-block; }
+    .pi-card { border: 1.5px solid var(--surface-border); border-radius: 14px; background: var(--surface); overflow: hidden; transition: border-color 0.14s, box-shadow 0.14s; }
+    .pi-card:focus-within { border-color: var(--exl-midnight-70); box-shadow: 0 0 0 3px rgba(0,80,113,0.09); }
+    .interrupt-active .pi-card { border-color: #FFCBBA; }
+    .interrupt-active .pi-card:focus-within { border-color: var(--exl-orange); box-shadow: 0 0 0 3px rgba(251,78,11,0.10); }
+    .pi-header { padding: 10px 14px 0; display: none; flex-wrap: wrap; gap: 6px; }
+    .pi-header.has-files { display: flex; }
+    .pi-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px 5px 10px; background: var(--surface-sunken); border: 1px solid var(--surface-border); border-radius: 8px; font-size: 0.8125rem; color: var(--ink); max-width: 220px; transition: border-color 0.12s; }
+    .pi-chip:hover { border-color: var(--exl-midnight-40); }
+    .pi-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .pi-chip-ext  { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; color: #fff; border-radius: 3px; padding: 1px 5px; flex-shrink: 0; }
+    .pi-chip-remove { background: none; border: none; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink-faint); flex-shrink: 0; padding: 0; transition: background 0.1s, color 0.1s; }
+    .pi-chip-remove:hover { background: rgba(220,38,38,0.1); color: var(--danger); }
+    .pi-body { padding: 10px 14px 6px; }
+    .pi-textarea { display: block; width: 100%; min-height: 26px; max-height: 160px; font-family: var(--font-sans); font-size: 0.9375rem; letter-spacing: var(--letter-spacing); line-height: 1.55; color: var(--ink); background: transparent; border: none; outline: none; resize: none; overflow-y: auto; field-sizing: content; }
+    .pi-textarea::placeholder { color: var(--ink-faint); }
+    .pi-footer { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 10px; gap: 6px; }
+    .pi-tools  { display: flex; align-items: center; gap: 4px; }
+    .pi-tool-btn { display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; height: 32px; border-radius: 8px; background: none; border: none; cursor: pointer; color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; letter-spacing: var(--letter-spacing); transition: background 0.12s, color 0.12s; white-space: nowrap; }
+    .pi-tool-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+    .pi-model-select { display: inline-flex; align-items: center; gap: 5px; padding: 0 26px 0 10px; height: 32px; border-radius: 8px; background: none; border: none; cursor: pointer; color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A9AEB5' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; transition: background-color 0.12s, color 0.12s; }
+    .pi-model-select:hover { background-color: var(--surface-sunken); color: var(--ink); }
+    .pi-model-select:focus { outline: none; }
+    .pi-sep { width: 1px; height: 18px; background: var(--surface-border); margin: 0 2px; flex-shrink: 0; }
+    .pi-tool-wrap { position: relative; display: inline-flex; }
+    .pi-tooltip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--exl-slate); color: #fff; font-size: 0.7rem; font-weight: 500; white-space: nowrap; padding: 3px 8px; border-radius: 5px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 20; }
+    .pi-tool-wrap:hover .pi-tooltip { opacity: 1; }
+    .pi-submit { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--exl-midnight); border: none; cursor: pointer; color: #fff; flex-shrink: 0; transition: background 0.12s, transform 0.08s, box-shadow 0.12s; }
+    .pi-submit:hover:not(:disabled) { background: var(--exl-orange); box-shadow: 0 2px 8px rgba(251,78,11,0.35); }
+    .pi-submit:active:not(:disabled) { transform: scale(0.91); }
+    .pi-submit:disabled { background: var(--surface-border); color: var(--ink-faint); cursor: not-allowed; }
+    .pi-submit.streaming { background: var(--danger); }
+    .pi-submit.streaming:hover { background: #b91c1c; box-shadow: none; }
+
+    /* ═══════════════════════════
+       APPROVAL / RATE TABLE CARD
+       ═══════════════════════════ */
+    .approval-card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 8px; overflow: hidden; margin-bottom: 22px; animation: fade-up 0.22s ease-out both; max-width: 640px; flex-shrink: 0; }
+    .approval-card-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 20px 24px 16px; gap: 8px; }
+    .approval-card-header-left { flex: 1; min-width: 0; }
+    .approval-card-title { font-size: 1.125rem; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+    .approval-card-meta  { font-size: 0.78rem; color: var(--ink-muted); margin: 0; }
+    .approval-card-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn { width: 30px; height: 30px; border-radius: 6px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); transition: background 0.12s, color 0.12s; flex-shrink: 0; }
+    .icon-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+
+    /* ═══════════════════════════
+       FULLSCREEN TABLE MODAL
+       ═══════════════════════════ */
+    .table-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 24px; box-sizing: border-box; }
+    .table-modal-backdrop.open { display: flex; }
+    .table-modal { background: var(--surface); border-radius: 10px; border: 1px solid var(--surface-border); box-shadow: 0 24px 64px rgba(0,0,0,0.2); width: 100%; max-width: 1100px; max-height: calc(100vh - 48px); display: flex; flex-direction: column; overflow: hidden; }
+    .table-modal-header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--surface-border); flex-shrink: 0; }
+    .table-modal-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); flex: 1; }
+    .table-modal-meta  { font-size: 0.75rem; color: var(--ink-muted); }
+    .table-modal-tabs  { display: flex; border-bottom: 1px solid var(--surface-border); padding: 0 20px; flex-shrink: 0; }
+    .table-modal-body  { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .table-modal-wrap  { flex: 1; min-height: 0; overflow: auto; }
+    .table-modal-wrap .rate-table { width: max-content; min-width: 100%; }
+    .table-modal .rate-table { font-size: 0.82rem; }
+    .table-modal .rate-table thead th { font-size: 0.72rem; padding: 10px 16px; }
+    .table-modal .rate-table tbody td { padding: 9px 16px; }
+    .table-modal-footer { padding: 8px 20px; font-size: 0.72rem; color: var(--ink-faint); border-top: 1px solid var(--surface-border); background: var(--surface-sunken); flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    /* ── modal filter bar ── */
+    .modal-filter-bar { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--surface-border); flex-shrink: 0; flex-wrap: wrap; background: var(--surface-sunken); }
+    .modal-filter-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); white-space: nowrap; }
+    .modal-filter-select { height: 30px; padding: 0 26px 0 10px; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface); font-family: var(--font-sans); font-size: 0.78rem; color: var(--ink); appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23A9AEB5' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; cursor: pointer; transition: border-color 0.12s; outline: none; }
+    .modal-filter-select:focus, .modal-filter-select.active { border-color: var(--exl-midnight-70); }
+    .modal-filter-input { height: 30px; padding: 0 10px; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--surface); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); outline: none; transition: border-color 0.12s; width: 80px; }
+    .modal-filter-input:focus { border-color: var(--exl-midnight-70); }
+    .modal-filter-sep { width: 1px; height: 18px; background: var(--surface-border); flex-shrink: 0; margin: 0 2px; }
+    .modal-filter-spacer { flex: 1; min-width: 8px; }
+    .modal-filter-count { font-size: 0.72rem; color: var(--ink-muted); font-family: var(--font-mono); white-space: nowrap; }
+    .modal-filter-clear { height: 30px; padding: 0 12px; border: 1px solid var(--surface-border); border-radius: 6px; background: none; font-family: var(--font-sans); font-size: 0.75rem; color: var(--ink-muted); cursor: pointer; transition: background 0.12s, color 0.12s, border-color 0.12s; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .modal-filter-clear:hover { background: rgba(220,38,38,0.06); border-color: var(--danger); color: var(--danger); }
+    .close-modal-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 7px; background: var(--surface-sunken); border: 1px solid var(--surface-border); color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: background 0.12s, color 0.12s; flex-shrink: 0; }
+    .close-modal-btn:hover { background: var(--surface-border); color: var(--ink); }
+
+    /* tabs */
+    .approval-tabs { display: flex; border-bottom: 1px solid var(--surface-border); padding: 0 24px; }
+    .approval-tab  { padding: 8px 14px; font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.12s, border-color 0.12s; font-family: var(--font-sans); }
+    .approval-tab:hover { color: var(--ink); }
+    .approval-tab.active { color: var(--ink); border-bottom-color: var(--exl-midnight); font-weight: 600; }
+
+    /* table */
+    .rate-table-wrap { overflow: auto; max-height: 260px; }
+    .rate-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.78rem; font-family: var(--font-mono); }
+    .rate-table thead th { position: sticky; top: 0; z-index: 1; background: var(--surface-sunken); color: var(--ink-muted); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--surface-border); white-space: nowrap; }
+    .rate-table tbody tr { border-bottom: 1px solid var(--surface-border); transition: background 0.08s; }
+    .rate-table tbody tr:last-child { border-bottom: none; }
+    .rate-table tbody tr:hover { background: var(--surface-sunken); }
+    .rate-table tbody td { padding: 7px 12px; color: var(--ink); white-space: nowrap; }
+    .rate-table tbody td.numeric { text-align: right; color: var(--exl-midnight); font-weight: 600; }
+    .rate-table-footer { padding: 7px 24px; font-size: 0.72rem; color: var(--ink-faint); border-top: 1px solid var(--surface-border); background: var(--surface-sunken); }
+
+    /* approve / reject footer */
+    .approval-footer { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 12px; border-top: 1px solid var(--surface-border); }
+    .approval-hint { font-size: 0.75rem; color: var(--ink-faint); }
+    .approval-actions { display: flex; align-items: center; gap: 8px; }
+    .reject-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--surface-border); background: none; color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; cursor: pointer; letter-spacing: var(--letter-spacing); transition: border-color 0.12s, color 0.12s, background 0.12s; }
+    .reject-btn:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
+    .approve-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; background: #16a34a; color: #fff; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: var(--letter-spacing); transition: background 0.12s, transform 0.08s; white-space: nowrap; }
+    .approve-btn:hover  { background: #15803d; }
+    .approve-btn:active { transform: scale(0.96); }
+    .approve-btn.approved { background: #16a34a; cursor: default; pointer-events: none; }
+
+    /* rejection panel */
+    .rejection-panel { padding: 14px 24px 16px; border-top: 1px solid var(--surface-border); background: rgba(220,38,38,0.03); display: none; }
+    .rejection-panel.open { display: block; }
+    .rejection-label { font-size: 0.78rem; font-weight: 600; color: var(--ink); margin: 0 0 8px; }
+    .rejection-textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--surface-border); border-radius: 8px; font-family: var(--font-sans); font-size: 0.875rem; color: var(--ink); background: var(--surface); outline: none; resize: none; min-height: 72px; box-sizing: border-box; transition: border-color 0.12s; }
+    .rejection-textarea:focus { border-color: var(--danger); }
+    .rejection-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .rejection-cancel-btn { background: none; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.78rem; color: var(--ink-faint); padding: 6px 12px; border-radius: 6px; transition: background 0.12s, color 0.12s; }
+    .rejection-cancel-btn:hover { background: var(--surface-sunken); color: var(--ink-muted); }
+    .rejection-send-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 8px; background: var(--danger); color: #fff; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: var(--letter-spacing); transition: background 0.12s; }
+    .rejection-send-btn:hover { background: #b91c1c; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a href="index.html" class="back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Dashboard
+    </a>
+    <div class="nav-divider"></div>
+    <span class="session-title">AIG Life Q4 2024 Rates</span>
+    <div class="nav-spacer"></div>
+    <span class="nav-phase-badge" id="phase-badge"><span class="dot"></span><span id="phase-label">Planning</span></span>
+    <div class="brand-mark" style="margin-left:var(--space-md);">
+      <div class="brand-icon" style="width:24px;height:24px;font-size:0.6rem;">EXL</div>
+    </div>
+  </nav>
+
+  <div class="chat-shell">
+    <div class="conv-scroll" id="conv-scroll">
+    <div class="conv-content" id="conv-content">
+
+      <!-- 1. User uploads files -->
+      <div class="msg user" style="animation-delay:0s;">
+        <div class="msg-content">
+          <div class="msg-avatar user-av">SM</div>
+          <div class="msg-response">Here are the rate files for AIG Life Q4 2024.</div>
+        </div>
+        <div class="msg-attachments">
+          <span class="msg-attach-chip"><span class="msg-attach-chip-ext ext-pdf">PDF</span>AIG_LifeQ4_2024_RateManual.pdf</span>
+          <span class="msg-attach-chip"><span class="msg-attach-chip-ext ext-xlsx">XLS</span>AIG_SupplementalRates_v3.xlsx</span>
+        </div>
+      </div>
+
+      <!-- 2. ingest_node → summary cards -->
+      <div class="summary-cards-row" style="animation-delay:0.04s;">
+        <div class="summary-card pdf">
+          <div class="sc-name"><span class="sc-ext-badge pdf">PDF</span>AIG_LifeQ4_2024_RateManual.pdf</div>
+          <div class="sc-grid">
+            <span class="sc-dt">Pages</span>        <span class="sc-dd">42</span>
+            <span class="sc-dt">Tables found</span>  <span class="sc-dd">3</span>
+          </div>
+          <p class="sc-section-label">Tables found</p>
+          <div>
+            <div class="sc-table-row"><strong>Table 1</strong><span style="color:var(--ink-muted);"> · p12 · 180r × 6c</span><div class="sc-headers">AGE · GENDER · FACE_BAND · SMOKER_STATUS · RATE_VALUE · RATE_TABLE_ID</div></div>
+            <div class="sc-table-row"><strong>Table 2</strong><span style="color:var(--ink-muted);"> · p14 · 67r × 5c</span><div class="sc-headers">AGE · RTG_CLS · FACE_BAND · RATE_VALUE · RATE_TABLE_ID</div></div>
+            <div class="sc-table-row"><strong>Table 3</strong><span style="color:var(--ink-muted);"> · p18 · 24r × 4c</span><div class="sc-headers">BAND_LOW · BAND_HIGH · FLAT_EXTRA · NOTES</div></div>
+          </div>
+        </div>
+        <div class="summary-card xlsx">
+          <div class="sc-name"><span class="sc-ext-badge xlsx">XLS</span>AIG_SupplementalRates_v3.xlsx</div>
+          <div class="sc-grid">
+            <span class="sc-dt">Sheets</span>       <span class="sc-dd">3</span>
+            <span class="sc-dt">Tables found</span>  <span class="sc-dd">2</span>
+          </div>
+          <p class="sc-section-label">Sheets found</p>
+          <div class="sc-chips"><span class="sc-chip">COI_Rates</span><span class="sc-chip">Rider_Rates</span><span class="sc-chip">Lookup_Tables</span></div>
+          <p class="sc-section-label">Tables found</p>
+          <div>
+            <div class="sc-table-row"><strong>Table 1</strong><span style="color:var(--ink-muted);"> · COI_Rates · 120r × 7c</span><div class="sc-headers">INSURED_AGE · INSURED_SEX · SMOKER_STATUS · FACE_BAND · COI_RATE · EFF_DATE · EXP_DATE</div></div>
+            <div class="sc-table-row"><strong>Table 2</strong><span style="color:var(--ink-muted);"> · Rider_Rates · 48r × 5c</span><div class="sc-headers">AGE · RIDER_TYPE · GENDER · RATE · NOTES</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Agent parks — what to extract? -->
+      <div class="msg assistant" style="animation-delay:0.08s;">
+        <div class="msg-content">
+          <div class="msg-avatar ai-av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+          <div class="msg-response">Documents are ready. What would you like to extract? For example: <em>'Get COI rates from Table 1'</em> or <em>'Extract all mortality rates'</em>.</div>
+        </div>
+        <div class="msg-actions">
+          <button class="msg-action-btn" onclick="copyMsg(this,'Documents are ready...')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+        </div>
+      </div>
+
+      <!-- 4. User sends extraction intent -->
+      <div class="msg user" style="animation-delay:0.12s;">
+        <div class="msg-content">
+          <div class="msg-avatar user-av">SM</div>
+          <div class="msg-response">Get COI rates from Table 1.</div>
+        </div>
+      </div>
+
+      <!-- 5. Agent acknowledges, starts planning -->
+      <div class="msg assistant" style="animation-delay:0.16s;">
+        <div class="msg-content">
+          <div class="msg-avatar ai-av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+          <div class="msg-response">Got it — building an extraction plan for Table 1. I have a few questions before I proceed.</div>
+        </div>
+        <div class="msg-actions">
+          <button class="msg-action-btn" onclick="copyMsg(this,'Got it...')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+        </div>
+      </div>
+
+      <!-- 6. ROUND 1 CLARIFICATION CARD -->
+      <div class="clarify-card" id="clarify-card" style="animation-delay:0.2s;">
+
+        <div class="clarify-header" id="clarify-header" onclick="toggleClarifyCard('clarify-card')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span class="clarify-header-title">Clarification needed</span>
+          <span class="clarify-header-context">Table 1 · p12</span>
+          <svg class="clarify-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <div class="clarify-q">
+          <p class="clarify-q-label">The column <code>RTG_CLS</code> was detected in Table 1. Which CIR field should it map to?</p>
+          <p class="clarify-q-hint">Detected columns: RTG_CLS · AGE · FACE_BAND · RATE_VALUE · RATE_TABLE_ID</p>
+          <input class="clarify-input" id="q1-input" type="text" placeholder="e.g. RATING_CLASS" autocomplete="off" />
+        </div>
+
+        <div class="clarify-q">
+          <p class="clarify-q-label">What LifePRO rate category does this table contain?</p>
+          <p class="clarify-q-hint">Used to set the correct extraction schema.</p>
+          <div class="clarify-options">
+            <button class="clarify-opt-btn" id="opt-pr" onclick="pickCategory(this,'PR')">PR — Premium Rates</button>
+            <button class="clarify-opt-btn" id="opt-db" onclick="pickCategory(this,'DB')">DB — Death Benefits</button>
+            <button class="clarify-opt-btn" id="opt-di" onclick="pickCategory(this,'DI')">DI — Declared Interest</button>
+            <button class="clarify-opt-btn" id="opt-cv" onclick="pickCategory(this,'CV')">CV — Cash Values</button>
+            <button class="clarify-opt-btn" id="opt-other" onclick="pickCategory(this,'Other')">Other</button>
+          </div>
+          <input class="clarify-input" id="category-other-input" type="text" placeholder="Describe the rate category…" style="display:none;margin-top:8px;" oninput="selectedCategory=this.value.trim()||'Other'" autocomplete="off" />
+        </div>
+
+        <div class="clarify-q">
+          <p class="clarify-q-label">Is this table for individual or group policies?</p>
+          <div class="clarify-options">
+            <button class="clarify-opt-btn" id="opt-ind" onclick="pickScope(this,'individual')">Individual</button>
+            <button class="clarify-opt-btn" id="opt-grp" onclick="pickScope(this,'group')">Group</button>
+          </div>
+        </div>
+
+        <div class="clarify-q">
+          <p class="clarify-q-label">Anything else to guide extraction? <span style="color:var(--ink-faint);font-weight:400;">(optional)</span></p>
+          <input class="clarify-input" id="q4-input" type="text" placeholder="e.g. exclude rows where RATE_VALUE = 0" autocomplete="off" />
+        </div>
+
+        <div class="clarify-footer">
+          <button class="clarify-skip-btn" onclick="skipClarify()">Skip — use defaults</button>
+          <button class="clarify-submit-btn" onclick="submitClarify()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit answers
+          </button>
+        </div>
+
+        <div class="clarify-kv-block"><div class="clarify-kv" id="clarify-kv"></div></div>
+      </div>
+
+      <!-- dynamic area: Round 2 card → plan card → post-confirm messages injected here -->
+      <div id="dynamic-area"></div>
+
+    </div><!-- /conv-content -->
+    </div><!-- /conv-scroll -->
+
+    <button class="conv-scroll-btn" id="conv-scroll-btn" style="display:none;" onclick="scrollToBottom()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      Scroll to bottom
+    </button>
+
+    <!-- PROMPT INPUT -->
+    <div class="pi-outer" id="pi-outer">
+      <div class="pi-inner">
+        <span class="pi-reply-badge">Reply</span>
+        <input type="file" id="pi-file-input" multiple accept=".pdf,.xlsx,.xls" style="display:none" onchange="piFileChange(event)" />
+        <div class="pi-card">
+          <div class="pi-header" id="pi-header"></div>
+          <div class="pi-body">
+            <textarea id="pi-textarea" class="pi-textarea" rows="1" placeholder="Type a message or correction…" oninput="piSyncBtn()" onkeydown="piKeyDown(event)"></textarea>
+          </div>
+          <div class="pi-footer">
+            <div class="pi-tools">
+              <div class="pi-tool-wrap">
+                <button class="pi-tool-btn" onclick="document.getElementById('pi-file-input').click()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  Attach
+                </button>
+                <span class="pi-tooltip">Add PDF or Excel files</span>
+              </div>
+              <div class="pi-sep"></div>
+              <div class="pi-tool-wrap">
+                <select class="pi-model-select" id="pi-model">
+                  <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+                  <option value="claude-opus-4-8">Claude Opus 4.8</option>
+                  <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+                </select>
+                <span class="pi-tooltip">Select model</span>
+              </div>
+            </div>
+            <div class="pi-tool-wrap">
+              <button class="pi-submit" id="pi-submit" disabled onclick="piSend()">
+                <svg id="pi-icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                <svg id="pi-icon-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+              </button>
+              <span class="pi-tooltip" id="pi-submit-tip">Send message</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /chat-shell -->
+</div><!-- /app-shell -->
+
+<!-- FULLSCREEN TABLE MODAL -->
+<div class="table-modal-backdrop" id="table-modal-backdrop" onclick="closeTableModal(event)">
+  <div class="table-modal" id="table-modal">
+    <div class="table-modal-header">
+      <span class="table-modal-title" id="modal-title">Extracted Rates</span>
+      <span class="table-modal-meta" id="modal-meta"></span>
+      <button class="close-modal-btn" onclick="closeTableModal()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Close
+      </button>
+    </div>
+    <div class="table-modal-tabs" id="modal-tabs"></div>
+    <div class="modal-filter-bar" id="modal-filter-bar">
+      <!-- populated by buildModalFilters() -->
+    </div>
+    <div class="table-modal-body">
+      <div class="table-modal-wrap" id="modal-table-wrap"></div>
+      <div class="table-modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── shared SVGs ── */
+  const AI_AVATAR = `<div class="msg-avatar ai-av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>`;
+  const SEND_SVG  = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+  const CHECK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const COPY_BTN  = (text) => `<button class="msg-action-btn" onclick="copyMsg(this,'${text}')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>`;
+
+  /* ── scroll ── */
+  const convScroll  = document.getElementById('conv-scroll');
+  const convContent = document.getElementById('conv-content');
+  const scrollBtn   = document.getElementById('conv-scroll-btn');
+
+  function isAtBottom() { return convScroll.scrollHeight - convScroll.scrollTop - convScroll.clientHeight < 60; }
+  function updateScrollBtn() { scrollBtn.style.display = isAtBottom() ? 'none' : 'flex'; }
+  function scrollToBottom(instant) { convScroll.scrollTo({ top: convScroll.scrollHeight, behavior: instant ? 'instant' : 'smooth' }); }
+
+  convScroll.addEventListener('scroll', updateScrollBtn);
+  new MutationObserver(() => { updateScrollBtn(); if (isAtBottom()) scrollToBottom(); })
+    .observe(convContent, { childList: true, subtree: true, attributes: true, attributeFilter: ['style','class'] });
+  window.addEventListener('load', () => { scrollToBottom(true); updateScrollBtn(); });
+
+  /* ── copy ── */
+  function copyMsg(btn, text) {
+    navigator.clipboard.writeText(text).catch(() => {});
+    const orig = btn.innerHTML;
+    btn.innerHTML = `${CHECK_SVG} Copied!`; btn.classList.add('copied');
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
+  }
+
+  /* ── clarification card state ── */
+  let selectedCategory = '';
+  let selectedScope    = '';
+
+  function pickCategory(btn, val) {
+    selectedCategory = val;
+    ['opt-pr','opt-db','opt-di','opt-cv','opt-other'].forEach(id => document.getElementById(id).classList.remove('selected'));
+    btn.classList.add('selected');
+    const other = document.getElementById('category-other-input');
+    if (val === 'Other') { other.style.display = 'block'; other.focus(); }
+    else                  { other.style.display = 'none'; other.value = ''; }
+  }
+
+  function pickScope(btn, val) {
+    selectedScope = val;
+    document.getElementById('opt-ind').classList.toggle('selected', val === 'individual');
+    document.getElementById('opt-grp').classList.toggle('selected', val === 'group');
+  }
+
+  function buildAnswers() {
+    const q1    = document.getElementById('q1-input').value.trim() || 'RATING_CLASS';
+    const cat   = selectedCategory || 'PR — Premium Rates';
+    const scope = selectedScope    || 'individual';
+    const notes = document.getElementById('q4-input').value.trim();
+    return [
+      { key: 'column_mapping',    val: 'RTG_CLS → ' + q1, type: 'string' },
+      { key: 'rate_category',     val: cat,                type: 'string' },
+      { key: 'policy_scope',      val: scope,              type: 'string' },
+      { key: 'include_modifiers', val: 'false',            type: 'bool'   },
+      { key: 'notes',             val: notes || 'null',    type: notes ? 'string' : 'null' },
+    ];
+  }
+
+  /* ── kv-block builder ── */
+  function buildKVHtml(answers) {
+    let html = '';
+    answers.forEach((a, i) => {
+      const cls     = a.type === 'bool' ? 'clarify-kv-val is-bool' : a.type === 'null' ? 'clarify-kv-val is-null' : 'clarify-kv-val';
+      const display = a.type === 'null' ? 'null' : a.type === 'bool' ? a.val : `"${a.val}"`;
+      html += `<span class="clarify-kv-key">${a.key}</span><span class="${cls}">${display}</span>`;
+      if (i === 0) html += '<span class="clarify-kv-sep"></span>';
+    });
+    return html;
+  }
+
+  /* ── toggle any submitted clarify card open/closed ── */
+  function toggleClarifyCard(cardId) {
+    const card = document.getElementById(cardId);
+    if (card && card.classList.contains('submitted')) card.classList.toggle('open');
+  }
+
+  /* ── Round 1 submit ── */
+  function submitClarify() {
+    const card    = document.getElementById('clarify-card');
+    const answers = buildAnswers();
+    document.getElementById('clarify-kv').innerHTML = buildKVHtml(answers);
+    card.classList.add('submitted');
+    showThinking(afterRound1);
+  }
+
+  function skipClarify() {
+    selectedCategory = 'PR — Premium Rates';
+    selectedScope    = 'individual';
+    submitClarify();
+  }
+
+  /* ── thinking helper ── */
+  function showThinking(next) {
+    const area = document.getElementById('dynamic-area');
+    const el   = document.createElement('div');
+    el.className = 'msg assistant msg-thinking';
+    el.innerHTML = `<div class="msg-content">${AI_AVATAR}<div class="msg-response"><span class="thinking-dots"><span></span><span></span><span></span></span> Re-evaluating plan…</div></div>`;
+    area.appendChild(el);
+    setTimeout(() => { el.remove(); next(); }, 1800);
+  }
+
+  /* ── After Round 1 → inject Round 2 clarification card ── */
+  function afterRound1() {
+    const area   = document.getElementById('dynamic-area');
+    const cardId = 'clarify-card-2';
+
+    const agentMsg = document.createElement('div');
+    agentMsg.className = 'msg assistant';
+    agentMsg.innerHTML = `<div class="msg-content">${AI_AVATAR}<div class="msg-response">Almost there — one more thing before I can finalize the plan.</div></div><div class="msg-actions">${COPY_BTN('Almost there...')}</div>`;
+    area.appendChild(agentMsg);
+
+    const card2 = document.createElement('div');
+    card2.id = cardId; card2.className = 'clarify-card';
+    card2.innerHTML = `
+      <div class="clarify-header" onclick="toggleClarifyCard('${cardId}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span class="clarify-header-title">Clarification needed</span>
+        <span class="clarify-header-context">Table 2 · Flat Extra</span>
+        <svg class="clarify-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="clarify-q">
+        <p class="clarify-q-label">Should flat extra amounts be extracted per mille or as a percentage?</p>
+        <p class="clarify-q-hint">Affects how RATE_VALUE is scaled in the output.</p>
+        <div class="clarify-options">
+          <button class="clarify-opt-btn" onclick="pickDynOpt(this,'${cardId}','flat_unit','per_mille')">Per mille (‰)</button>
+          <button class="clarify-opt-btn" onclick="pickDynOpt(this,'${cardId}','flat_unit','percentage')">Percentage (%)</button>
+        </div>
+      </div>
+      <div class="clarify-q">
+        <p class="clarify-q-label">What is the maximum flat extra duration (years)?</p>
+        <p class="clarify-q-hint">Leave blank if not applicable.</p>
+        <input class="clarify-input" id="${cardId}-duration" type="text" placeholder="e.g. 5 or N/A" autocomplete="off" />
+      </div>
+      <div class="clarify-footer">
+        <button class="clarify-skip-btn" onclick="submitDynCard('${cardId}',true)">Skip — use defaults</button>
+        <button class="clarify-submit-btn" onclick="submitDynCard('${cardId}',false)">${SEND_SVG} Submit answers</button>
+      </div>
+      <div class="clarify-kv-block"><div class="clarify-kv" id="${cardId}-kv"></div></div>`;
+    area.appendChild(card2);
+  }
+
+  /* ── Dynamic card pill selection ── */
+  const dynCardState = {};
+  function pickDynOpt(btn, cardId, key, val) {
+    if (!dynCardState[cardId]) dynCardState[cardId] = {};
+    dynCardState[cardId][key] = val;
+    btn.closest('.clarify-options').querySelectorAll('.clarify-opt-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  /* ── Round 2 submit ── */
+  function submitDynCard(cardId, skip) {
+    const card  = document.getElementById(cardId);
+    const state = dynCardState[cardId] || {};
+    const durEl = document.getElementById(cardId + '-duration');
+    const durVal = durEl ? durEl.value.trim() : '';
+    const answers = skip
+      ? [{ key: 'flat_unit', val: 'per_mille', type: 'string' }, { key: 'duration', val: 'null', type: 'null' }]
+      : [{ key: 'flat_unit', val: state.flat_unit || 'per_mille', type: 'string' }, { key: 'duration', val: durVal || 'null', type: durVal ? 'string' : 'null' }];
+    document.getElementById(cardId + '-kv').innerHTML = buildKVHtml(answers);
+    card.classList.add('submitted');
+    showThinking(afterRound2);
+  }
+
+  /* ── After Round 2 → inject "Plan ready" message + Plan Card ── */
+  function afterRound2() {
+    const area = document.getElementById('dynamic-area');
+
+    const readyMsg = document.createElement('div');
+    readyMsg.className = 'msg assistant';
+    readyMsg.innerHTML = `
+      <div class="msg-content">${AI_AVATAR}
+        <div class="msg-response">Plan ready — <strong>2 tables</strong> identified, all column mappings resolved. Review and confirm when ready.</div>
+      </div>
+      <div class="msg-actions always-on">
+        ${COPY_BTN('Plan ready...')}
+        <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/></svg></button>
+        <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/></svg></button>
+        <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.9"/></svg> Retry</button>
+      </div>`;
+    area.appendChild(readyMsg);
+
+    const planCard = document.createElement('div');
+    planCard.id = 'plan-card'; planCard.className = 'plan-card';
+    planCard.innerHTML = `
+      <div class="plan-card-header">
+        <div class="plan-card-header-left">
+          <h2 class="plan-card-title">Extraction Plan</h2>
+          <p class="plan-card-desc">AIG_LifeQ4_2024_RateManual.pdf · 2 tables matched · all clarifications resolved</p>
+        </div>
+        <button class="plan-toggle-btn" onclick="togglePlanCard()" aria-label="Toggle plan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>
+        </button>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-body-section">
+          <h3>Clarification answers</h3>
+          <ul>
+            <li class="plan-qa-item">RTG_CLS column mapping: <strong>RATING_CLASS</strong></li>
+            <li class="plan-qa-item">Rate category: <strong>PR — Premium Rates</strong></li>
+            <li class="plan-qa-item">Policy scope: <strong>Individual</strong></li>
+            <li class="plan-qa-item">Flat extra unit: <strong>Per mille (‰)</strong></li>
+            <li class="plan-qa-item">Maximum flat extra duration: <strong>5 years</strong></li>
+          </ul>
+        </div>
+        <div class="plan-body-section">
+          <h3>Tables to extract</h3>
+          <ul>
+            <li class="plan-table-item">
+              <p class="plan-table-item-title">T001 — Mortality / COI <span style="font-weight:400;color:var(--ink-muted);font-size:0.75rem;">(High confidence · 94%)</span></p>
+              <p class="plan-table-item-meta">AIG_LifeQ4_2024_RateManual.pdf · p12 · Table 1</p>
+              <ul class="plan-map-list">
+                <li><code>AGE</code> → <code>INSURED_AGE</code></li>
+                <li><code>GENDER</code> → <code>INSURED_SEX</code></li>
+                <li><code>FACE_BAND</code> → <code>FACE_AMOUNT_BAND</code></li>
+                <li><code>SMOKER_STATUS</code> → <code>SMOKER_STATUS</code></li>
+                <li><code>RATE_VALUE</code> → <code>RATE</code></li>
+              </ul>
+            </li>
+            <li class="plan-table-item">
+              <p class="plan-table-item-title">T002 — Flat Extra <span style="font-weight:400;color:var(--ink-muted);font-size:0.75rem;">(Medium confidence · 71%)</span></p>
+              <p class="plan-table-item-meta">AIG_LifeQ4_2024_RateManual.pdf · p14 · Table 2</p>
+              <ul class="plan-map-list">
+                <li><code>AGE</code> → <code>INSURED_AGE</code></li>
+                <li><code>RTG_CLS</code> → <code>RATING_CLASS</code></li>
+                <li><code>FACE_BAND</code> → <code>FACE_AMOUNT_BAND</code></li>
+                <li><code>FLAT_EXTRA</code> → <code>FLAT_EXTRA_RATE</code></li>
+                <li><code>RATE_VALUE</code> → <code>RATE</code></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="plan-card-footer">
+        <span class="plan-card-hint">Need changes? Send a correction via chat, then confirm.</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="plan-submitted-chip" id="plan-submitted-chip">${CHECK_SVG} Plan confirmed</span>
+          <button class="plan-confirm-btn" id="plan-confirm-btn" onclick="confirmPlan()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Confirm &amp; Extract
+          </button>
+        </div>
+      </div>`;
+    area.appendChild(planCard);
+  }
+
+  /* ── Plan card toggle ── */
+  function togglePlanCard() {
+    document.getElementById('plan-card').classList.toggle('collapsed');
+  }
+
+  /* ── Confirm plan → thinking → tool result → approval card ── */
+  function confirmPlan() {
+    const btn  = document.getElementById('plan-confirm-btn');
+    const chip = document.getElementById('plan-submitted-chip');
+    btn.classList.add('confirmed');
+    btn.innerHTML = `${CHECK_SVG} Confirmed`;
+    chip.classList.add('visible');
+
+    document.getElementById('phase-label').textContent = 'Extracting';
+
+    const area = document.getElementById('dynamic-area');
+
+    // Agent acknowledges
+    const ackMsg = document.createElement('div');
+    ackMsg.className = 'msg assistant';
+    ackMsg.innerHTML = `
+      <div class="msg-content">${AI_AVATAR}
+        <div class="msg-response">Plan confirmed — starting extraction on T001 and T002 in parallel.</div>
+      </div>
+      <div class="msg-actions always-on">${COPY_BTN('Plan confirmed...')}</div>`;
+    area.appendChild(ackMsg);
+
+    // Thinking
+    const thinkEl = document.createElement('div');
+    thinkEl.className = 'msg assistant msg-thinking';
+    thinkEl.innerHTML = `<div class="msg-content">${AI_AVATAR}<div class="msg-response"><span class="thinking-dots"><span></span><span></span><span></span></span> Extracting rates…</div></div>`;
+    area.appendChild(thinkEl);
+    setTimeout(scrollToBottom, 50);
+
+    setTimeout(() => {
+      thinkEl.remove();
+      showExtractionResult();
+    }, 2200);
+  }
+
+  /* ── Rate table data ── */
+  const TABLE_DATA = {
+    T001: {
+      label: 'T001 — Mortality / COI',
+      cols: ['INSURED_AGE','INSURED_SEX','FACE_AMOUNT_BAND','SMOKER_STATUS','RATE'],
+      rows: [
+        ['25','M','0–249,999','NS','0.82'],['25','M','250,000–499,999','NS','0.79'],['25','F','0–249,999','NS','0.61'],
+        ['25','F','250,000–499,999','NS','0.58'],['30','M','0–249,999','NS','1.04'],['30','M','250,000–499,999','NS','0.99'],
+        ['30','F','0–249,999','NS','0.77'],['35','M','0–249,999','NS','1.52'],['35','M','0–249,999','SM','3.21'],
+        ['35','F','0–249,999','NS','1.08'],['40','M','0–249,999','NS','2.38'],['40','M','0–249,999','SM','5.07'],
+        ['40','F','0–249,999','NS','1.61'],['45','M','0–249,999','NS','3.91'],['45','F','0–249,999','NS','2.44'],
+      ],
+      total: 180
+    },
+    T002: {
+      label: 'T002 — Flat Extra',
+      cols: ['INSURED_AGE','RATING_CLASS','FACE_AMOUNT_BAND','FLAT_EXTRA_RATE','RATE'],
+      rows: [
+        ['25','S+','0–249,999','2.50','0.82'],['25','S+','250,000+','2.25','0.79'],['30','S+','0–249,999','3.10','1.04'],
+        ['30','S++','0–249,999','6.20','2.08'],['35','S+','0–249,999','4.50','1.52'],['35','S++','0–249,999','9.00','3.04'],
+        ['40','S+','0–249,999','6.80','2.38'],['40','S++','0–249,999','13.60','4.76'],['45','S+','0–249,999','10.20','3.91'],
+      ],
+      total: 67
+    }
+  };
+  let activeTab = 'T001';
+
+  function renderTable(key) {
+    const { cols, rows, total } = TABLE_DATA[key];
+    const numeric = new Set(['RATE','FLAT_EXTRA_RATE','COI_RATE']);
+    const header = cols.map(c => `<th>${c}</th>`).join('');
+    const body   = rows.map(r =>
+      `<tr>${r.map((v, i) => `<td class="${numeric.has(cols[i]) ? 'numeric' : ''}">${v}</td>`).join('')}</tr>`
+    ).join('');
+    return `
+      <div class="rate-table-wrap">
+        <table class="rate-table"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table>
+      </div>
+      <div class="rate-table-footer">Showing ${rows.length} of ${total} rows · ${cols.length} columns extracted</div>`;
+  }
+
+  function switchTab(key) {
+    activeTab = key;
+    document.querySelectorAll('.approval-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === key));
+    document.getElementById('approval-table-area').innerHTML = renderTable(key);
+  }
+
+  function showExtractionResult() {
+    const area = document.getElementById('dynamic-area');
+
+    // Tool result block
+    const toolRes = document.createElement('div');
+    toolRes.className = 'tool-result';
+    const toolId = 'tool-res-1';
+    toolRes.innerHTML = `
+      <button class="tool-result-toggle" id="${toolId}-toggle" onclick="toggleToolResult('${toolId}')">
+        <span class="tool-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> TOOL</span>
+        <span class="tool-result-label">extract_rates</span>
+        <span class="tool-result-meta">247 rows · 2 tables · 1.4s</span>
+        <svg class="tool-result-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="tool-result-body" id="${toolId}-body">
+        <div class="tool-kv">
+          <span class="tool-key">status</span>      <span class="tool-val">"success"</span>
+          <span class="tool-kv-sep"></span>
+          <span class="tool-key">tables</span>       <span class="tool-val">2</span>
+          <span class="tool-key">rows_T001</span>    <span class="tool-val">180</span>
+          <span class="tool-key">rows_T002</span>    <span class="tool-val">67</span>
+          <span class="tool-key">total_rows</span>   <span class="tool-val">247</span>
+          <span class="tool-kv-sep"></span>
+          <span class="tool-key">duration_ms</span>  <span class="tool-val">1402</span>
+        </div>
+      </div>`;
+    area.appendChild(toolRes);
+
+    // Agent "done" message
+    const doneMsg = document.createElement('div');
+    doneMsg.className = 'msg assistant';
+    doneMsg.innerHTML = `
+      <div class="msg-content">${AI_AVATAR}
+        <div class="msg-response">Extraction complete — <strong>247 rows</strong> across 2 tables. Review the results below and approve to export, or reject with feedback to re-extract.</div>
+      </div>
+      <div class="msg-actions always-on">${COPY_BTN('Extraction complete...')}</div>`;
+    area.appendChild(doneMsg);
+
+    // Approval card
+    const approvalCard = document.createElement('div');
+    approvalCard.id = 'approval-card'; approvalCard.className = 'approval-card';
+    approvalCard.innerHTML = `
+      <div class="approval-card-header">
+        <div class="approval-card-header-left">
+          <p class="approval-card-title">Extracted Rates</p>
+          <p class="approval-card-meta">AIG Life Q4 2024 · 2 tables · 247 rows · review before export</p>
+        </div>
+        <div class="approval-card-header-actions">
+          <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;background:rgba(251,78,11,0.08);font-size:0.7rem;font-weight:700;letter-spacing:0.05em;color:var(--exl-orange);text-transform:uppercase;">Pending Review</span>
+          <button class="icon-btn" title="Full screen" onclick="openTableModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="approval-tabs">
+        <button class="approval-tab active" data-tab="T001" onclick="switchTab('T001')">T001 — Mortality / COI <span style="margin-left:5px;background:var(--surface-sunken);border:1px solid var(--surface-border);border-radius:3px;padding:1px 5px;font-size:0.65rem;font-family:var(--font-mono);">180</span></button>
+        <button class="approval-tab" data-tab="T002" onclick="switchTab('T002')">T002 — Flat Extra <span style="margin-left:5px;background:var(--surface-sunken);border:1px solid var(--surface-border);border-radius:3px;padding:1px 5px;font-size:0.65rem;font-family:var(--font-mono);">67</span></button>
+      </div>
+      <div id="approval-table-area">${renderTable('T001')}</div>
+      <div class="rejection-panel" id="rejection-panel">
+        <p class="rejection-label">What needs to be corrected?</p>
+        <textarea class="rejection-textarea" id="rejection-textarea" placeholder="e.g. Row counts look off — SMOKER_STATUS filter wasn't applied correctly…" rows="3"></textarea>
+        <div class="rejection-actions">
+          <button class="rejection-cancel-btn" onclick="cancelRejection()">Cancel</button>
+          <button class="rejection-send-btn" onclick="sendRejection()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send feedback &amp; re-extract
+          </button>
+        </div>
+      </div>
+      <div class="approval-footer" id="approval-footer">
+        <span class="approval-hint">Review the extracted values — approve to export as CSV or reject to correct.</span>
+        <div class="approval-actions">
+          <button class="reject-btn" id="reject-btn" onclick="openRejection()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/></svg>
+            Reject
+          </button>
+          <button class="approve-btn" id="approve-btn" onclick="approveExport()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Approve &amp; Export
+          </button>
+        </div>
+      </div>`;
+    area.appendChild(approvalCard);
+
+    document.getElementById('phase-label').textContent = 'Review';
+    setTimeout(scrollToBottom, 50);
+  }
+
+  /* ── Tool result toggle ── */
+  function toggleToolResult(id) {
+    const toggle = document.getElementById(id + '-toggle');
+    const body   = document.getElementById(id + '-body');
+    toggle.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+
+  /* ── Rejection panel ── */
+  function openRejection() {
+    document.getElementById('rejection-panel').classList.add('open');
+    document.getElementById('rejection-textarea').focus();
+  }
+  function cancelRejection() {
+    document.getElementById('rejection-panel').classList.remove('open');
+    document.getElementById('rejection-textarea').value = '';
+  }
+  function sendRejection() {
+    const feedback = document.getElementById('rejection-textarea').value.trim() || 'Re-extract with corrected parameters.';
+    const panel    = document.getElementById('rejection-panel');
+    const footer   = document.getElementById('approval-footer');
+    const card     = document.getElementById('approval-card');
+
+    // Lock the card
+    panel.classList.remove('open');
+    footer.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--danger);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Rejected — re-extraction requested</span>`;
+
+    const area = document.getElementById('dynamic-area');
+
+    // User rejection message
+    const rejMsg = document.createElement('div');
+    rejMsg.className = 'msg user';
+    rejMsg.innerHTML = `<div class="msg-content"><div class="msg-avatar user-av">SM</div><div class="msg-response">${feedback.replace(/</g,'&lt;')}</div></div>`;
+    area.appendChild(rejMsg);
+
+    document.getElementById('phase-label').textContent = 'Extracting';
+
+    // Think + re-extract
+    const thinkEl = document.createElement('div');
+    thinkEl.className = 'msg assistant msg-thinking';
+    thinkEl.innerHTML = `<div class="msg-content">${AI_AVATAR}<div class="msg-response"><span class="thinking-dots"><span></span><span></span><span></span></span> Re-extracting with corrections…</div></div>`;
+    area.appendChild(thinkEl);
+    setTimeout(scrollToBottom, 50);
+
+    setTimeout(() => {
+      thinkEl.remove();
+      const reextractMsg = document.createElement('div');
+      reextractMsg.className = 'msg assistant';
+      reextractMsg.innerHTML = `
+        <div class="msg-content">${AI_AVATAR}
+          <div class="msg-response">Feedback applied — re-extracted T001 with corrected SMOKER_STATUS filter. <strong>162 rows</strong> remain (18 zero-rate rows removed). Ready for review.</div>
+        </div>
+        <div class="msg-actions always-on">${COPY_BTN('Re-extracted...')}</div>`;
+      area.appendChild(reextractMsg);
+      document.getElementById('phase-label').textContent = 'Review';
+      setTimeout(scrollToBottom, 50);
+    }, 1800);
+  }
+
+  /* ── Approve & Export ── */
+  function approveExport() {
+    const btn    = document.getElementById('approve-btn');
+    const footer = document.getElementById('approval-footer');
+    btn.classList.add('approved');
+    btn.innerHTML = `${CHECK_SVG} Exported`;
+    document.getElementById('reject-btn').style.display = 'none';
+
+    document.getElementById('phase-label').textContent = 'Complete';
+    // remove pulsing dot
+    const dot = document.querySelector('.nav-phase-badge .dot');
+    if (dot) dot.style.animation = 'none';
+
+    const area = document.getElementById('dynamic-area');
+
+    const exportMsg = document.createElement('div');
+    exportMsg.className = 'msg assistant';
+    exportMsg.innerHTML = `
+      <div class="msg-content">${AI_AVATAR}
+        <div class="msg-response">
+          Export complete —
+          <strong>AIG_LifeQ4_2024_rates.csv</strong> (247 rows) is ready.
+          <br><br>
+          <a href="#" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#16a34a;color:#fff;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none;letter-spacing:var(--letter-spacing);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CSV
+          </a>
+        </div>
+      </div>
+      <div class="msg-actions always-on">${COPY_BTN('Export complete...')}</div>`;
+    area.appendChild(exportMsg);
+
+    setTimeout(scrollToBottom, 50);
+  }
+
+  /* ══════════════════════════════════════
+     FULLSCREEN TABLE MODAL
+     ══════════════════════════════════════ */
+  let modalActiveTab = 'T001';
+  let modalFilters   = {};   // { colIndex: value }
+
+  /* ── tabs ── */
+  function buildModalTabs(activeKey) {
+    return Object.entries(TABLE_DATA).map(([key, t]) =>
+      `<button class="approval-tab ${key === activeKey ? 'active' : ''}" data-tab="${key}" onclick="switchModalTab('${key}')">${t.label.split('—')[1]?.trim() || key} <span style="margin-left:5px;background:var(--surface-sunken);border:1px solid var(--surface-border);border-radius:3px;padding:1px 5px;font-size:0.65rem;font-family:var(--font-mono);">${t.total}</span></button>`
+    ).join('');
+  }
+
+  /* ── filter bar ── */
+  function buildModalFilters(key) {
+    const { cols, rows } = TABLE_DATA[key];
+    const numeric = new Set(['RATE','FLAT_EXTRA_RATE','COI_RATE']);
+    let html = `<span class="modal-filter-label">Filter</span>`;
+
+    cols.forEach((col, i) => {
+      if (numeric.has(col)) {
+        // numeric → min/max range inputs
+        html += `
+          <span style="display:inline-flex;align-items:center;gap:4px;">
+            <span style="font-size:0.72rem;color:var(--ink-muted);">${col}</span>
+            <input class="modal-filter-input" style="width:64px;" type="number" step="any" placeholder="min"
+              oninput="applyModalFilter(${i},'min',this.value)" />
+            <span style="font-size:0.72rem;color:var(--ink-faint);">–</span>
+            <input class="modal-filter-input" style="width:64px;" type="number" step="any" placeholder="max"
+              oninput="applyModalFilter(${i},'max',this.value)" />
+          </span>`;
+      } else {
+        // categorical → distinct value dropdown
+        const uniq = ['(All)', ...new Set(rows.map(r => r[i]))].sort((a,b) => a==='(All)'?-1:a.localeCompare(b));
+        const opts  = uniq.map(v => `<option value="${v}">${v}</option>`).join('');
+        html += `<select class="modal-filter-select" title="${col}" onchange="applyModalFilter(${i},'eq',this.value)">
+          ${opts}
+        </select>`;
+      }
+    });
+
+    html += `<span class="modal-filter-sep"></span>
+             <span class="modal-filter-spacer"></span>
+             <span class="modal-filter-count" id="modal-filter-count"></span>
+             <button class="modal-filter-clear" onclick="clearModalFilters()">
+               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+               Clear filters
+             </button>`;
+    return html;
+  }
+
+  /* ── apply / clear filter state ── */
+  function applyModalFilter(colIdx, type, value) {
+    if (!modalFilters[colIdx]) modalFilters[colIdx] = {};
+    modalFilters[colIdx][type] = value;
+    renderModalTable(modalActiveTab);
+  }
+
+  function clearModalFilters() {
+    modalFilters = {};
+    // reset all filter inputs / selects
+    document.querySelectorAll('#modal-filter-bar select').forEach(s => s.selectedIndex = 0);
+    document.querySelectorAll('#modal-filter-bar input').forEach(i => i.value = '');
+    renderModalTable(modalActiveTab);
+  }
+
+  /* ── render table (with active filters applied) ── */
+  function renderModalTable(key) {
+    const { cols, rows, total } = TABLE_DATA[key];
+    const numeric = new Set(['RATE','FLAT_EXTRA_RATE','COI_RATE']);
+
+    // filter rows
+    const filtered = rows.filter(r =>
+      cols.every((col, i) => {
+        const f = modalFilters[i];
+        if (!f) return true;
+        const cell = r[i];
+        if (f.eq  && f.eq  !== '(All)' && cell !== f.eq)  return false;
+        if (f.min !== undefined && f.min !== '' && parseFloat(cell) < parseFloat(f.min)) return false;
+        if (f.max !== undefined && f.max !== '' && parseFloat(cell) > parseFloat(f.max)) return false;
+        return true;
+      })
+    );
+
+    const header = cols.map(c => `<th>${c}</th>`).join('');
+    const body   = filtered.length
+      ? filtered.map(r =>
+          `<tr>${r.map((v, i) => `<td class="${numeric.has(cols[i]) ? 'numeric' : ''}">${v}</td>`).join('')}</tr>`
+        ).join('')
+      : `<tr><td colspan="${cols.length}" style="text-align:center;padding:24px;color:var(--ink-faint);font-family:var(--font-sans);">No rows match the current filters</td></tr>`;
+
+    document.getElementById('modal-table-wrap').innerHTML =
+      `<table class="rate-table"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table>`;
+
+    const countEl = document.getElementById('modal-filter-count');
+    if (countEl) {
+      const hasFilter = Object.keys(modalFilters).length > 0;
+      countEl.textContent = hasFilter
+        ? `${filtered.length} of ${total} rows`
+        : `${total} rows · ${cols.length} cols`;
+    }
+    document.getElementById('modal-footer').textContent =
+      `Showing ${filtered.length} of ${total} rows · ${cols.length} columns extracted`;
+  }
+
+  /* ── tab switch ── */
+  function switchModalTab(key) {
+    modalActiveTab = key;
+    modalFilters   = {};
+    document.querySelectorAll('#modal-tabs .approval-tab').forEach(t =>
+      t.classList.toggle('active', t.dataset.tab === key));
+    document.getElementById('modal-filter-bar').innerHTML = buildModalFilters(key);
+    renderModalTable(key);
+  }
+
+  /* ── open / close ── */
+  function openTableModal() {
+    modalActiveTab = activeTab;
+    modalFilters   = {};
+    document.getElementById('modal-meta').textContent = 'AIG Life Q4 2024 · 2 tables · 247 rows';
+    document.getElementById('modal-tabs').innerHTML = buildModalTabs(modalActiveTab);
+    document.getElementById('modal-filter-bar').innerHTML = buildModalFilters(modalActiveTab);
+    renderModalTable(modalActiveTab);
+    document.getElementById('table-modal-backdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTableModal(e) {
+    if (e && e.target !== document.getElementById('table-modal-backdrop')) return;
+    document.getElementById('table-modal-backdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeTableModal();
+  });
+
+  /* ── Prompt input ── */
+  let piFiles = [], piStream = false;
+
+  function piSyncBtn() {
+    const txt = document.getElementById('pi-textarea').value.trim();
+    document.getElementById('pi-submit').disabled = !piStream && !txt && !piFiles.length;
+  }
+  function piKeyDown(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); piSend(); } }
+  function piSetStreaming(on) {
+    piStream = on;
+    const btn  = document.getElementById('pi-submit');
+    const send = document.getElementById('pi-icon-send');
+    const stop = document.getElementById('pi-icon-stop');
+    const tip  = document.getElementById('pi-submit-tip');
+    if (on)  { btn.classList.add('streaming'); btn.disabled = false; send.style.display = 'none'; stop.style.display = ''; tip.textContent = 'Stop generation'; }
+    else     { btn.classList.remove('streaming'); send.style.display = ''; stop.style.display = 'none'; tip.textContent = 'Send message'; piSyncBtn(); document.getElementById('pi-textarea').focus(); }
+  }
+  function piFileChange(e) { piFiles = [...piFiles, ...Array.from(e.target.files||[])]; e.target.value=''; piRenderHeader(); piSyncBtn(); }
+  function piRemoveFile(i) { piFiles.splice(i,1); piRenderHeader(); piSyncBtn(); }
+  function piExtClass(n) { const e=n.split('.').pop().toLowerCase(); return e==='pdf'?'ext-pdf':e==='xlsx'?'ext-xlsx':e==='xls'?'ext-xls':''; }
+  function piExtLabel(n) { return n.split('.').pop().toUpperCase(); }
+  function piRenderHeader() {
+    const hdr = document.getElementById('pi-header');
+    if (!piFiles.length) { hdr.classList.remove('has-files'); hdr.innerHTML=''; return; }
+    hdr.classList.add('has-files');
+    hdr.innerHTML = piFiles.map((f,i) => `<div class="pi-chip"><span class="pi-chip-ext ${piExtClass(f.name)}">${piExtLabel(f.name)}</span><span class="pi-chip-name">${f.name}</span><button class="pi-chip-remove" onclick="piRemoveFile(${i})"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>`).join('');
+  }
+  function piSend() {
+    if (piStream) { piSetStreaming(false); return; }
+    const ta  = document.getElementById('pi-textarea');
+    const txt = ta.value.trim();
+    if (!txt && !piFiles.length) return;
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg user';
+    let attachHtml = piFiles.length ? `<div class="msg-attachments">${piFiles.map(f=>`<span class="msg-attach-chip"><span class="msg-attach-chip-ext ${piExtClass(f.name)}">${piExtLabel(f.name)}</span>${f.name}</span>`).join('')}</div>` : '';
+    userMsg.innerHTML = `<div class="msg-content"><div class="msg-avatar user-av">SM</div><div class="msg-response">${txt.replace(/</g,'&lt;')}</div></div>${attachHtml}`;
+    convContent.appendChild(userMsg);
+    const thinkMsg = document.createElement('div');
+    thinkMsg.className = 'msg assistant msg-thinking';
+    thinkMsg.innerHTML = `<div class="msg-content">${AI_AVATAR}<div class="msg-response"><span class="thinking-dots"><span></span><span></span><span></span></span></div></div>`;
+    convContent.appendChild(thinkMsg);
+    ta.value=''; piFiles=[]; piRenderHeader(); piSetStreaming(true);
+    setTimeout(() => {
+      thinkMsg.classList.remove('msg-thinking');
+      thinkMsg.innerHTML = `<div class="msg-content">${AI_AVATAR}<div class="msg-response">Got it — processing your request and updating accordingly.</div></div><div class="msg-actions always-on">${COPY_BTN('Got it...')}</div>`;
+      piSetStreaming(false);
+    }, 2000);
+  }
+</script>
+</body>
+</html>

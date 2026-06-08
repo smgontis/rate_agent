@@ -1,0 +1,110 @@
+20:11:54.864  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=0 phase=idle
+20:11:54.865  INFO      src.agent.nodes.chat                      chat_node → ingest_node (first upload, 1 files)
+20:11:54.869  INFO      src.agent.nodes.ingest                    ingest_node entered
+20:11:54.875  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+20:11:54.876  INFO      src.agent.nodes.chat                      chat_node → END (last message is not HumanMessage — reconnect replay)
+20:11:54.883  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+20:11:54.883  INFO      src.agent.nodes.chat                      chat_node → plan_generation_node (user intent: Extract all rates)
+20:11:54.887  INFO      src.agent.nodes.plan                      plan_generation_node entered
+20:11:54.890  INFO      src.agent.nodes.plan                      plan_confirmation_hitl_node entered
+20:11:54.895  INFO      src.agent.nodes.extract                   extraction_node entered
+20:11:54.920  INFO      src.agent.nodes.export                    approval_hitl_node entered
+20:11:54.924  INFO      src.agent.nodes.export                    export_node entered
+ pages, 3 tables found.
+[14:41:54.872]  emit_state  phase=plan_ready
+[14:41:54.872]  emit_message: Documents are ready. What would you like to extract? For example: *'Get COI rates from Table 1'* or *'Extract all mortality rates'*.
+
+----------------------------------------------------------------------
+[14:41:54.874]  NODE  ingest_node                               phase=plan_ready
+----------------------------------------------------------------------
+[14:41:54.874]  STATE  phase=plan_ready
+[14:41:54.874]  STATE  documents=['inline:rate-card.pdf']
+[14:41:54.874]  STATE  agent_steps=[{'label': 'Parsing document', 'detail': 'rate-card.pdf', 'status': 'done'}]
+[14:41:54.874]  STATE  render_summary_card={'doc_name': 'rate-card.pdf', 'page_count': 5, 'table_count': 3, 'sheet_names': [], 'table_summaries': [], 'rate_types':
+
+----------------------------------------------------------------------
+[14:41:54.877]  NODE  chat_node                                 phase=plan_ready
+----------------------------------------------------------------------
+
+======================================================================
+  PIPELINE STREAM — TURN 2 (extraction intent)
+======================================================================
+[14:41:54.884]  emit_state  phase=plan_generating
+
+----------------------------------------------------------------------
+[14:41:54.885]  NODE  chat_node                                 phase=plan_ready
+----------------------------------------------------------------------
+[14:41:54.886]  STATE  pre_plan_user_intent={'raw_intent': 'Extract all rates'}
+[14:41:54.886]  STATE  messages=[1 msg(s)]
+[14:41:54.887]  emit_state  phase=plan_generating
+
+----------------------------------------------------------------------
+[14:41:54.889]  NODE  plan_generation_node                      phase=plan_ready
+----------------------------------------------------------------------
+[14:41:54.889]  STATE  phase=plan_ready
+[14:41:54.889]  STATE  extraction_plan  tables=1  join_rules=0
+[14:41:54.889]  STATE    table 0  doc=inline:rate-card.pdf  rate_type=age_duration  cols=['age', 'gender', 'band', 'uw_class', 'duration', 'rate']
+[14:41:54.889]  STATE  render_summary_card={'doc_name': 'rate-card.pdf', 'page_count': 5, 'table_count': 1, 'sheet_names': [], 'table_summaries': [], 'rate_types':
+[14:41:54.889]  STATE  pending_clarification_answers=None
+[14:41:54.889]  STATE  rejection_feedback=None
+[14:41:54.889]  STATE  agent_steps=[]
+[14:41:54.891]  emit_state  phase=plan_ready
+[14:41:54.891]  HITL   action=confirmExtractionPlan  -> auto-responded: {"action": "confirmed"}
+[14:41:54.892]  emit_message: Plan confirmed — starting extraction now…
+
+----------------------------------------------------------------------
+[14:41:54.894]  NODE  plan_confirmation_hitl_node               phase=plan_ready
+----------------------------------------------------------------------
+[14:41:54.895]  emit_state  phase=extracting
+[14:41:54.916]  emit_state  phase=review_ready
+[14:41:54.916]  emit_state  phase=review_ready
+
+----------------------------------------------------------------------
+[14:41:54.918]  NODE  extraction_node                           phase=review_ready
+----------------------------------------------------------------------
+[14:41:54.919]  STATE  phase=review_ready
+[14:41:54.919]  STATE  cir_document  source_file=rate-card.pdf  atoms=1
+[14:41:54.919]  STATE  sidecar={}
+[14:41:54.919]  STATE  validation_result  total=1  flagged=0  flags=0
+[14:41:54.919]  STATE  agent_steps=[{'label': 'Extracting rate data', 'detail': None, 'status': 'done'}]
+[14:41:54.919]  STATE  render_rate_table={'rows': [{'rate_id': 'SAMPLEID', 'rate_type': 'CV', 'age': 45, 'gender': 'M', 'band': 1, 'uw_class': 'S', 'duration': 1
+[14:41:54.920]  emit_state  phase=review_ready
+[14:41:54.921]  HITL   action=approveAndExport  -> auto-responded: {"action": "approved"}
+[14:41:54.921]  emit_state  phase=approved
+[14:41:54.921]  emit_message: Approved — exporting 1 rows to LifePRO CSV…
+
+----------------------------------------------------------------------
+[14:41:54.923]  NODE  approval_hitl_node                        phase=approved
+----------------------------------------------------------------------
+[14:41:54.923]  STATE  phase=approved
+[14:41:54.924]  emit_state  phase=exporting
+[14:41:54.973]  emit_state  phase=exported
+
+----------------------------------------------------------------------
+[14:41:54.975]  NODE  export_node                               phase=exported
+----------------------------------------------------------------------
+[14:41:54.976]  STATE  phase=exported
+[14:41:54.976]  STATE  output_s3_key=output/rate-card_age_duration_20260604144154.csv
+[14:41:54.976]  STATE  download_url=https://test-e2e-trace-bucket.s3.amazonaws.com/output/rate-card_age_duration_20260604144154.csv?AWSAccessKeyId=FOOBARKEY
+[14:41:54.976]  STATE  agent_steps=[{'label': 'Extracting rate data', 'detail': None, 'status': 'done'}, {'label': 'Exporting CSV', 'detail': None, 'status
+
+======================================================================
+  PIPELINE RESULT
+======================================================================
+[14:41:54.977]  Final node: export_node
+[14:41:54.977]  Final phase: exported
+
+======================================================================
+  OUTPUT CSV
+======================================================================
+[14:41:54.992]  File: C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\rate_file.csv
+[14:41:54.992]  S3 key: output/rate-card_age_duration_20260604144154.csv
+[14:41:54.992]  Size: 89 bytes  |  1 data rows
+[14:41:54.992]  Header: rate_id,rate_type,age,gender,band,uw_class,duration,rate
+[14:41:54.992]  Row: SAMPLEID,CV,45,M,1,S,1,0.0694
+
+======================================================================
+  COMPLETE
+======================================================================
+[14:41:54.993]  Trace file: C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_20260604_144149.log
+[14:41:54.993]  Result: PASS

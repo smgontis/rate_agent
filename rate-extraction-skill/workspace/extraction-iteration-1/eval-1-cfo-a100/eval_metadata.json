@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "cfo-a100-extraction",
+  "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?",
+  "assertions": [
+    {"id": "a1_melt", "text": "Response explains that Male/Female columns must be unpivoted (melted) into separate rows"},
+    {"id": "a1_band_zero", "text": "Response sets Band=0 for A100 (no band dimension in raw file)"},
+    {"id": "a1_no_hardcoded_rate_id", "text": "Response does NOT hardcode a Rate ID value — treats it as a parameter or asks the user"},
+    {"id": "a1_no_hardcoded_rate_type", "text": "Response does NOT hardcode 'issue_age' or 'PM' as Rate Type — treats it as user-directed"}
+  ]
+}

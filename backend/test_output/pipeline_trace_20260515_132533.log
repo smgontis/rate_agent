@@ -1,0 +1,89 @@
+18:55:38.743  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=0 phase=idle
+18:55:38.744  INFO      src.agent.nodes.chat                      chat_node → ingest_node (first upload, 1 files)
+ervice.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_20260515_132533.log
+[13:25:33.253]  Thread: trace-e2e-001
+[13:25:33.253]  S3 key: trace-thread/inputs/rate-card.pdf
+[13:25:33.254]  Mock LLM: True
+[13:25:35.446]  S3 upload: s3://test-e2e-trace-bucket/trace-thread/inputs/rate-card.pdf  (fake PDF bytes)
+[13:25:38.729]  LLM mode: MOCKED — using canned plan + extraction responses
+
+======================================================================
+  PIPELINE STREAM START
+======================================================================
+[13:25:38.744]  emit_message: I've received 1 file: "rate-card.pdf". I'll now parse the documents, identify rate formats, and build an extraction plan. I'll share the plan with you once it's
+
+----------------------------------------------------------------------
+[13:25:38.747]  NODE  chat_node                                 phase=?
+----------------------------------------------------------------------
+[13:25:38.747]  STATE  messages=[1 msg(s)]
+[13:25:38.748]  emit_state  phase=parsing
+[13:25:38.748]  emit_state  phase=?
+[13:25:38.748]  emit_message: Parsed rate-card.pdf — 5 pages, 3 tables found.
+[13:25:38.748]  emit_state  phase=plan_ready
+
+----------------------------------------------------------------------
+[13:25:38.749]  NODE  ingest_node                               phase=plan_ready
+----------------------------------------------------------------------
+[13:25:38.750]  STATE  phase=plan_ready
+[13:25:38.750]  STATE  documents=['inline:rate-card.pdf']
+[13:25:38.750]  STATE  render_summary_card={'doc_name': 'rate-card.pdf', 'page_count': 5, 'table_count': 3, 'rate_types': [], 'confidence_score': 0.0}
+[13:25:38.750]  emit_state  phase=plan_generating
+
+----------------------------------------------------------------------
+[13:25:38.751]  NODE  plan_generation_node                      phase=plan_ready
+----------------------------------------------------------------------
+[13:25:38.751]  STATE  phase=plan_ready
+[13:25:38.751]  STATE  extraction_plan  tables=1  join_rules=0
+[13:25:38.751]  STATE    table 0  doc=inline:rate-card.pdf  rate_type=age_duration  cols=['age', 'gender', 'band', 'uw_class', 'duration', 'rate']
+[13:25:38.751]  STATE  pending_clarification_answers=None
+[13:25:38.752]  HITL   action=confirmExtractionPlan  -> auto-responded: {"action": "confirmed"}
+
+----------------------------------------------------------------------
+[13:25:38.754]  NODE  plan_confirmation_hitl_node               phase=plan_ready
+----------------------------------------------------------------------
+[13:25:38.755]  emit_state  phase=extracting
+[13:25:38.778]  emit_state  phase=review_ready
+
+----------------------------------------------------------------------
+[13:25:38.779]  NODE  extraction_node                           phase=review_ready
+----------------------------------------------------------------------
+[13:25:38.780]  STATE  phase=review_ready
+[13:25:38.780]  STATE  cir_document  source_file=rate-card.pdf  atoms=1
+[13:25:38.780]  STATE  sidecar={}
+[13:25:38.780]  STATE  validation_result  total=1  flagged=0  flags=0
+[13:25:38.780]  HITL   action=approveAndExport  -> auto-responded: {"action": "approved"}
+
+----------------------------------------------------------------------
+[13:25:38.781]  NODE  approval_hitl_node                        phase=approved
+----------------------------------------------------------------------
+[13:25:38.781]  STATE  phase=approved
+[13:25:38.781]  emit_state  phase=exporting
+[13:25:38.809]  emit_state  phase=exported
+
+----------------------------------------------------------------------
+[13:25:38.811]  NODE  export_node                               phase=exported
+----------------------------------------------------------------------
+[13:25:38.811]  STATE  phase=exported
+[13:25:38.811]  STATE  output_s3_key=output/rate-card_age_duration_20260515132538.csv
+[13:25:38.811]  STATE  download_url=https://test-e2e-trace-bucket.s3.amazonaws.com/output/rate-card_age_duration_20260515132538.csv?AWSAccessKeyId=FOOBARKEY
+
+======================================================================
+  PIPELINE RESULT
+======================================================================
+[13:25:38.811]  Final node: export_node
+[13:25:38.811]  Final phase: exported
+
+======================================================================
+  OUTPUT CSV
+======================================================================
+[13:25:38.824]  File: C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\rate_file.csv
+[13:25:38.824]  S3 key: output/rate-card_age_duration_20260515132538.csv
+[13:25:38.824]  Size: 89 bytes  |  1 data rows
+[13:25:38.825]  Header: rate_id,rate_type,age,gender,band,uw_class,duration,rate
+[13:25:38.825]  Row: SAMPLEID,CV,45,M,1,S,1,0.0694
+
+======================================================================
+  COMPLETE
+======================================================================
+[13:25:38.825]  Trace file: C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_20260515_132533.log
+[13:25:38.825]  Result: PASS

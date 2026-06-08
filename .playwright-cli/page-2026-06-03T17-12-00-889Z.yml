@@ -1,0 +1,63 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "Session Jun 3 Jun 3" [ref=e16] [cursor=pointer]:
+          - /url: /session/d159a9a3-fea4-4460-a706-e3c8abfd114e
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: Session Jun 3
+            - paragraph [ref=e20]: Jun 3
+        - link "2024 Annuitization Mortality with Improvement Jun 3" [ref=e21] [cursor=pointer]:
+          - /url: /session/6b594c1f-8e21-4fc1-b27a-dbd8ec129ab0
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e25]: Jun 3
+        - link "2024 Annuitization Mortality with Improvement Jun 3" [ref=e26] [cursor=pointer]:
+          - /url: /session/18c343e1-2b13-4149-9e68-3a29176a9f8b
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e30]: Jun 3
+        - link "Session Jun 3 Jun 3" [ref=e31] [cursor=pointer]:
+          - /url: /session/53ed7ede-3fc9-4b27-a4bc-b026cc90b072
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: Session Jun 3
+            - paragraph [ref=e35]: Jun 3
+      - generic [ref=e36]:
+        - link "All sessions" [ref=e37] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e38]
+          - text: All sessions
+        - generic [ref=e40]:
+          - generic [ref=e41]: S
+          - generic [ref=e42]: sm_gontis
+          - button "Sign out" [ref=e43]:
+            - img [ref=e44]
+    - generic [ref=e46]:
+      - banner [ref=e47]:
+        - heading "Session Jun 3" [level=1] [ref=e50]
+        - generic [ref=e52]:
+          - generic [ref=e56]: Parse
+          - generic [ref=e61]: Plan
+          - generic [ref=e66]: Extract
+          - generic [ref=e71]: Review
+          - generic [ref=e76]: Export
+      - generic [ref=e87]:
+        - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e88]
+        - generic [ref=e89]:
+          - generic "Attach files" [ref=e90]:
+            - button [ref=e91] [cursor=pointer]:
+              - img [ref=e92]
+          - generic "Send message" [ref=e94]:
+            - button [disabled]:
+              - img
+  - button "Open Next.js Dev Tools" [ref=e100] [cursor=pointer]:
+    - img [ref=e101]
+  - alert [ref=e104]

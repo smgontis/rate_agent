@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session v2 — Conversation + PromptInput — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .app-shell { height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      background: var(--exl-midnight);
+      height: 52px; flex-shrink: 0;
+      display: flex; align-items: center;
+      padding: 0 var(--space-lg);
+      gap: var(--space-md);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      display: flex; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.6); font-size: 0.8rem;
+      text-decoration: none; transition: color 0.12s;
+    }
+    .back-btn:hover { color: var(--exl-orange); }
+    .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+    .session-title { color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .nav-spacer { flex: 1; }
+    .nav-phase-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.08);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7);
+    }
+    .nav-phase-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #f59e0b; animation: pulse 1.4s infinite;
+    }
+
+    /* ── CHAT SHELL ── */
+    .chat-shell {
+      flex: 1; display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+      background: var(--surface-sunken);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SUMMARY CARD  (SummaryCard.tsx — after upload)
+       ═══════════════════════════════════════════════════ */
+
+    .summary-cards-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 20px;
+      animation: fade-up 0.25s ease-out both;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      min-width: 220px; max-width: 280px;
+      flex: 1;
+    }
+
+    /* coloured top accent bar per file type */
+    .summary-card.pdf  { border-top: 3px solid #e53935; }
+    .summary-card.xlsx { border-top: 3px solid #217346; }
+
+    .sc-name {
+      font-size: 0.875rem; font-weight: 600; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .sc-ext-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
+      color: #fff; border-radius: 3px; padding: 2px 5px; flex-shrink: 0;
+    }
+    .sc-ext-badge.pdf  { background: #e53935; }
+    .sc-ext-badge.xlsx { background: #217346; }
+
+    /* 2-column definition grid */
+    .sc-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4px 16px; margin-bottom: 10px;
+    }
+    .sc-dt { font-size: 0.78rem; color: var(--ink-muted); }
+    .sc-dd { font-size: 0.78rem; font-weight: 600; color: var(--ink); font-family: var(--font-mono); }
+
+    /* sheet/table chips */
+    .sc-section-label {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 5px;
+    }
+    .sc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .sc-chip {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      padding: 2px 7px; border-radius: 4px;
+      background: var(--surface-sunken); border: 1px solid var(--surface-border);
+      color: var(--ink-muted);
+    }
+
+    /* table summary rows */
+    .sc-table-row {
+      font-size: 0.72rem;
+      background: var(--surface-sunken); border: 1px solid var(--surface-border);
+      border-radius: 5px; padding: 5px 9px; margin-bottom: 4px;
+    }
+    .sc-table-row strong { color: var(--ink); font-weight: 600; }
+    .sc-table-row .sc-headers {
+      margin-top: 3px; color: var(--ink-faint);
+      font-family: var(--font-mono); font-size: 0.65rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+
+    /* ═══════════════════════════════════════════════════
+       CONVERSATION  (ai-sdk.dev/components/conversation)
+       ═══════════════════════════════════════════════════ */
+
+    .conv-content {
+      flex: 1; overflow-y: auto;
+      padding: 28px 24px 16px;
+      display: flex; flex-direction: column;
+      max-width: 760px; width: 100%; margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    /* Message wrapper */
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 22px;
+      animation: fade-up 0.2s ease-out both;
+    }
+    .msg.user      { align-items: flex-end; }
+    .msg.assistant { align-items: flex-start; max-width: 100%; }
+
+    /* MessageContent row: avatar + bubble */
+    .msg-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .msg.user .msg-content { flex-direction: row-reverse; }
+
+    /* Avatar */
+    .msg-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6875rem; font-weight: 700;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .msg-avatar.user-av  { background: var(--exl-midnight); color: #fff; }
+    .msg-avatar.ai-av    {
+      background: var(--surface); color: var(--ink-muted);
+      border: 1.5px solid var(--surface-border);
+    }
+
+    /* MessageResponse */
+    .msg-response {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* User bubble */
+    .msg.user .msg-response {
+      background: var(--exl-midnight);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 18px 4px 18px 18px;
+      max-width: 68%;
+    }
+    .msg.user .msg-response strong { color: #fff; }
+    .msg.user .msg-response code {
+      background: rgba(255,255,255,0.18); color: #fff;
+      border: none;
+    }
+
+    /* Assistant: flat, full-width */
+    .msg.assistant .msg-response {
+      background: none; padding: 0;
+      max-width: 100%; color: var(--ink);
+    }
+
+    /* Markdown in responses */
+    .msg-response p          { margin: 0 0 8px; }
+    .msg-response p:last-child { margin-bottom: 0; }
+    .msg-response strong     { font-weight: 600; color: var(--exl-midnight); }
+    .msg-response ul,
+    .msg-response ol         { padding-left: 20px; margin: 6px 0 8px; }
+    .msg-response li         { margin-bottom: 4px; }
+    .msg-response code {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: 4px; padding: 1px 6px; color: var(--exl-midnight);
+    }
+    .msg-response pre {
+      background: #0F1117; border-radius: 8px;
+      padding: 12px 16px; overflow-x: auto; margin: 8px 0;
+    }
+    .msg-response pre code { background: none; border: none; padding: 0; color: #e2e8f0; }
+
+    /* Attachment chips below user message */
+    .msg-attachments {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      justify-content: flex-end;
+      margin-top: 5px;
+      padding-right: 40px;
+    }
+    .msg-attach-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: var(--radius-full);
+      font-size: 0.72rem; font-weight: 500; color: var(--ink-muted);
+    }
+    .msg-attach-chip-ext {
+      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
+      color: #fff; border-radius: 3px; padding: 1px 4px;
+    }
+    .ext-pdf  { background: #e53935; }
+    .ext-xlsx { background: #217346; }
+    .ext-xls  { background: #1a5e39; }
+
+    /* MessageActions */
+    .msg-actions {
+      display: flex; align-items: center; gap: 2px;
+      padding-left: 40px;
+      opacity: 0; transition: opacity 0.15s;
+      margin-top: 2px;
+    }
+    .msg:hover .msg-actions { opacity: 1; }
+    .msg-action-btn {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 8px; height: 28px;
+      background: none; border: none; cursor: pointer;
+      border-radius: 6px;
+      color: var(--ink-faint); font-family: var(--font-sans);
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      transition: background 0.1s, color 0.1s;
+    }
+    .msg-action-btn:hover   { background: var(--surface); color: var(--ink-muted); }
+    .msg-action-btn.copied  { color: var(--success); }
+
+    /* Thinking indicator */
+    .msg-thinking .msg-response {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--ink-muted); font-style: italic; font-size: 0.875rem;
+    }
+    .thinking-dots { display: inline-flex; gap: 4px; align-items: center; }
+    .thinking-dots span {
+      width: 5px; height: 5px;
+      background: var(--ink-faint); border-radius: 50%;
+      animation: thinking-blink 1.3s infinite;
+    }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes thinking-blink {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40%            { opacity: 1;    transform: scale(1); }
+    }
+
+    /* Scroll-to-bottom button */
+    .conv-scroll-btn {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 14px; height: 32px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: var(--radius-full); box-shadow: var(--shadow-sm);
+      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500;
+      color: var(--ink-muted); cursor: pointer;
+      transition: box-shadow 0.12s, background 0.12s;
+      z-index: 10;
+    }
+    .conv-scroll-btn:hover { background: var(--surface-sunken); box-shadow: var(--shadow-md); color: var(--ink); }
+
+    /* ═══════════════════════════════════════════════
+       PROMPT INPUT  (ai-sdk.dev/components/prompt-input)
+       Three-zone stacked card:
+         Header  — attachment chips
+         Body    — auto-grow textarea
+         Footer  — tools (left) | submit (right)
+       ═══════════════════════════════════════════════ */
+
+    .pi-outer {
+      flex-shrink: 0;
+      padding: 10px 24px 14px;
+      background: var(--surface-sunken);
+      border-top: 1px solid var(--surface-border);
+    }
+    .pi-outer.interrupt-active {
+      background: rgba(255,242,238,0.5);
+      border-top-color: #FFCBBA;
+    }
+
+    /* inner max-width aligns with messages */
+    .pi-inner { max-width: 760px; margin: 0 auto; }
+
+    /* Reply micro-badge */
+    .pi-reply-badge {
+      display: none;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--exl-orange-press);
+      background: var(--brand-100);
+      border-radius: 3px; padding: 1px 6px;
+      margin-bottom: 6px;
+    }
+    .interrupt-active .pi-reply-badge { display: inline-block; }
+
+    /* Card shell */
+    .pi-card {
+      border: 1.5px solid var(--surface-border);
+      border-radius: 14px;
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .pi-card:focus-within {
+      border-color: var(--exl-midnight-70);
+      box-shadow: 0 0 0 3px rgba(0,80,113,0.09);
+    }
+    .interrupt-active .pi-card { border-color: #FFCBBA; }
+    .interrupt-active .pi-card:focus-within {
+      border-color: var(--exl-orange);
+      box-shadow: 0 0 0 3px rgba(251,78,11,0.10);
+    }
+
+    /* Header: attachment chips */
+    .pi-header {
+      padding: 10px 14px 0;
+      display: none; flex-wrap: wrap; gap: 6px;
+    }
+    .pi-header.has-files { display: flex; }
+
+    .pi-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 8px 5px 10px;
+      background: var(--surface-sunken); border: 1px solid var(--surface-border);
+      border-radius: 8px; font-size: 0.8125rem; color: var(--ink);
+      max-width: 220px; transition: border-color 0.12s;
+    }
+    .pi-chip:hover { border-color: var(--exl-midnight-40); }
+    .pi-chip-name  { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .pi-chip-ext {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+      color: #fff; border-radius: 3px; padding: 1px 5px; flex-shrink: 0;
+    }
+    .pi-chip-remove {
+      background: none; border: none; cursor: pointer;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-faint); flex-shrink: 0; padding: 0;
+      transition: background 0.1s, color 0.1s;
+    }
+    .pi-chip-remove:hover { background: rgba(220,38,38,0.1); color: var(--danger); }
+
+    /* Body: textarea */
+    .pi-body { padding: 10px 14px 6px; }
+    .pi-textarea {
+      display: block; width: 100%;
+      min-height: 26px; max-height: 160px;
+      font-family: var(--font-sans); font-size: 0.9375rem;
+      letter-spacing: var(--letter-spacing); line-height: 1.55;
+      color: var(--ink); background: transparent;
+      border: none; outline: none; resize: none; overflow-y: auto;
+      field-sizing: content;
+    }
+    .pi-textarea::placeholder { color: var(--ink-faint); }
+
+    /* Footer */
+    .pi-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px 10px; gap: 6px;
+    }
+    .pi-tools { display: flex; align-items: center; gap: 4px; }
+
+    .pi-tool-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0 10px; height: 32px; border-radius: 8px;
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-muted); font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      transition: background 0.12s, color 0.12s; white-space: nowrap;
+    }
+    .pi-tool-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+    .pi-tool-btn.active { background: var(--exl-midnight); color: #fff; }
+    .pi-tool-btn.active:hover { background: var(--exl-midnight-70); }
+
+    .pi-model-select {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0 26px 0 10px; height: 32px; border-radius: 8px;
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-muted); font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A9AEB5' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 8px center;
+      transition: background-color 0.12s, color 0.12s;
+    }
+    .pi-model-select:hover { background-color: var(--surface-sunken); color: var(--ink); }
+    .pi-model-select:focus { outline: none; }
+
+    .pi-sep { width: 1px; height: 18px; background: var(--surface-border); margin: 0 2px; flex-shrink: 0; }
+
+    /* Tooltip */
+    .pi-tool-wrap { position: relative; display: inline-flex; }
+    .pi-tooltip {
+      position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+      background: var(--exl-slate); color: #fff;
+      font-size: 0.7rem; font-weight: 500; white-space: nowrap;
+      padding: 3px 8px; border-radius: 5px;
+      pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 20;
+    }
+    .pi-tool-wrap:hover .pi-tooltip { opacity: 1; }
+
+    /* ═══════════════════════════════════════════════════
+       PLAN CARD  — exact ai-sdk elements spec
+       Card: rounded-lg, border, shadow-none, bg-card
+       Header: p-6, flex items-start justify-between
+       Title: text-2xl font-semibold tracking-tight
+       Desc: text-sm text-muted-foreground
+       Trigger: size-8 ghost icon button, ChevronsUpDown
+       Content: p-6 pt-0 (no border-top, flat bg)
+       Footer: p-6 pt-0
+       ═══════════════════════════════════════════════════ */
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;            /* rounded-lg */
+      overflow: hidden;
+      margin-bottom: 22px;
+      animation: fade-up 0.22s ease-out both;
+      max-width: 560px;
+      /* shadow-none — no box-shadow */
+    }
+
+    /* header: p-6 flex items-start justify-between */
+    .plan-card-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 24px; gap: 8px;
+    }
+    .plan-card-header-left { flex: 1; min-width: 0; }
+
+    /* title: text-2xl font-semibold leading-none tracking-tight */
+    .plan-card-title {
+      font-size: 1.5rem; font-weight: 600;
+      line-height: 1; letter-spacing: -0.025em;
+      color: var(--ink); margin: 0 0 6px;
+    }
+
+    /* description: text-sm text-muted-foreground */
+    .plan-card-desc {
+      font-size: 0.875rem; color: var(--ink-muted);
+      line-height: 1.5; margin: 0;
+    }
+
+    /* trigger: size-8 ghost button with ChevronsUpDown icon */
+    .plan-toggle-btn {
+      width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-muted);
+      transition: background 0.12s, color 0.12s;
+    }
+    .plan-toggle-btn:hover {
+      background: var(--surface-sunken); color: var(--ink);
+    }
+
+    /* content: p-6 pt-0 — NO border-top, same flat bg as card */
+    .plan-card-body {
+      padding: 0 24px 24px;
+      font-size: 0.875rem; line-height: 1.6;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .plan-card.collapsed .plan-card-body { display: none; }
+
+    /* section headings inside content */
+    .plan-body-section h3 {
+      font-size: 0.875rem; font-weight: 600; color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .plan-body-section ul {
+      margin: 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .plan-qa-item { color: var(--ink-muted); font-size: 0.875rem; }
+    .plan-qa-item strong { color: var(--ink); font-weight: 500; }
+
+    .plan-table-item { margin-bottom: 14px; }
+    .plan-table-item:last-child { margin-bottom: 0; }
+    .plan-table-item-title { font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .plan-table-item-meta { font-size: 0.75rem; color: var(--ink-faint); margin-bottom: 6px; }
+    .plan-map-list { padding-left: 14px; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .plan-map-list li { color: var(--ink-muted); font-size: 0.875rem; }
+    .plan-map-list li code {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: none; border: none; padding: 0; color: var(--ink);
+    }
+
+    /* footer: p-6 pt-0 — same flat bg, no border-top */
+    .plan-card-footer {
+      padding: 0 24px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .plan-card-hint { font-size: 0.75rem; color: var(--ink-faint); }
+
+    .plan-confirm-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px; border-radius: 8px;
+      background: var(--exl-midnight); color: #fff;
+      border: none; cursor: pointer; font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: var(--letter-spacing);
+      transition: background 0.12s, transform 0.08s; white-space: nowrap;
+    }
+    .plan-confirm-btn:hover { background: var(--exl-orange); }
+    .plan-confirm-btn:active { transform: scale(0.96); }
+    .plan-confirm-btn.confirmed { background: var(--success); cursor: default; pointer-events: none; }
+
+    .plan-submitted-chip {
+      display: none; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      font-size: 0.78rem; color: var(--ink-muted);
+    }
+    .plan-submitted-chip.visible { display: inline-flex; }
+
+    /* ═══════════════════════════════════════════════════
+       CLARIFICATION CARD  (clarifyQuestions HITL)
+       ═══════════════════════════════════════════════════ */
+    .clarify-card {
+      background: var(--surface);
+      border: 1.5px solid #FCD34D;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 22px;
+      animation: fade-up 0.22s ease-out both;
+      max-width: 520px;
+      display: none;
+    }
+    .clarify-card.visible { display: block; }
+
+    .clarify-card-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 16px 9px;
+      border-bottom: 1px solid #FDE68A;
+      background: rgba(253,230,138,0.18);
+    }
+    .clarify-card-title {
+      font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: #92400E;
+    }
+
+    .clarify-question {
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .clarify-question:last-of-type { border-bottom: none; }
+    .clarify-q-text {
+      font-size: 0.875rem; color: var(--ink); margin-bottom: 8px; line-height: 1.5;
+    }
+    .clarify-q-hint {
+      font-size: 0.72rem; color: var(--ink-faint); margin-bottom: 8px;
+      font-style: italic;
+    }
+    .clarify-input {
+      width: 100%; padding: 7px 11px;
+      border: 1.5px solid var(--surface-border); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: 0.875rem; color: var(--ink);
+      background: var(--surface); outline: none;
+      transition: border-color 0.12s;
+      box-sizing: border-box;
+    }
+    .clarify-input:focus { border-color: var(--exl-midnight-70); }
+
+    .clarify-card-footer {
+      padding: 10px 16px 12px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      background: var(--surface-sunken);
+    }
+    .clarify-submit-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 16px; border-radius: var(--radius-sm);
+      background: var(--exl-midnight); color: #fff;
+      border: none; cursor: pointer; font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: var(--letter-spacing);
+      transition: background 0.12s;
+    }
+    .clarify-submit-btn:hover { background: var(--exl-orange); }
+    .clarify-submit-btn.submitted { background: var(--success); pointer-events: none; }
+    .clarify-submitted-chip {
+      display: none; align-items: center; gap: 5px;
+      font-size: 0.78rem; color: var(--ink-muted);
+      padding: 6px 10px; background: var(--surface);
+      border: 1px solid var(--surface-border); border-radius: var(--radius-sm);
+    }
+    .clarify-submitted-chip.visible { display: inline-flex; }
+
+    /* Submit button */
+    .pi-submit {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--exl-midnight); border: none; cursor: pointer;
+      color: #fff; flex-shrink: 0;
+      transition: background 0.12s, transform 0.08s, box-shadow 0.12s;
+    }
+    .pi-submit:hover:not(:disabled) {
+      background: var(--exl-orange);
+      box-shadow: 0 2px 8px rgba(251,78,11,0.35);
+    }
+    .pi-submit:active:not(:disabled) { transform: scale(0.91); }
+    .pi-submit:disabled { background: var(--surface-border); color: var(--ink-faint); cursor: not-allowed; }
+    .pi-submit.streaming { background: var(--danger); }
+    .pi-submit.streaming:hover { background: #b91c1c; box-shadow: none; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a href="index.html" class="back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Dashboard
+    </a>
+    <div class="nav-divider"></div>
+    <span class="session-title">AIG Life Q4 2024 Rates</span>
+    <div class="nav-spacer"></div>
+    <span class="nav-phase-badge"><span class="dot"></span>Extracting</span>
+    <div class="brand-mark" style="margin-left: var(--space-md);">
+      <div class="brand-icon" style="width:24px; height:24px; font-size:0.6rem;">EXL</div>
+    </div>
+  </nav>
+
+  <!-- CHAT SHELL -->
+  <div class="chat-shell">
+
+    <!-- ════════════════════════════════════════════
+         CONVERSATION  (ai-sdk.dev/components/conversation)
+         ════════════════════════════════════════════ -->
+    <div class="conv-content" id="conv-content">
+
+      <!-- ── STEP 1: User uploads files ── -->
+      <div class="msg user" style="animation-delay:0s;">
+        <div class="msg-content">
+          <div class="msg-avatar user-av">SM</div>
+          <div class="msg-response">Here are the rate files for AIG Life Q4 2024.</div>
+        </div>
+        <div class="msg-attachments">
+          <span class="msg-attach-chip"><span class="msg-attach-chip-ext ext-pdf">PDF</span>AIG_LifeQ4_2024_RateManual.pdf</span>
+          <span class="msg-attach-chip"><span class="msg-attach-chip-ext ext-xlsx">XLS</span>AIG_SupplementalRates_v3.xlsx</span>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: ingest_node → summary cards ── -->
+      <div class="summary-cards-row" style="animation-delay:0.04s;">
+        <div class="summary-card pdf">
+          <div class="sc-name"><span class="sc-ext-badge pdf">PDF</span>AIG_LifeQ4_2024_RateManual.pdf</div>
+          <div class="sc-grid">
+            <span class="sc-dt">Pages</span>       <span class="sc-dd">42</span>
+            <span class="sc-dt">Tables found</span> <span class="sc-dd">3</span>
+          </div>
+          <p class="sc-section-label">Tables found</p>
+          <div>
+            <div class="sc-table-row"><strong>Table 1</strong><span style="color:var(--ink-muted);"> · p12 · 180r × 6c</span><div class="sc-headers">AGE · GENDER · FACE_BAND · SMOKER_STATUS · RATE_VALUE · RATE_TABLE_ID</div></div>
+            <div class="sc-table-row"><strong>Table 2</strong><span style="color:var(--ink-muted);"> · p14 · 67r × 5c</span><div class="sc-headers">AGE · RTG_CLS · FACE_BAND · RATE_VALUE · RATE_TABLE_ID</div></div>
+            <div class="sc-table-row"><strong>Table 3</strong><span style="color:var(--ink-muted);"> · p18 · 24r × 4c</span><div class="sc-headers">BAND_LOW · BAND_HIGH · FLAT_EXTRA · NOTES</div></div>
+          </div>
+        </div>
+        <div class="summary-card xlsx">
+          <div class="sc-name"><span class="sc-ext-badge xlsx">XLS</span>AIG_SupplementalRates_v3.xlsx</div>
+          <div class="sc-grid">
+            <span class="sc-dt">Sheets</span>      <span class="sc-dd">3</span>
+            <span class="sc-dt">Tables found</span> <span class="sc-dd">3</span>
+          </div>
+          <p class="sc-section-label">Sheets found</p>
+          <div class="sc-chips"><span class="sc-chip">COI_Rates</span><span class="sc-chip">Rider_Rates</span><span class="sc-chip">Lookup_Tables</span></div>
+          <p class="sc-section-label">Tables found</p>
+          <div>
+            <div class="sc-table-row"><strong>Table 1</strong><span style="color:var(--ink-muted);"> · COI_Rates · 120r × 7c</span><div class="sc-headers">INSURED_AGE · INSURED_SEX · SMOKER_STATUS · FACE_BAND · COI_RATE · EFF_DATE · EXP_DATE</div></div>
+            <div class="sc-table-row"><strong>Table 2</strong><span style="color:var(--ink-muted);"> · Rider_Rates · 48r × 5c</span><div class="sc-headers">AGE · RIDER_TYPE · GENDER · RATE · NOTES</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: ingest_node parks → "what to extract?" ── -->
+      <div class="msg assistant" style="animation-delay:0.08s;">
+        <div class="msg-content">
+          <div class="msg-avatar ai-av">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          </div>
+          <div class="msg-response">
+            Documents are ready. What would you like to extract? For example: <em>'Get COI rates from Table 1'</em> or <em>'Extract all mortality rates'</em>.
+          </div>
+        </div>
+        <div class="msg-actions">
+          <button class="msg-action-btn" onclick="copyMsg(this,'Documents are ready...')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+          <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/></svg></button>
+          <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/></svg></button>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: user sends extraction intent ── -->
+      <div class="msg user" style="animation-delay:0.12s;">
+        <div class="msg-content">
+          <div class="msg-avatar user-av">SM</div>
+          <div class="msg-response">Get COI rates from Table 1.</div>
+        </div>
+      </div>
+
+      <!-- ── STEP 5: plan_generation_node needs clarification → clarifyQuestions HITL ── -->
+      <div class="clarify-card visible" id="clarify-card">
+        <div class="clarify-card-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span class="clarify-card-title">Clarification needed before building plan</span>
+        </div>
+
+        <div class="clarify-question">
+          <p class="clarify-q-text">The column <code style="font-family:var(--font-mono); font-size:0.8rem; background:var(--surface-sunken); border:1px solid var(--surface-border); border-radius:3px; padding:1px 5px;">RTG_CLS</code> was detected in Table 2. Which CIR field should it map to?</p>
+          <p class="clarify-q-hint">Detected columns: RTG_CLS, AGE, FACE_BAND, RATE_VALUE, RATE_TABLE_ID</p>
+          <input class="clarify-input" id="clarify-q1" type="text" placeholder="e.g. RATING_CLASS" />
+        </div>
+
+        <div class="clarify-question">
+          <p class="clarify-q-text">Is Table 2 for individual or group policies?</p>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn btn-sm btn-secondary" id="clarify-individual-btn" onclick="selectClarifyOpt('individual')" style="min-width:80px;">Individual</button>
+            <button class="btn btn-sm btn-ghost" id="clarify-group-btn" onclick="selectClarifyOpt('group')" style="min-width:80px;">Group</button>
+          </div>
+        </div>
+
+        <div class="clarify-card-footer">
+          <span class="clarify-submitted-chip" id="clarify-submitted-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Answers submitted
+          </span>
+          <button class="clarify-submit-btn" id="clarify-submit-btn" onclick="submitClarify()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit answers
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 6: user clarification answers appear in chat ── -->
+      <div class="msg user" id="msg-clarify-reply" style="display:none;">
+        <div class="msg-content">
+          <div class="msg-avatar user-av">SM</div>
+          <div class="msg-response">RTG_CLS → RATING_CLASS · Individual policy</div>
+        </div>
+      </div>
+
+      <!-- ── STEP 7: plan_generation_node → PlanCard HITL (confirmExtractionPlan) ── -->
+      <div class="plan-card" id="plan-card" style="display:none;">
+
+        <!-- Header: p-6, title text-2xl, ChevronsUpDown trigger -->
+        <div class="plan-card-header">
+          <div class="plan-card-header-left">
+            <h2 class="plan-card-title">Extraction Plan</h2>
+            <p class="plan-card-desc">AIG_LifeQ4_2024_RateManual.pdf · 2 tables matched · clarification resolved</p>
+          </div>
+          <!-- size-8 ghost button, ChevronsUpDown icon (two stacked chevrons) -->
+          <button class="plan-toggle-btn" onclick="togglePlanCard()" aria-label="Toggle plan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 15l5 5 5-5M7 9l5-5 5 5"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Collapsible body — plain text, reference-style -->
+        <div class="plan-card-body">
+
+          <div class="plan-body-section">
+            <h3>Clarification answers</h3>
+            <ul>
+              <li class="plan-qa-item">RTG_CLS column mapping: <strong>RATING_CLASS</strong></li>
+              <li class="plan-qa-item">Policy scope: <strong>Individual</strong></li>
+            </ul>
+          </div>
+
+          <div class="plan-body-section">
+            <h3>Tables to extract</h3>
+            <ul>
+              <li class="plan-table-item">
+                <p class="plan-table-item-title">T001 — Mortality / COI <span style="font-weight:400; color:var(--ink-muted); font-size:0.75rem;">(High confidence · 94%)</span></p>
+                <p class="plan-table-item-meta">AIG_LifeQ4_2024_RateManual.pdf · p12 · Table 1</p>
+                <ul class="plan-map-list">
+                  <li><code>AGE</code> → <code>INSURED_AGE</code></li>
+                  <li><code>GENDER</code> → <code>INSURED_SEX</code></li>
+                  <li><code>FACE_BAND</code> → <code>FACE_AMOUNT_BAND</code></li>
+                  <li><code>SMOKER_STATUS</code> → <code>SMOKER_STATUS</code></li>
+                  <li><code>RATE_VALUE</code> → <code>RATE</code></li>
+                </ul>
+              </li>
+              <li class="plan-table-item">
+                <p class="plan-table-item-title">T002 — Flat Extra <span style="font-weight:400; color:var(--ink-muted); font-size:0.75rem;">(Medium confidence · 71%)</span></p>
+                <p class="plan-table-item-meta">AIG_LifeQ4_2024_RateManual.pdf · p14 · Table 2</p>
+                <ul class="plan-map-list">
+                  <li><code>AGE</code> → <code>INSURED_AGE</code></li>
+                  <li><code>RTG_CLS</code> → <code>RATING_CLASS</code></li>
+                  <li><code>FACE_BAND</code> → <code>FACE_AMOUNT_BAND</code></li>
+                  <li><code>RATE_VALUE</code> → <code>RATE</code></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="plan-card-footer">
+          <span class="plan-card-hint">Need changes? Send a correction via chat, then confirm.</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="plan-submitted-chip" id="plan-submitted-chip">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Plan confirmed
+            </span>
+            <button class="plan-confirm-btn" id="plan-confirm-btn" onclick="confirmPlan()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Confirm &amp; Extract
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 8: user sends chat correction to plan (visible after plan appears) ── -->
+      <div class="msg user" id="msg-correction" style="display:none;">
+        <div class="msg-content">
+          <div class="msg-avatar user-av">SM</div>
+          <div class="msg-response">Also extract FACE_BAND for T002 — map it to <code>FACE_AMOUNT_BAND</code>.</div>
+        </div>
+      </div>
+
+      <!-- ── STEP 9: agent confirms + extraction starts (shown after confirm clicked) ── -->
+      <div class="msg assistant" id="msg-after-confirm" style="display:none;">
+        <div class="msg-content">
+          <div class="msg-avatar ai-av">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          </div>
+          <div class="msg-response">
+            Plan confirmed — T002 updated with <code>FACE_BAND → FACE_AMOUNT_BAND</code>. Starting extraction on T001 and T002 in parallel. I'll surface the results for your review shortly.
+          </div>
+        </div>
+        <div class="msg-actions" style="opacity:1;">
+          <button class="msg-action-btn" onclick="copyMsg(this,'Plan confirmed...')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+          <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/></svg></button>
+          <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/></svg></button>
+          <button class="msg-action-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.9"/></svg> Retry</button>
+        </div>
+      </div>
+
+    </div><!-- /conv-content -->
+
+    <!-- ConversationScrollButton -->
+    <button class="conv-scroll-btn" id="conv-scroll-btn" style="display:none;"
+      onclick="scrollToBottom()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      Scroll to bottom
+    </button>
+
+    <!-- ════════════════════════════════════════════
+         PROMPT INPUT  (ai-sdk.dev/components/prompt-input)
+         ════════════════════════════════════════════ -->
+    <div class="pi-outer" id="pi-outer">
+      <div class="pi-inner">
+
+        <!-- Reply micro-badge (interrupt-active only) -->
+        <span class="pi-reply-badge">Reply</span>
+
+        <!-- Hidden file input -->
+        <input type="file" id="pi-file-input" multiple accept=".pdf,.xlsx,.xls"
+          style="display:none" onchange="piFileChange(event)" />
+
+        <div class="pi-card">
+
+          <!-- Header: attachment chips -->
+          <div class="pi-header" id="pi-header"></div>
+
+          <!-- Body: auto-grow textarea -->
+          <div class="pi-body">
+            <textarea
+              id="pi-textarea"
+              class="pi-textarea"
+              rows="1"
+              placeholder="Type a message or correction…"
+              oninput="piSyncBtn()"
+              onkeydown="piKeyDown(event)"
+            ></textarea>
+          </div>
+
+          <!-- Footer -->
+          <div class="pi-footer">
+
+            <div class="pi-tools">
+
+              <!-- Attach files -->
+              <div class="pi-tool-wrap">
+                <button class="pi-tool-btn" onclick="document.getElementById('pi-file-input').click()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                  </svg>
+                  Attach
+                </button>
+                <span class="pi-tooltip">Add PDF or Excel files</span>
+              </div>
+
+              <div class="pi-sep"></div>
+
+              <!-- Model selector -->
+              <div class="pi-tool-wrap">
+                <select class="pi-model-select" id="pi-model">
+                  <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+                  <option value="claude-opus-4-8">Claude Opus 4.8</option>
+                  <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+                </select>
+                <span class="pi-tooltip">Select model</span>
+              </div>
+
+            </div><!-- /pi-tools -->
+
+            <!-- Submit -->
+            <div class="pi-tool-wrap">
+              <button class="pi-submit" id="pi-submit" disabled onclick="piSend()">
+                <svg id="pi-icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="19" x2="12" y2="5"/>
+                  <polyline points="5 12 12 5 19 12"/>
+                </svg>
+                <svg id="pi-icon-stop" width="14" height="14" viewBox="0 0 24 24"
+                  fill="currentColor" style="display:none;">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                </svg>
+              </button>
+              <span class="pi-tooltip" id="pi-submit-tip">Send message</span>
+            </div>
+
+          </div><!-- /pi-footer -->
+        </div><!-- /pi-card -->
+      </div><!-- /pi-inner -->
+    </div><!-- /pi-outer -->
+
+  </div><!-- /chat-shell -->
+
+</div><!-- /app-shell -->
+
+<script>
+  /* ═══════════════════════════════════════
+     PromptInput — interactive logic
+     ═══════════════════════════════════════ */
+  let piFiles  = [];
+  let piStream = false;
+
+  function piSyncBtn() {
+    const txt = document.getElementById('pi-textarea').value.trim();
+    const btn = document.getElementById('pi-submit');
+    btn.disabled = !piStream && txt.length === 0 && piFiles.length === 0;
+  }
+
+  function piKeyDown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); piSend(); }
+  }
+
+  function piSetStreaming(on) {
+    piStream = on;
+    const btn  = document.getElementById('pi-submit');
+    const send = document.getElementById('pi-icon-send');
+    const stop = document.getElementById('pi-icon-stop');
+    const tip  = document.getElementById('pi-submit-tip');
+    if (on) {
+      btn.classList.add('streaming'); btn.disabled = false;
+      send.style.display = 'none'; stop.style.display = '';
+      tip.textContent = 'Stop generation';
+    } else {
+      btn.classList.remove('streaming');
+      send.style.display = ''; stop.style.display = 'none';
+      tip.textContent = 'Send message';
+      piSyncBtn();
+      document.getElementById('pi-textarea').focus();
+    }
+  }
+
+  function piFileChange(e) {
+    piFiles = [...piFiles, ...Array.from(e.target.files || [])];
+    e.target.value = '';
+    piRenderHeader(); piSyncBtn();
+  }
+
+  function piRemoveFile(idx) {
+    piFiles.splice(idx, 1);
+    piRenderHeader(); piSyncBtn();
+  }
+
+  function piExtClass(name) {
+    const ext = name.split('.').pop().toLowerCase();
+    if (ext === 'pdf')  return 'ext-pdf';
+    if (ext === 'xlsx') return 'ext-xlsx';
+    if (ext === 'xls')  return 'ext-xls';
+    return 'ext-other';
+  }
+  function piExtLabel(name) { return name.split('.').pop().toUpperCase(); }
+
+  function piRenderHeader() {
+    const hdr = document.getElementById('pi-header');
+    if (piFiles.length === 0) {
+      hdr.classList.remove('has-files'); hdr.innerHTML = ''; return;
+    }
+    hdr.classList.add('has-files');
+    hdr.innerHTML = piFiles.map((f, i) => `
+      <div class="pi-chip">
+        <span class="pi-chip-ext ${piExtClass(f.name)}">${piExtLabel(f.name)}</span>
+        <span class="pi-chip-name">${f.name}</span>
+        <button class="pi-chip-remove" onclick="piRemoveFile(${i})" title="Remove">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>`).join('');
+  }
+
+  /* ═══════════════════════════════════════
+     Clarification Card — Step 1 of 2
+     Submit answers → show user reply + plan card
+     ═══════════════════════════════════════ */
+  let clarifyOpt = 'individual';
+
+  function selectClarifyOpt(val) {
+    clarifyOpt = val;
+    document.getElementById('clarify-individual-btn').className =
+      val === 'individual' ? 'btn btn-sm btn-secondary' : 'btn btn-sm btn-ghost';
+    document.getElementById('clarify-group-btn').className =
+      val === 'group' ? 'btn btn-sm btn-secondary' : 'btn btn-sm btn-ghost';
+  }
+
+  function submitClarify() {
+    const q1       = document.getElementById('clarify-q1').value.trim() || 'RATING_CLASS';
+    const submitBtn = document.getElementById('clarify-submit-btn');
+    const subChip   = document.getElementById('clarify-submitted-chip');
+    const replyMsg  = document.getElementById('msg-clarify-reply');
+    const planCard  = document.getElementById('plan-card');
+
+    submitBtn.classList.add('submitted');
+    submitBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Submitted';
+    document.getElementById('clarify-q1').disabled = true;
+    document.getElementById('clarify-individual-btn').disabled = true;
+    document.getElementById('clarify-group-btn').disabled = true;
+    subChip.classList.add('visible');
+
+    // show user chat reply summarising answers
+    replyMsg.querySelector('.msg-response').textContent =
+      q1 + ' → RATING_CLASS  ·  ' + clarifyOpt + ' policy';
+    replyMsg.style.display = 'flex';
+
+    // reveal plan card after short delay (simulates plan_generation_node running)
+    setTimeout(() => {
+      planCard.style.display = 'block';
+      setTimeout(scrollToBottom, 50);
+    }, 600);
+  }
+
+  /* ═══════════════════════════════════════
+     Plan Card — Step 2 of 2
+     Confirm → show chat correction + final reply
+     ═══════════════════════════════════════ */
+  function togglePlanCard() {
+    document.getElementById('plan-card').classList.toggle('collapsed');
+  }
+
+  function confirmPlan() {
+    const btn   = document.getElementById('plan-confirm-btn');
+    const chip  = document.getElementById('plan-submitted-chip');
+    const corr  = document.getElementById('msg-correction');
+    const after = document.getElementById('msg-after-confirm');
+    btn.classList.add('confirmed');
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Confirmed';
+    chip.classList.add('visible');
+    corr.style.display  = 'flex';
+    after.style.display = 'flex';
+    setTimeout(scrollToBottom, 50);
+  }
+
+  /* ═══════════════════════════════════════
+     Conversation — interactive logic
+     ═══════════════════════════════════════ */
+
+  function copyMsg(btn, text) {
+    navigator.clipboard.writeText(text).catch(() => {});
+    const orig = btn.innerHTML;
+    btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    btn.classList.add('copied');
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
+  }
+
+  const convContent = document.getElementById('conv-content');
+  const scrollBtn   = document.getElementById('conv-scroll-btn');
+
+  /* true when the scroll position is within 60px of the bottom */
+  function isAtBottom() {
+    return convContent.scrollHeight - convContent.scrollTop - convContent.clientHeight < 60;
+  }
+
+  /* update the scroll-to-bottom button visibility */
+  function updateScrollBtn() {
+    scrollBtn.style.display = isAtBottom() ? 'none' : 'flex';
+  }
+
+  /* smooth scroll to bottom (instant = false uses smooth animation) */
+  function scrollToBottom(instant) {
+    convContent.scrollTo({
+      top: convContent.scrollHeight,
+      behavior: instant ? 'instant' : 'smooth',
+    });
+  }
+
+  /* show/hide button when user manually scrolls */
+  convContent.addEventListener('scroll', updateScrollBtn);
+
+  /* on page load: jump to bottom instantly so the latest content is visible */
+  function initScroll() {
+    scrollToBottom(true);
+    updateScrollBtn();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScroll);
+  } else {
+    initScroll();
+  }
+
+  /* watch for any new content or revealed elements — auto-scroll if already near bottom */
+  const _scrollObserver = new MutationObserver(() => {
+    updateScrollBtn();
+    if (isAtBottom()) scrollToBottom(false);
+  });
+  _scrollObserver.observe(convContent, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['style', 'class'],
+  });
+
+  /* Send: append user message → thinking → reply */
+  function piSend() {
+    if (piStream) { piSetStreaming(false); return; }
+    const ta  = document.getElementById('pi-textarea');
+    const txt = ta.value.trim();
+    if (!txt && piFiles.length === 0) return;
+
+    /* user message */
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg user';
+    let attachHtml = '';
+    if (piFiles.length > 0) {
+      attachHtml = `<div class="msg-attachments">${piFiles.map(f =>
+        `<span class="msg-attach-chip">
+          <span class="msg-attach-chip-ext ${piExtClass(f.name)}">${piExtLabel(f.name)}</span>
+          ${f.name}
+        </span>`).join('')}</div>`;
+    }
+    userMsg.innerHTML = `
+      <div class="msg-content">
+        <div class="msg-avatar user-av">SM</div>
+        <div class="msg-response">${txt.replace(/</g,'&lt;')}</div>
+      </div>${attachHtml}`;
+    convContent.appendChild(userMsg);
+
+    /* thinking bubble */
+    const thinkMsg = document.createElement('div');
+    thinkMsg.className = 'msg assistant msg-thinking';
+    thinkMsg.innerHTML = `
+      <div class="msg-content">
+        <div class="msg-avatar ai-av">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+          </svg>
+        </div>
+        <div class="msg-response">
+          <span class="thinking-dots"><span></span><span></span><span></span></span>
+        </div>
+      </div>`;
+    convContent.appendChild(thinkMsg);
+    scrollToBottom();
+
+    /* reset input + simulate streaming */
+    ta.value = ''; piFiles = []; piRenderHeader(); piSetStreaming(true);
+
+    setTimeout(() => {
+      thinkMsg.classList.remove('msg-thinking');
+      thinkMsg.innerHTML = `
+        <div class="msg-content">
+          <div class="msg-avatar ai-av">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+            </svg>
+          </div>
+          <div class="msg-response">Got it — processing your request and updating accordingly.</div>
+        </div>
+        <div class="msg-actions" style="opacity:1;">
+          <button class="msg-action-btn" onclick="copyMsg(this,'Got it...')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>`;
+      piSetStreaming(false);
+      scrollToBottom();
+    }, 2000);
+  }
+</script>
+</body>
+</html>

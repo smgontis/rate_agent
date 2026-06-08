@@ -1,0 +1,64 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e99] [cursor=pointer]:
+    - img [ref=e100]
+  - alert [ref=e112]
+  - generic [ref=e139]:
+    - complementary [ref=e140]:
+      - generic [ref=e141]:
+        - img [ref=e143]
+        - generic [ref=e145]:
+          - generic [ref=e146]: EXL Service
+          - generic [ref=e147]: Rate Extraction
+      - button "New session" [ref=e149]:
+        - img [ref=e150]
+        - text: New session
+      - navigation [ref=e152]:
+        - link "Session May 21 May 21" [ref=e153] [cursor=pointer]:
+          - /url: /session/44a8cdb2-afbc-49e9-9f7a-90082d7054e2
+          - generic [ref=e155]:
+            - paragraph [ref=e156]: Session May 21
+            - paragraph [ref=e157]: May 21
+        - link "Session May 21 Parsing…" [ref=e158] [cursor=pointer]:
+          - /url: /session/b313102d-c3ac-4a71-8195-a6c2ff476238
+          - generic [ref=e160]:
+            - paragraph [ref=e161]: Session May 21
+            - paragraph [ref=e162]: Parsing…
+        - link "Chat Fix Test May 5" [ref=e163] [cursor=pointer]:
+          - /url: /session/5a2e6671-4c3b-4d4f-b160-504f0c6da49b
+          - generic [ref=e165]:
+            - paragraph [ref=e166]: Chat Fix Test
+            - paragraph [ref=e167]: May 5
+        - link "tws May 7" [ref=e168] [cursor=pointer]:
+          - /url: /session/64e9e174-97bc-4baa-91d2-d4cb7feb0a62
+          - generic [ref=e170]:
+            - paragraph [ref=e171]: tws
+            - paragraph [ref=e172]: May 7
+      - generic [ref=e173]:
+        - link "All sessions" [ref=e174] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e175]
+          - text: All sessions
+        - generic [ref=e177]:
+          - generic [ref=e178]: T
+          - generic [ref=e179]: test
+          - button "Sign out" [ref=e180]:
+            - img [ref=e181]
+    - generic [ref=e183]:
+      - banner [ref=e184]:
+        - heading "Session May 21" [level=1] [ref=e187]
+        - generic [ref=e189]:
+          - generic [ref=e193]: Parse
+          - generic [ref=e198]: Plan
+          - generic [ref=e203]: Extract
+          - generic [ref=e208]: Review
+          - generic [ref=e213]: Export
+      - generic [ref=e217]:
+        - generic:
+          - generic [ref=e225]:
+            - button [ref=e227] [cursor=pointer]:
+              - img
+            - textbox "Ask about the extraction, or click + to upload a rate card…" [ref=e229]
+            - generic [ref=e231]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.

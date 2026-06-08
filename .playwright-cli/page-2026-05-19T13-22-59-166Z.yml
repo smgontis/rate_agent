@@ -1,0 +1,49 @@
+- generic [active] [ref=e11]:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e10]
+  - generic [ref=e92]:
+    - complementary [ref=e93]:
+      - generic [ref=e94]:
+        - img [ref=e96]
+        - generic [ref=e98]:
+          - generic [ref=e99]: EXL Service
+          - generic [ref=e100]: Rate Extraction
+      - button "New session" [ref=e102]:
+        - img [ref=e103]
+        - text: New session
+      - navigation [ref=e105]:
+        - link "Session May 19 May 19" [ref=e106] [cursor=pointer]:
+          - /url: /session/c74a32b6-af74-4b8a-83de-0502fd8135c6
+          - generic [ref=e108]:
+            - paragraph [ref=e109]: Session May 19
+            - paragraph [ref=e110]: May 19
+      - generic [ref=e111]:
+        - link "All sessions" [ref=e112] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e113]
+          - text: All sessions
+        - generic [ref=e115]:
+          - generic [ref=e116]: S
+          - generic [ref=e117]: sm_gontis
+          - button "Sign out" [ref=e118]:
+            - img [ref=e119]
+    - generic [ref=e121]:
+      - banner [ref=e122]:
+        - heading "Session May 19" [level=1] [ref=e125]
+        - generic [ref=e127]:
+          - generic [ref=e131]: Parse
+          - generic [ref=e136]: Plan
+          - generic [ref=e141]: Extract
+          - generic [ref=e146]: Review
+          - generic [ref=e151]: Export
+      - generic [ref=e155]:
+        - generic:
+          - generic [ref=e163]:
+            - button [ref=e165] [cursor=pointer]:
+              - img
+            - textbox "Type a message..." [ref=e167]
+            - generic [ref=e169]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.

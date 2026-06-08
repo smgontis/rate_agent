@@ -1,0 +1,33 @@
+diff --git a/node_modules/@copilotkit/react-core/dist/v2/index.umd.js b/node_modules/@copilotkit/react-core/dist/v2/index.umd.js
+index 36838d4..4cd5b50 100644
+--- a/node_modules/@copilotkit/react-core/dist/v2/index.umd.js
++++ b/node_modules/@copilotkit/react-core/dist/v2/index.umd.js
+@@ -3451,20 +3451,20 @@ window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/sandbox-proxy-
+ 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(LicenseContext.Provider, {
+ 					value: licenseContextValue,
+ 					children: [
+-						runtimeA2UIEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(A2UIBuiltInToolCallRenderer, {}),
++						runtimeA2UIEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(A2UIBuiltInToolCallRenderer, {}, "a2ui-renderer"),
+ 						runtimeA2UIEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(A2UICatalogContext, {
+ 							catalog: a2ui === null || a2ui === void 0 ? void 0 : a2ui.catalog,
+ 							includeSchema: a2ui === null || a2ui === void 0 ? void 0 : a2ui.includeSchema
+-						}),
+-						children,
++						}, "a2ui-catalog"),
++						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children }, "ck-children"),
+ 						shouldRenderInspector ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CopilotKitInspector, {
+ 							core: copilotkit,
+ 							defaultAnchor: inspectorDefaultAnchor
+-						}) : null,
+-						runtimeLicenseStatus === "none" && !resolvedPublicKey && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "no_license" }),
+-						runtimeLicenseStatus === "expired" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "expired" }),
+-						runtimeLicenseStatus === "invalid" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "invalid" }),
+-						runtimeLicenseStatus === "expiring" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "expiring" })
++						}, "inspector") : null,
++						runtimeLicenseStatus === "none" && !resolvedPublicKey && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "no_license" }, "license-none"),
++						runtimeLicenseStatus === "expired" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "expired" }, "license-expired"),
++						runtimeLicenseStatus === "invalid" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "invalid" }, "license-invalid"),
++						runtimeLicenseStatus === "expiring" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LicenseWarningBanner, { type: "expiring" }, "license-expiring")
+ 					]
+ 				})
+ 			})

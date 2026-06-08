@@ -1,0 +1,79 @@
+- generic [ref=e10]:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e11]
+  - generic [ref=e164]:
+    - complementary [ref=e165]:
+      - generic [ref=e166]:
+        - img [ref=e168]
+        - generic [ref=e170]:
+          - generic [ref=e171]: EXL Service
+          - generic [ref=e172]: Rate Extraction
+      - button "New session" [ref=e174]:
+        - img [ref=e175]
+        - text: New session
+      - navigation [ref=e177]:
+        - link "Session May 21 May 21" [ref=e178] [cursor=pointer]:
+          - /url: /session/dcec0609-2a7f-4438-9077-68f29d2e7915
+          - generic [ref=e180]:
+            - paragraph [ref=e181]: Session May 21
+            - paragraph [ref=e182]: May 21
+        - link "Session May 21 May 21" [ref=e183] [cursor=pointer]:
+          - /url: /session/9ad0a9ee-f067-4086-ba14-30ffa94e2ec1
+          - generic [ref=e185]:
+            - paragraph [ref=e186]: Session May 21
+            - paragraph [ref=e187]: May 21
+        - link "Session May 21 May 21" [ref=e188] [cursor=pointer]:
+          - /url: /session/a64a1cf3-e0a8-4881-ba9c-2ca4ade49624
+          - generic [ref=e190]:
+            - paragraph [ref=e191]: Session May 21
+            - paragraph [ref=e192]: May 21
+        - link "Session May 21 May 21" [ref=e193] [cursor=pointer]:
+          - /url: /session/4ebd755a-ff1b-4475-9135-8432e8280432
+          - generic [ref=e195]:
+            - paragraph [ref=e196]: Session May 21
+            - paragraph [ref=e197]: May 21
+        - link "Session May 21 Parsing…" [ref=e198] [cursor=pointer]:
+          - /url: /session/b6420195-ac11-4ddf-82a6-f0a1f4452f9c
+          - generic [ref=e200]:
+            - paragraph [ref=e201]: Session May 21
+            - paragraph [ref=e202]: Parsing…
+      - generic [ref=e203]:
+        - link "All sessions" [ref=e204] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e205]
+          - text: All sessions
+        - generic [ref=e207]:
+          - generic [ref=e208]: S
+          - generic [ref=e209]: sm_gontis
+          - button "Sign out" [ref=e210]:
+            - img [ref=e211]
+    - generic [ref=e213]:
+      - banner [ref=e214]:
+        - heading "Session May 21" [level=1] [ref=e217]
+        - generic [ref=e219]:
+          - generic [ref=e223]: Parse
+          - generic [ref=e228]: Plan
+          - generic [ref=e233]: Extract
+          - generic [ref=e238]: Review
+          - generic [ref=e243]: Export
+      - generic [ref=e247]:
+        - button "Remove attachment" [ref=e270] [cursor=pointer]: ✕
+        - generic:
+          - generic [ref=e255]:
+            - button [active] [ref=e257] [cursor=pointer]:
+              - img
+            - textbox "Ask about the extraction, or click + to upload a rate card…" [ref=e271]
+            - generic [ref=e261]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.
+  - generic [ref=e273]:
+    - paragraph [ref=e274]:
+      - generic [ref=e275]: Add attachments
+      - code [ref=e276]: /
+    - img [ref=e278]
+    - tooltip "Add attachments /" [ref=e280]:
+      - paragraph [ref=e281]:
+        - generic [ref=e282]: Add attachments
+        - code [ref=e283]: /

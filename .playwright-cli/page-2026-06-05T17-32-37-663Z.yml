@@ -1,0 +1,185 @@
+- generic:
+  - button "Open Next.js Dev Tools" [ref=e59] [cursor=pointer]:
+    - img [ref=e60]
+  - alert
+  - generic:
+    - complementary:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - generic: EXL Service
+          - generic: Rate Extraction
+      - generic:
+        - button:
+          - img
+          - text: New session
+      - navigation:
+        - link:
+          - /url: /session/d609b1f4-d2be-4e37-a28e-fe4b016a2e09
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/a4876571-a62c-4ca3-bfa3-2706b7149b94
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/a300d057-a8fe-44a0-8ad9-a6abe99e724b
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/6eae6aff-bab1-47f9-948d-be1241245634
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/181ebae8-c276-497a-9dd0-403c5cc3651f
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/87bf6683-a390-47f1-b9dd-d2ec29b3e2b3
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Error
+        - link:
+          - /url: /session/57616412-c3d9-4b00-921e-159cb8dbaabd
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/760172e8-1249-4eec-a8b8-3065df278304
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/9c303bee-c899-4e29-88dd-9c57dc967c84
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/a0e9e1a3-b8f2-41af-b08c-8fe7c6f864ab
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/9dfc7bf6-23bb-4e35-a80e-53904484cb97
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/237c8dcb-90fd-4e6b-a895-e281eba39f5d
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Error
+        - link:
+          - /url: /session/7d4e046d-b130-4176-aebe-57b4137333ba
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/f83ef192-dc61-4d4f-b25f-f30e7979829e
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/63b8f596-508b-4a2d-adbc-c04e47c57c66
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/777c1f98-f7e6-4984-a925-120c31723bf7
+          - generic:
+            - paragraph: Session Jun 5
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/5880add2-1aa5-4959-a14c-25d1d7c3583b
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/71eecadc-e4da-4f76-bcb9-60fb859518b2
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Parsing…
+        - link:
+          - /url: /session/9a2305dd-109c-4654-80da-16ddcd7e1e03
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+        - link:
+          - /url: /session/f3e81b1a-f2ab-4eb0-85d9-3f728aa87e37
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Jun 5
+      - generic:
+        - link:
+          - /url: /dashboard
+          - img
+          - text: All sessions
+        - generic:
+          - generic: S
+          - generic: sm_gontis
+          - button:
+            - img
+    - generic:
+      - banner:
+        - generic:
+          - heading [level=1]: Session Jun 5
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Parse
+            - generic:
+              - generic:
+                - generic: Plan
+            - generic:
+              - generic:
+                - generic: Extract
+            - generic:
+              - generic:
+                - generic: Review
+            - generic:
+              - generic:
+                - generic: Export
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic: hi
+                              - generic:
+                                - generic:
+                                  - img
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - paragraph: Hi! I help extract insurance rate cards from PDF and Excel files and convert them to LifePRO CSV format. Click the '+' button to upload a rate card file to get started.
+                - generic [ref=e604]:
+                  - textbox [ref=e620]:
+                    - /placeholder: Upload a rate card (PDF/Excel) to get started, or ask what I can do…
+                    - text: get rates for give file
+                  - generic [ref=e607]:
+                    - generic [ref=e608]:
+                      - button [expanded] [ref=e609] [cursor=pointer]:
+                        - img
+                      - button [ref=e621]:
+                        - img [ref=e612]
+                        - generic [ref=e615]: Haiku 4.5
+                        - img [ref=e616]
+                    - button [ref=e619] [cursor=pointer]:
+                      - img
+  - menu [active] [ref=e622]:
+    - menuitem "Add attachments" [ref=e623]

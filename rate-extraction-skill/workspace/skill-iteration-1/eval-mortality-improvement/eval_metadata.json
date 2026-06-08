@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "mortality-improvement",
+  "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?",
+  "assertions": []
+}

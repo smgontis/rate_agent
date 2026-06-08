@@ -1,0 +1,117 @@
+21:46:46.923  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=0 phase=idle
+21:46:46.923  INFO      src.agent.nodes.chat                      chat_node → ingest_node (first upload, 1 files)
+21:46:46.925  INFO      src.agent.nodes.ingest                    ingest_node entered
+21:46:46.930  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+21:46:46.930  INFO      src.agent.nodes.chat                      chat_node → END (last message is not HumanMessage — reconnect replay)
+21:46:46.937  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+21:46:46.937  INFO      src.agent.nodes.chat                      chat_node → plan_generation_node (user intent: Extract all rates)
+21:46:46.939  INFO      src.agent.nodes.plan                      plan_generation_node entered
+21:46:54.033  ERROR     src.agent.nodes.plan                      plan_generation_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\plan.py", line 377, in plan_generation_node
+    extraction_plan, clarification_questions, draft_plan = await _run_plan_generation(
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        documents, state, config, pending_answers=pending_answers, ui_state=ui_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\plan.py", line 857, in _run_plan_generation
+    response: AIMessage = await asyncio.wait_for(
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5894, in ainvoke
+    return await self.bound.ainvoke(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 497, in ainvoke
+    llm_result = await self.agenerate_prompt(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1834, in agenerate_prompt
+    return await self.agenerate(
+           ^^^^^^^^^^^^^^^^^^^^^
+        prompt_messages, stop=stop, callbacks=callbacks, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1792, in agenerate
+    raise exceptions[0]
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2127, in _agenerate_with_cache
+    result = await self._agenerate(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        messages, stop=stop, run_manager=run_manager, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2194, in _agenerate
+    return await run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 667, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 658, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1213, in _generate
+    _handle_bedrock_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1898, in _handle_bedrock_error
+    raise error
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1209, in _generate
+    response = self.client.converse(
+        messages=bedrock_messages, system=system, **params
+    )
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\botocore\client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\botocore\context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\botocore\client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (404) when calling the Converse operation: Not yet implemented
+
+----------------------------------------------------------------------
+[16:16:54.041]  NODE  plan_generation_node                      phase=error
+----------------------------------------------------------------------
+[16:16:54.042]  STATE  phase=error
+[16:16:54.042]  STATE  ERROR: An error occurred (404) when calling the Converse operation: Not yet implemented
+[16:16:54.042]  emit_state  phase=idle
+
+----------------------------------------------------------------------
+[16:16:54.044]  NODE  start_over_node                           phase=idle
+----------------------------------------------------------------------
+[16:16:54.044]  STATE  phase=idle
+[16:16:54.044]  STATE  extraction_plan=None
+[16:16:54.044]  STATE  documents=[]
+[16:16:54.044]  STATE  s3_keys=[]
+[16:16:54.044]  STATE  cir_document=None
+[16:16:54.044]  STATE  sidecar=None
+[16:16:54.044]  STATE  validation_result=None
+[16:16:54.044]  STATE  correction_count=0
+[16:16:54.044]  STATE  pending_clarification_questions=None
+[16:16:54.044]  STATE  pending_clarification_answers=None
+[16:16:54.044]  STATE  pre_plan_user_intent=None
+[16:16:54.044]  STATE  ERROR: An error occurred (404) when calling the Converse operation: Not yet implemented
+
+======================================================================
+  PIPELINE RESULT
+======================================================================
+[16:16:54.047]  Final node: start_over_node
+[16:16:54.047]  Final phase: idle
+[16:16:54.047]  Error: An error occurred (404) when calling the Converse operation: Not yet implemented

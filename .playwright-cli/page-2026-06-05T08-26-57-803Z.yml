@@ -1,0 +1,75 @@
+- generic [active] [ref=e10]:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e14]:
+        - img [ref=e16]
+        - generic [ref=e18]:
+          - generic [ref=e19]: EXL Service
+          - generic [ref=e20]: Rate Extraction
+      - button "New session" [ref=e22]:
+        - img [ref=e23]
+        - text: New session
+      - navigation [ref=e25]:
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e117] [cursor=pointer]:
+          - /url: /session/a4876571-a62c-4ca3-bfa3-2706b7149b94
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e30]: Jun 5
+        - link "Session Jun 5 Error" [ref=e31] [cursor=pointer]:
+          - /url: /session/237c8dcb-90fd-4e6b-a895-e281eba39f5d
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: Session Jun 5
+            - paragraph [ref=e35]: Error
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e36] [cursor=pointer]:
+          - /url: /session/a0e9e1a3-b8f2-41af-b08c-8fe7c6f864ab
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e40]: Jun 5
+      - generic [ref=e41]:
+        - link "All sessions" [ref=e42] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e43]
+          - text: All sessions
+        - generic [ref=e45]:
+          - generic [ref=e46]: S
+          - generic [ref=e47]: sm_gontis
+          - button "Sign out" [ref=e48]:
+            - img [ref=e49]
+    - generic [ref=e51]:
+      - banner [ref=e52]:
+        - heading "2024 Annuitization Mortality with Improvement" [level=1] [ref=e118]
+        - generic [ref=e57]:
+          - generic [ref=e61]: Parse
+          - generic [ref=e66]: Plan
+          - generic [ref=e71]: Extract
+          - generic [ref=e76]: Review
+          - generic [ref=e81]: Export
+      - generic [ref=e86]:
+        - generic [ref=e126]:
+          - generic [ref=e127]:
+            - img [ref=e129]
+            - generic [ref=e132]: You
+          - generic [ref=e134]:
+            - img [ref=e135]
+            - generic [ref=e137]: 2024 Annuitization Mortality with Improvement.xlsx
+          - generic [ref=e138]:
+            - generic [ref=e139]: Extract mortality rates from this file
+            - generic [ref=e141]:
+              - generic [ref=e142]: XLS
+              - generic [ref=e143]: 2024 Annuitization Mortality with Improvement.xlsx
+            - button "Copy" [ref=e146] [cursor=pointer]:
+              - img
+        - generic [ref=e149]:
+          - button "Select model" [disabled] [ref=e152]:
+            - img [ref=e153]
+            - generic [ref=e156]: Claude Sonnet 4
+            - img [ref=e157]
+          - generic [ref=e161]:
+            - button [ref=e163] [cursor=pointer]:
+              - img
+            - textbox "Processing… ask me anything about the extraction" [ref=e165]
+            - button [ref=e168] [cursor=pointer]:
+              - img

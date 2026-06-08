@@ -1,0 +1,7 @@
+{
+  "uuid": "cfo-b100-new-test",
+  "s3_paths": ["s3://gen-ai-dev-team/deepak/rates_testing/input_rates_files/CFO_New B100 Rate Load File.xlsx"],
+  "action": "RateExtraction",
+  "client": "PathPRO",
+  "rate_type": "issue_age"
+}

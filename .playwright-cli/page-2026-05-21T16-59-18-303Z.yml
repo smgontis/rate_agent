@@ -1,0 +1,54 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e59] [cursor=pointer]:
+    - img [ref=e60]
+  - alert [ref=e63]
+  - generic [ref=e128]:
+    - complementary [ref=e129]:
+      - generic [ref=e130]:
+        - img [ref=e132]
+        - generic [ref=e134]:
+          - generic [ref=e135]: EXL Service
+          - generic [ref=e136]: Rate Extraction
+      - button "New session" [ref=e138]:
+        - img [ref=e139]
+        - text: New session
+      - navigation [ref=e141]:
+        - link "Session May 21 May 21" [ref=e142] [cursor=pointer]:
+          - /url: /session/023d72e3-2ff0-4dc9-896d-142225d595ce
+          - generic [ref=e144]:
+            - paragraph [ref=e145]: Session May 21
+            - paragraph [ref=e146]: May 21
+        - link "Session May 21 May 21" [ref=e147] [cursor=pointer]:
+          - /url: /session/3874b604-e7bd-4849-95a9-fa265ca499db
+          - generic [ref=e149]:
+            - paragraph [ref=e150]: Session May 21
+            - paragraph [ref=e151]: May 21
+      - generic [ref=e152]:
+        - link "All sessions" [ref=e153] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e154]
+          - text: All sessions
+        - generic [ref=e156]:
+          - generic [ref=e157]: S
+          - generic [ref=e158]: sm_gontis
+          - button "Sign out" [ref=e159]:
+            - img [ref=e160]
+    - generic [ref=e162]:
+      - banner [ref=e163]:
+        - heading "Session May 21" [level=1] [ref=e166]
+        - generic [ref=e168]:
+          - generic [ref=e172]: Parse
+          - generic [ref=e177]: Plan
+          - generic [ref=e182]: Extract
+          - generic [ref=e187]: Review
+          - generic [ref=e192]: Export
+      - generic [ref=e196]:
+        - generic:
+          - generic [ref=e204]:
+            - button [ref=e206] [cursor=pointer]:
+              - img
+            - textbox "Ask about the extraction, or click + to upload a rate card…" [ref=e208]
+            - generic [ref=e210]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.

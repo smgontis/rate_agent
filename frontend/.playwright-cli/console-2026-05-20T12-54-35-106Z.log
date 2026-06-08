@@ -1,0 +1,548 @@
+[     233ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     364ms] [LOG] [Fast Refresh] done in 232ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     586ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     665ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1080ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1086ms] [ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `CopilotKitProvider`.  @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[    1743ms] [LOG] [Fast Refresh] done in 932ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1952ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1993ms] [LOG] [Fast Refresh] done in 155ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  187177ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  187180ms] [LOG] [Fast Refresh] done in 106ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  189776ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  189812ms] [LOG] [Fast Refresh] done in 151ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  338834ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  338855ms] [LOG] [Fast Refresh] done in 127ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  341834ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  341844ms] [LOG] [Fast Refresh] done in 112ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  531744ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  531841ms] [LOG] [Fast Refresh] done in 204ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1329426ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1329811ms] [LOG] [Fast Refresh] done in 488ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1330425ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1330520ms] [LOG] [Fast Refresh] done in 197ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1426537ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1426561ms] [LOG] [Fast Refresh] done in 127ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1426966ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1426987ms] [LOG] [Fast Refresh] done in 134ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1427104ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1427136ms] [LOG] [Fast Refresh] done in 134ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2145530ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2145627ms] [LOG] [Fast Refresh] done in 207ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2150350ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2150463ms] [LOG] [Fast Refresh] done in 222ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2160364ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2160380ms] [LOG] [Fast Refresh] done in 123ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2166600ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2166680ms] [LOG] [Fast Refresh] done in 183ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2167100ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2167172ms] [LOG] [Fast Refresh] done in 179ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2437671ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2438978ms] [LOG] [Fast Refresh] done in 1408ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2444875ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2445629ms] [LOG] [Fast Refresh] done in 816ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2445732ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2446067ms] [LOG] [Fast Refresh] done in 438ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2446184ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2446246ms] [LOG] [Fast Refresh] done in 166ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2469093ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2472823ms] [LOG] [Fast Refresh] done in 3564ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2472963ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2472981ms] [LOG] [Fast Refresh] done in 120ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2473135ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2473247ms] [LOG] [Fast Refresh] done in 213ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2556785ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2557057ms] [LOG] [Fast Refresh] done in 378ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2557171ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2557563ms] [LOG] [Fast Refresh] done in 497ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2576733ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2577053ms] [LOG] [Fast Refresh] done in 405ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2577163ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2577537ms] [LOG] [Fast Refresh] done in 477ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2577654ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2577682ms] [LOG] [Fast Refresh] done in 135ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2631540ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2631640ms] [LOG] [Fast Refresh] done in 211ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2639078ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2639386ms] [LOG] [Fast Refresh] done in 392ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2639493ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2639955ms] [LOG] [Fast Refresh] done in 564ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2640075ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2640112ms] [LOG] [Fast Refresh] done in 144ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2676077ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2677287ms] [LOG] [Fast Refresh] done in 1311ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2677420ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2677671ms] [LOG] [Fast Refresh] done in 356ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2677854ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2677901ms] [LOG] [Fast Refresh] done in 156ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2691875ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2693773ms] [LOG] [Fast Refresh] done in 1963ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2693888ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2694178ms] [LOG] [Fast Refresh] done in 403ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2694345ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2694441ms] [LOG] [Fast Refresh] done in 202ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2694604ms] ReferenceError: useRenderTool is not defined
+    at SourcePreview (http://localhost:3000/_next/static/chunks/src_0lxzgu8._.js?id=%255Bproject%255D%252Fsrc%252Fcomponents%252FSourcePreview.tsx+%255Bapp-client%255D+%2528ecmascript%2529:371:5)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:15037:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:4620:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:6081:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:6691:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:9555:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:9449:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:9433:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:9061:186)
+    at performSyncWorkOnRoot (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:10179:316)
+    at processRootScheduleInMicrotask (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:10200:106)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js:10274:158
+[ 2699469ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2699608ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2699806ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2699808ms] [LOG] [Fast Refresh] done in 436ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2700204ms] [ERROR] Agent execution failed: AGUIError: Cannot send event type 'RUN_STARTED': The run has already errored with 'RUN_ERROR'. No further events can be sent.
+    at http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:722:226
+    at Observable.init [as _subscribe] (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2141:33)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1992:28
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Observable._subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1312:24)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:937:35)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at o (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:876:19)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:859:33)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at ReplaySubject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1016:31)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:920:19)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2289:35
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2700253ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2702840ms] [LOG] [Fast Refresh] done in 2711ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2703225ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2703397ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2703651ms] [ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `CopilotKitProvider`.  @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2703932ms] [ERROR] Agent execution failed: AGUIError: Cannot send event type 'RUN_STARTED': The run has already errored with 'RUN_ERROR'. No further events can be sent.
+    at http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:722:226
+    at Observable.init [as _subscribe] (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2141:33)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1992:28
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Observable._subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1312:24)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:937:35)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at o (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:876:19)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:859:33)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at ReplaySubject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1016:31)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:920:19)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2289:35
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2704342ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2704346ms] [LOG] [Fast Refresh] done in 118ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2895421ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2895564ms] [LOG] [Fast Refresh] done in 247ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2920661ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921003ms] [LOG] [Fast Refresh] done in 435ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921119ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921498ms] [LOG] [Fast Refresh] done in 481ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921622ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921699ms] [LOG] [Fast Refresh] done in 185ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921828ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2921843ms] [LOG] [Fast Refresh] done in 127ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2985908ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2985910ms] [LOG] [Fast Refresh] done in 110ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3034436ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3034655ms] [LOG] [Fast Refresh] done in 320ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3047112ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3048306ms] [LOG] [Fast Refresh] done in 1298ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3058190ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3058245ms] [LOG] [Fast Refresh] done in 161ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3107859ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3107930ms] [LOG] [Fast Refresh] done in 182ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3111833ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3111883ms] [LOG] [Fast Refresh] done in 161ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3115527ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3115597ms] [LOG] [Fast Refresh] done in 171ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3118614ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3118676ms] [LOG] [Fast Refresh] done in 169ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3151326ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3151396ms] [LOG] [Fast Refresh] done in 171ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3160595ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3160682ms] [LOG] [Fast Refresh] done in 187ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3502788ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3505553ms] [LOG] [Fast Refresh] done in 2783ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3505675ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3506145ms] [LOG] [Fast Refresh] done in 578ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3506272ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3506324ms] [ERROR] Agent execution failed: AGUIError: Cannot send event type 'RUN_STARTED': The run has already errored with 'RUN_ERROR'. No further events can be sent.
+    at http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:722:226
+    at Observable.init [as _subscribe] (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2141:33)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1992:28
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Observable._subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1312:24)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:937:35)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at o (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:876:19)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:859:33)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at ReplaySubject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1016:31)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:920:19)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2289:35
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 3506535ms] [LOG] [Fast Refresh] done in 374ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3592719ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3592843ms] [LOG] [Fast Refresh] done in 227ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3601084ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3601256ms] [LOG] [Fast Refresh] done in 265ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3601373ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3601755ms] [LOG] [Fast Refresh] done in 487ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3601860ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3601901ms] [LOG] [Fast Refresh] done in 143ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3608975ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3609192ms] [LOG] [Fast Refresh] done in 319ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3609300ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3609320ms] [ERROR] Agent execution failed: AGUIError: Cannot send event type 'RUN_STARTED': The run has already errored with 'RUN_ERROR'. No further events can be sent.
+    at http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:722:226
+    at Observable.init [as _subscribe] (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2141:33)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1992:28
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Observable._subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1312:24)
+    at Observable._trySubscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:669:25)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:663:121
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Observable.subscribe (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:661:201)
+    at doInnerSub (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1987:227)
+    at outerNext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1981:38)
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:937:35)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at o (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:876:19)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:859:33)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:835:34
+    at errorContext (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:366:9)
+    at Subject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:825:201)
+    at ReplaySubject.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1016:31)
+    at Object.next (http://localhost:3000/_next/static/chunks/node_modules_%40ag-ui_client_dist_index_mjs_0_np7g-._.js:920:19)
+    at ConsumerObserver.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:485:33)
+    at Subscriber._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:454:26)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18)
+    at http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:2289:35
+    at OperatorSubscriber._this._next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:1576:17)
+    at Subscriber.next (http://localhost:3000/_next/static/chunks/node_modules_rxjs_dist_esm5_internal_0gayfso._.js:427:18) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 3609338ms] [LOG] [Fast Refresh] done in 139ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3609467ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3609540ms] [LOG] [Fast Refresh] done in 175ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3609651ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3610045ms] [LOG] [Fast Refresh] done in 504ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3619051ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3619210ms] [LOG] [Fast Refresh] done in 247ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3619330ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3619790ms] [LOG] [Fast Refresh] done in 567ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3619903ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3619917ms] [LOG] [Fast Refresh] done in 119ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4639240ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4639597ms] [LOG] [Fast Refresh] done in 461ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4770859ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4770878ms] [LOG] [Fast Refresh] done in 130ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4806055ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4806112ms] [LOG] [Fast Refresh] done in 163ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4806626ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4806712ms] [LOG] [Fast Refresh] done in 193ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4806917ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4806932ms] [LOG] [Fast Refresh] done in 118ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4860938ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4860966ms] [LOG] [Fast Refresh] done in 141ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4933471ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4933501ms] [LOG] [Fast Refresh] done in 134ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5026964ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5027007ms] [LOG] [Fast Refresh] done in 153ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5041597ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5041616ms] [LOG] [Fast Refresh] done in 130ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5307589ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5307659ms] [LOG] [Fast Refresh] done in 172ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5531192ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5532661ms] [LOG] [Fast Refresh] done in 1577ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5835356ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5836088ms] [LOG] [Fast Refresh] done in 807ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5836197ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5836512ms] [LOG] [Fast Refresh] done in 423ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5872727ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5872921ms] [LOG] [Fast Refresh] done in 304ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5873037ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5873494ms] [LOG] [Fast Refresh] done in 562ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5891458ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5891641ms] [LOG] [Fast Refresh] done in 279ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5891752ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5892172ms] [LOG] [Fast Refresh] done in 520ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5899725ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5899891ms] [LOG] [Fast Refresh] done in 255ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5900004ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5900319ms] [LOG] [Fast Refresh] done in 421ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5900440ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5900532ms] [LOG] [Fast Refresh] done in 197ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5937182ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5937369ms] [LOG] [Fast Refresh] done in 293ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5972981ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5974297ms] [LOG] [Fast Refresh] done in 1417ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5974973ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5974977ms] [LOG] [Fast Refresh] done in 106ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6146827ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6146903ms] [LOG] [Fast Refresh] done in 191ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6230845ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6231197ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 5bbe167d-f5dc-44ae-a965-7bd20b07080c idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6231201ms] [LOG] [Fast Refresh] done in 444ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6231320ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6231943ms] [LOG] [Fast Refresh] done in 726ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6232046ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6232132ms] [LOG] [Fast Refresh] done in 188ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6232211ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 5bbe167d-f5dc-44ae-a965-7bd20b07080c idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6256543ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6257840ms] [LOG] [Fast Refresh] done in 1405ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6258802ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6258808ms] [LOG] [Fast Refresh] done in 114ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6484025ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6484152ms] [LOG] [Fast Refresh] done in 227ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6823606ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824252ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824262ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824264ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824265ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 5bbe167d-f5dc-44ae-a965-7bd20b07080c idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824266ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824267ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824275ms] [LOG] [Fast Refresh] done in 727ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824287ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824288ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824289ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824290ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 5bbe167d-f5dc-44ae-a965-7bd20b07080c idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824290ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824291ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824300ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824301ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6824399ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6825017ms] [LOG] [Fast Refresh] done in 718ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6825165ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6825366ms] [LOG] [Fast Refresh] done in 310ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6826973ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6826975ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6826978ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6826978ms] [LOG] [SummaryCard] threadId=%s phase=%s summaryCard=%o 5bbe167d-f5dc-44ae-a965-7bd20b07080c idle null @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6826979ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6826979ms] [LOG] [useRateSession] raw state keys: [] render_summary_card: undefined @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7120430ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7120475ms] [LOG] [Fast Refresh] done in 153ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7120695ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7120722ms] [LOG] [Fast Refresh] done in 136ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7123376ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7123408ms] [LOG] [Fast Refresh] done in 138ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7126146ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7126165ms] [LOG] [Fast Refresh] done in 134ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7128348ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7128393ms] [LOG] [Fast Refresh] done in 151ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7134002ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7134010ms] [LOG] [Fast Refresh] done in 111ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7134270ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 7136041ms] [LOG] [Fast Refresh] done in 1887ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13071433ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13071798ms] [LOG] [Fast Refresh] done in 475ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13075680ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13075787ms] [LOG] [Fast Refresh] done in 209ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13496560ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13496695ms] [LOG] [Fast Refresh] done in 238ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13497177ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13497262ms] [LOG] [Fast Refresh] done in 196ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13658876ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[13659497ms] [LOG] [Fast Refresh] done in 733ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14074382ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14074493ms] [LOG] [Fast Refresh] done in 218ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14077190ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14077236ms] [LOG] [Fast Refresh] done in 154ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14077530ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14077586ms] [LOG] [Fast Refresh] done in 178ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14265335ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14265337ms] [LOG] [Fast Refresh] done in 116ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14292025ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14292054ms] [LOG] [Fast Refresh] done in 143ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14326331ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14326484ms] [LOG] [Fast Refresh] done in 257ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14335291ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14335309ms] [LOG] [Fast Refresh] done in 128ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14377093ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14377097ms] [LOG] [Fast Refresh] done in 108ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14417084ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14417139ms] [LOG] [Fast Refresh] done in 160ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14496191ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14496282ms] [LOG] [Fast Refresh] done in 196ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14496386ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[14496456ms] [LOG] [Fast Refresh] done in 173ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62348512ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62348667ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62349235ms] [LOG] [Fast Refresh] done in 670ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62720476ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62722359ms] [LOG] [Fast Refresh] done in 1985ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62723176ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62723221ms] [LOG] [Fast Refresh] done in 153ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62723375ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62723435ms] [LOG] [Fast Refresh] done in 168ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62723588ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62723713ms] [LOG] [Fast Refresh] done in 232ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62725447ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62725535ms] [LOG] [Fast Refresh] done in 190ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62739228ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62739265ms] [LOG] [Fast Refresh] done in 139ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62742161ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62742501ms] [LOG] [Fast Refresh] done in 441ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62742894ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62742945ms] [LOG] [Fast Refresh] done in 153ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62743278ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62743337ms] [LOG] [Fast Refresh] done in 168ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62747631ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62747859ms] [LOG] [Fast Refresh] done in 333ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62749516ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62749520ms] [LOG] [Fast Refresh] done in 111ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62751722ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62751885ms] [LOG] [Fast Refresh] done in 264ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62752279ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62752458ms] [LOG] [Fast Refresh] done in 280ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62753549ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62753663ms] [LOG] [Fast Refresh] done in 221ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62754837ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62754854ms] [LOG] [Fast Refresh] done in 117ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62756888ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62756977ms] [LOG] [Fast Refresh] done in 199ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62757089ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[62757118ms] [LOG] [Fast Refresh] done in 141ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[63132585ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[63132593ms] [LOG] [Fast Refresh] done in 116ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

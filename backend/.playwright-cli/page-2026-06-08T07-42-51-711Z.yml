@@ -1,0 +1,71 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "2024 Annuitization Mortality with Improvement Parsing…" [ref=e16] [cursor=pointer]:
+          - /url: /session/ef5d891a-b2ce-4ae6-abec-bf1f02978cdd
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e20]: Parsing…
+        - link "2024 Annuitization Mortality with Improvement Jun 8" [ref=e21] [cursor=pointer]:
+          - /url: /session/f57692d7-7c6b-4657-9335-28355c3a6bc2
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e25]: Jun 8
+      - generic [ref=e26]:
+        - link "All sessions" [ref=e27] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e28]
+          - text: All sessions
+        - generic [ref=e30]:
+          - generic [ref=e31]: S
+          - generic [ref=e32]: sm_gontis
+          - button "Sign out" [ref=e33]:
+            - img [ref=e34]
+    - generic [ref=e36]:
+      - banner [ref=e37]:
+        - generic [ref=e38]:
+          - heading "2024 Annuitization Mortality with Improvement" [level=1] [ref=e40]
+          - generic [ref=e41]: · 2024 Annuitization Mortality with Improvement.xlsx
+        - generic [ref=e43]:
+          - generic [ref=e47]: Parse
+          - generic [ref=e52]: Plan
+          - generic [ref=e57]: Extract
+          - generic [ref=e62]: Review
+          - generic [ref=e67]: Export
+      - generic [ref=e72]:
+        - generic [ref=e109]:
+          - generic [ref=e111]: okay use the Qx table for rate extraction
+          - img [ref=e114]
+          - paragraph [ref=e149]: "I've received 1 file: \"2024 Annuitization Mortality with Improvement.xlsx\". Parsing now — I'll share what I find once it's ready."
+          - img [ref=e152]
+          - paragraph [ref=e200]:
+            - text: "Documents are ready. What would you like to extract? For example:"
+            - emphasis [ref=e201]: "'Get COI rates from Table 1'"
+            - text: or
+            - emphasis [ref=e202]: "'Extract all mortality rates'"
+            - text: .
+          - generic [ref=e222]: okay use the Qx table for rate extraction
+        - generic [ref=e225]:
+          - textbox "Processing… ask me anything about the extraction" [ref=e227]
+          - generic [ref=e228]:
+            - generic [ref=e229]:
+              - button [ref=e230] [cursor=pointer]:
+                - img
+              - button "Select model" [disabled] [ref=e232]:
+                - img [ref=e233]
+                - generic [ref=e236]: Haiku 4.5
+                - img [ref=e237]
+            - button [ref=e240] [cursor=pointer]:
+              - img
+  - button "Open Next.js Dev Tools" [ref=e98] [cursor=pointer]:
+    - img [ref=e99]
+  - alert [ref=e102]

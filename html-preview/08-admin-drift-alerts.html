@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Drift Alerts — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    html, body { height: 100%; background: var(--surface-sunken); }
+    .admin-layout { height: 100vh; display: flex; flex-direction: column; }
+    .admin-nav {
+      background: var(--exl-midnight); height: 56px; flex-shrink: 0;
+      display: flex; align-items: center; padding: 0 var(--space-xl); gap: var(--space-md);
+    }
+    .admin-nav a { color: rgba(255,255,255,0.6); font-size: 0.8rem; text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.12s; }
+    .admin-nav a:hover { color: var(--exl-orange); }
+    .admin-nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+    .admin-label { color: rgba(255,255,255,0.5); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .admin-tabs { display: flex; gap: 0; margin-left: var(--space-xl); }
+    .admin-tab-btn {
+      padding: 0 var(--space-md); height: 56px;
+      font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; letter-spacing: var(--letter-spacing);
+      color: rgba(255,255,255,0.5); background: none; border: none;
+      border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.12s, border-color 0.12s;
+    }
+    .admin-tab-btn:hover { color: rgba(255,255,255,0.9); }
+    .admin-tab-btn.active { color: #fff; border-bottom-color: var(--exl-orange); }
+
+    .content { flex: 1; overflow-y: auto; padding: var(--space-xl) var(--space-2xl); }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-lg); }
+    .page-header h2 { font-size: 1.1rem; font-weight: 700; }
+
+    /* alert card */
+    .alert-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+      display: flex;
+    }
+    .alert-severity-bar { width: 4px; flex-shrink: 0; }
+    .sev-critical { background: var(--danger); }
+    .sev-warning  { background: var(--warning); }
+    .sev-info     { background: #3b82f6; }
+    .alert-body { flex: 1; padding: var(--space-md) var(--space-lg); display: flex; align-items: flex-start; gap: var(--space-lg); }
+    .alert-main { flex: 1; min-width: 0; }
+    .alert-main h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 3px; }
+    .alert-main p  { font-size: 0.8rem; color: var(--ink-muted); }
+    .alert-meta { font-size: 0.75rem; color: var(--ink-faint); margin-top: 4px; }
+    .alert-right { display: flex; align-items: center; gap: var(--space-sm); flex-shrink: 0; }
+    .metric-chip {
+      padding: 3px 10px; border-radius: var(--radius-sm);
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+      background: var(--surface-sunken); border: 1px solid var(--surface-border);
+      white-space: nowrap;
+    }
+    .metric-chip.critical { background: #FEF2F2; color: var(--danger); border-color: #fca5a5; }
+    .metric-chip.warning  { background: #FFFBEB; color: var(--warning); border-color: #fcd34d; }
+
+    /* toggle */
+    .toggle-row { display: flex; align-items: center; gap: var(--space-sm); font-size: 0.875rem; color: var(--ink-muted); }
+    .toggle { position: relative; width: 36px; height: 20px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-track {
+      position: absolute; inset: 0;
+      background: var(--surface-border); border-radius: var(--radius-full);
+      cursor: pointer; transition: background 0.15s;
+    }
+    .toggle input:checked + .toggle-track { background: var(--exl-midnight); }
+    .toggle-thumb {
+      position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; transition: transform 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      pointer-events: none;
+    }
+    .toggle input:checked ~ .toggle-thumb { transform: translateX(16px); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ADMIN NAV -->
+  <nav class="admin-nav">
+    <a href="03-dashboard.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Dashboard
+    </a>
+    <div class="admin-nav-divider"></div>
+    <span class="admin-label">Admin</span>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn" onclick="window.location.href='07-admin-skill-drafts.html'">Skill Drafts</button>
+      <button class="admin-tab-btn active">Drift Alerts</button>
+      <button class="admin-tab-btn" onclick="window.location.href='09-admin-experiences.html'">Experiences</button>
+      <button class="admin-tab-btn" onclick="window.location.href='10-admin-synthesis-log.html'">Synthesis Log</button>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <div class="page-header">
+      <div>
+        <h2>Drift Alerts</h2>
+        <p style="font-size:0.875rem; color:var(--ink-muted); margin-top:2px;">Format degradation and anomaly signals from the drift detector.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:var(--space-md);">
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" />
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+          Show resolved
+        </div>
+        <span class="badge badge-danger">2 critical</span>
+      </div>
+    </div>
+
+    <!-- ALERT: Critical -->
+    <div class="alert-card animate-fade-up">
+      <div class="alert-severity-bar sev-critical"></div>
+      <div class="alert-body">
+        <div class="alert-main">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:4px;">
+            <span class="badge badge-danger">CRITICAL</span>
+            <h4 style="margin:0;">AIG LifePRO Format — Extraction accuracy drop</h4>
+          </div>
+          <p>Extraction accuracy fell from 97.2% to 81.4% over the last 5 sessions. Possible cause: AIG updated rate table layout (new "RTG_TIER" column). Skill update recommended.</p>
+          <div class="alert-meta">Format: <strong>AIG_LIFEPRO_V3</strong> · Type: accuracy_drop · Created 2026-06-01</div>
+        </div>
+        <div class="alert-right">
+          <span class="metric-chip critical">81.4% ↓</span>
+          <button class="btn btn-sm btn-secondary" style="font-size:0.78rem;">Resolve</button>
+          <button class="btn btn-sm btn-ghost-danger" style="font-size:0.78rem;">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERT: Critical 2 -->
+    <div class="alert-card animate-fade-up" style="animation-delay:0.06s;">
+      <div class="alert-severity-bar sev-critical"></div>
+      <div class="alert-body">
+        <div class="alert-main">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:4px;">
+            <span class="badge badge-danger">CRITICAL</span>
+            <h4 style="margin:0;">MetLife Term — Missing gender column (3 sessions)</h4>
+          </div>
+          <p>Gender filter ignored in 3 consecutive MetLife Term sessions. Root cause confirmed: column "SEX" not in synonym list. Draft skill fix available (see Skill Drafts).</p>
+          <div class="alert-meta">Format: <strong>METLIFE_TERM_2025</strong> · Type: missing_column · Created 2026-05-30</div>
+        </div>
+        <div class="alert-right">
+          <span class="metric-chip critical">3 sessions</span>
+          <button class="btn btn-sm btn-secondary" style="font-size:0.78rem;">Resolve</button>
+          <button class="btn btn-sm btn-ghost-danger" style="font-size:0.78rem;">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERT: Warning -->
+    <div class="alert-card animate-fade-up" style="animation-delay:0.12s;">
+      <div class="alert-severity-bar sev-warning"></div>
+      <div class="alert-body">
+        <div class="alert-main">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:4px;">
+            <span class="badge badge-warning">WARNING</span>
+            <h4 style="margin:0;">Prudential UL — Confidence score dip</h4>
+          </div>
+          <p>Average confidence on band-column extraction dropped to 74% (threshold: 80%). Possibly caused by inconsistent formatting on Excel sheet "Table_B".</p>
+          <div class="alert-meta">Format: <strong>PRUDENTIAL_UL_2024</strong> · Type: confidence_drop · Created 2026-05-31</div>
+        </div>
+        <div class="alert-right">
+          <span class="metric-chip warning">74% conf.</span>
+          <button class="btn btn-sm btn-secondary" style="font-size:0.78rem;">Resolve</button>
+          <button class="btn btn-sm btn-ghost-danger" style="font-size:0.78rem;">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERT: Info -->
+    <div class="alert-card animate-fade-up" style="animation-delay:0.18s;">
+      <div class="alert-severity-bar sev-info"></div>
+      <div class="alert-body">
+        <div class="alert-main">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:4px;">
+            <span class="badge" style="background:#EFF6FF; color:#1e40af; border-color:#93c5fd;">INFO</span>
+            <h4 style="margin:0;">Lincoln VUL — New column detected</h4>
+          </div>
+          <p>Detected unmapped column "ISSUE_STATE" in Lincoln National VUL rate table. Not currently extracted — consider adding to plan template if needed.</p>
+          <div class="alert-meta">Format: <strong>LINCOLN_VUL_2024</strong> · Type: new_column · Created 2026-05-28</div>
+        </div>
+        <div class="alert-right">
+          <span class="metric-chip">1 column</span>
+          <button class="btn btn-sm btn-secondary" style="font-size:0.78rem;">Resolve</button>
+          <button class="btn btn-sm btn-ghost-danger" style="font-size:0.78rem;">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOLVED (greyed out example) -->
+    <div class="alert-card animate-fade-up" style="animation-delay:0.24s; opacity:0.5;">
+      <div class="alert-severity-bar" style="background:var(--success);"></div>
+      <div class="alert-body">
+        <div class="alert-main">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:4px;">
+            <span class="badge badge-success">RESOLVED</span>
+            <h4 style="margin:0;">AIG Flat Extra — Column mapping error</h4>
+          </div>
+          <p>Fixed by skill update 2026-05-25. Resolved by sm_gontis.</p>
+          <div class="alert-meta">Format: <strong>AIG_FLAT_EXTRA_V2</strong> · Resolved 2026-05-25</div>
+        </div>
+        <div class="alert-right">
+          <span class="badge badge-success">Resolved</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

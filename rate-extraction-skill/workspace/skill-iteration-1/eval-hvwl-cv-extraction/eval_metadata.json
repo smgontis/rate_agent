@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "hvwl-cv-extraction",
+  "prompt": "hey i got this csv and it has CLASS-BASE-SUB in the first column, some product codes like 2-14-1, and then DURATIONS headers with ranges like '1 - 10' and '11 X 20'. how do i extract the individual rates from this? each section seems to be a different issue age",
+  "assertions": []
+}

@@ -1,0 +1,14 @@
+
+======================================================================
+  PIPELINE TRACE  (real Bedrock)
+======================================================================
+[14:07:43.612]  Log file: C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_20260604_140743.log
+[14:07:43.612]  Thread: trace-e2e-001
+[14:07:43.612]  S3 key: trace-thread/inputs/rate-card.pdf
+[14:07:43.612]  Mock LLM: False
+[14:07:44.533]  S3 upload: s3://test-e2e-trace-bucket/trace-thread/inputs/rate-card.pdf  (fake PDF bytes)
+[14:07:44.695]  LLM mode: REAL Bedrock (set MOCK_LLM=true for fast mode)
+
+======================================================================
+  PIPELINE STREAM START
+======================================================================

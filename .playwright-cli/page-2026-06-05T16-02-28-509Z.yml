@@ -1,0 +1,130 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e16] [cursor=pointer]:
+          - /url: /session/a4876571-a62c-4ca3-bfa3-2706b7149b94
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e20]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e21] [cursor=pointer]:
+          - /url: /session/a300d057-a8fe-44a0-8ad9-a6abe99e724b
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: Session Jun 5
+            - paragraph [ref=e25]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e26] [cursor=pointer]:
+          - /url: /session/6eae6aff-bab1-47f9-948d-be1241245634
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e30]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e31] [cursor=pointer]:
+          - /url: /session/181ebae8-c276-497a-9dd0-403c5cc3651f
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e35]: Jun 5
+        - link "Session Jun 5 Error" [ref=e36] [cursor=pointer]:
+          - /url: /session/87bf6683-a390-47f1-b9dd-d2ec29b3e2b3
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: Session Jun 5
+            - paragraph [ref=e40]: Error
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e41] [cursor=pointer]:
+          - /url: /session/57616412-c3d9-4b00-921e-159cb8dbaabd
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e45]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e46] [cursor=pointer]:
+          - /url: /session/760172e8-1249-4eec-a8b8-3065df278304
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: Session Jun 5
+            - paragraph [ref=e50]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e51] [cursor=pointer]:
+          - /url: /session/9c303bee-c899-4e29-88dd-9c57dc967c84
+          - generic [ref=e53]:
+            - paragraph [ref=e54]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e55]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e56] [cursor=pointer]:
+          - /url: /session/a0e9e1a3-b8f2-41af-b08c-8fe7c6f864ab
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e60]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e61] [cursor=pointer]:
+          - /url: /session/9dfc7bf6-23bb-4e35-a80e-53904484cb97
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e65]: Jun 5
+        - link "Session Jun 5 Error" [ref=e66] [cursor=pointer]:
+          - /url: /session/237c8dcb-90fd-4e6b-a895-e281eba39f5d
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: Session Jun 5
+            - paragraph [ref=e70]: Error
+        - link "Session Jun 5 Jun 5" [ref=e71] [cursor=pointer]:
+          - /url: /session/7d4e046d-b130-4176-aebe-57b4137333ba
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: Session Jun 5
+            - paragraph [ref=e75]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e76] [cursor=pointer]:
+          - /url: /session/f83ef192-dc61-4d4f-b25f-f30e7979829e
+          - generic [ref=e78]:
+            - paragraph [ref=e79]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e80]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e81] [cursor=pointer]:
+          - /url: /session/63b8f596-508b-4a2d-adbc-c04e47c57c66
+          - generic [ref=e83]:
+            - paragraph [ref=e84]: Session Jun 5
+            - paragraph [ref=e85]: Jun 5
+      - generic [ref=e86]:
+        - link "All sessions" [ref=e87] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e88]
+          - text: All sessions
+        - generic [ref=e90]:
+          - generic [ref=e91]: S
+          - generic [ref=e92]: sm_gontis
+          - button "Sign out" [ref=e93]:
+            - img [ref=e94]
+    - generic [ref=e96]:
+      - banner [ref=e97]:
+        - heading "Session Jun 5" [level=1] [ref=e100]
+        - generic [ref=e102]:
+          - generic [ref=e106]: Parse
+          - generic [ref=e111]: Plan
+          - generic [ref=e116]: Extract
+          - generic [ref=e121]: Review
+          - generic [ref=e126]: Export
+      - generic [ref=e131]:
+        - generic [ref=e170]:
+          - generic [ref=e172]: hi
+          - img [ref=e175]
+          - paragraph [ref=e210]: Hi there! I help extract insurance rate cards from PDF and Excel files and convert them to LifePRO CSV format. Click the '+' button to upload a rate card file to get started.
+          - generic [ref=e212]: hi
+          - img [ref=e215]
+          - paragraph [ref=e250]: Hello! To begin extracting rates from your insurance rate card, just upload a PDF or Excel file using the '+' button.
+          - generic [ref=e252]: hi
+          - img [ref=e255]
+          - paragraph [ref=e290]: Hi! Upload your rate card file (PDF or Excel) and I'll help you extract the rates into LifePRO format.
+          - generic [ref=e292]: hi
+          - img [ref=e295]
+          - paragraph [ref=e330]: Hello! Ready to help you extract insurance rates - just upload your PDF or Excel rate card file to begin.
+        - generic [ref=e331]:
+          - button "Select model" [ref=e334]:
+            - img [ref=e335]
+            - generic [ref=e338]: Claude Haiku 4.5
+            - img [ref=e339]
+          - generic [ref=e343]:
+            - button [ref=e345] [cursor=pointer]:
+              - img
+            - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [active] [ref=e347]
+            - generic [ref=e349]:
+              - button [disabled]:
+                - img
+  - button "Open Next.js Dev Tools" [ref=e159] [cursor=pointer]:
+    - img [ref=e160]
+  - alert [ref=e163]

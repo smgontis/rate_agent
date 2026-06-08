@@ -1,0 +1,25 @@
+19:04:55.782  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+19:04:55.783  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+19:05:02.974  ERROR     src.agent.nodes.ingest                         ingest_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\ingest.py", line 47, in ingest_node
+    documents = await _parse_all_documents(s3_keys, session_id)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\ingest.py", line 96, in _parse_all_documents
+    doc_ref = await _parse_excel_lambda(client, filename, s3_key, session_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\ingest.py", line 237, in _parse_excel_lambda
+    tools = await client.get_tools()
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\tests\test_e2e_analysis.py", line 176, in _patched_get_tools
+    return [_wrap_tool(t, recorder) for t in tools]
+            ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\tests\test_e2e_analysis.py", line 161, in _wrap_tool
+    tool.ainvoke = _traced_ainvoke
+    ^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1048, in __setattr__
+    elif (setattr_handler := self._setattr_handler(name, value)) is not None:
+                             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1095, in _setattr_handler
+    raise ValueError(f'"{cls.__name__}" object has no field "{name}"')
+ValueError: "StructuredTool" object has no field "ainvoke"

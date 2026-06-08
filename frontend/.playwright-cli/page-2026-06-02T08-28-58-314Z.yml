@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e59] [cursor=pointer]:
+    - img [ref=e60]
+  - alert [ref=e63]
+  - generic [ref=e72]:
+    - banner [ref=e73]:
+      - generic [ref=e74]:
+        - img [ref=e76]
+        - generic [ref=e78]:
+          - generic [ref=e79]: EXL Service
+          - generic [ref=e80]: Rate Extraction Agent
+      - generic [ref=e81]:
+        - generic [ref=e82]: sm_gontis
+        - button "Sign out" [ref=e83]
+    - main [ref=e84]:
+      - generic [ref=e85]:
+        - generic [ref=e86]:
+          - heading "Sessions" [level=1] [ref=e87]
+          - paragraph [ref=e88]: All rate extraction sessions across users
+        - button "New session" [ref=e89]:
+          - img [ref=e90]
+          - text: New session
+      - generic [ref=e92]:
+        - img [ref=e93]
+        - searchbox "Search by name, user, or agent type…" [ref=e95]
+      - generic [ref=e97]:
+        - img [ref=e99]
+        - generic [ref=e101]:
+          - paragraph [ref=e102]: No sessions yet
+          - paragraph [ref=e103]: Upload a PDF or Excel rate card and the agent will extract rates, build an extraction plan for your review, and export to LifePRO CSV.
+        - button "+ Create first session" [ref=e104]

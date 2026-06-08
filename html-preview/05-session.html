@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session — AIG Life Q4 2024 — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .app-shell { height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      background: var(--exl-midnight);
+      height: 56px; flex-shrink: 0;
+      display: flex; align-items: center;
+      padding: 0 var(--space-lg);
+      gap: var(--space-md);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      display: flex; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.6); font-size: 0.8rem;
+      text-decoration: none; transition: color 0.12s;
+    }
+    .back-btn:hover { color: var(--exl-orange); }
+    .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+    .session-title { color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .nav-spacer { flex: 1; }
+
+    /* ── APPROVAL BANNER ── */
+    .approval-bar {
+      background: var(--brand-50);
+      border-bottom: 1px solid #FFCBBA;
+      padding: 10px var(--space-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+      flex-shrink: 0;
+    }
+    .approval-bar p { font-size: 0.875rem; font-weight: 500; color: var(--exl-orange-press); }
+
+    /* ── PHASE STRIP ── */
+    .phase-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 10px var(--space-lg);
+      flex-shrink: 0;
+      display: flex; align-items: center; gap: var(--space-sm); overflow-x: auto;
+    }
+    .ps-step {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ps-step .ps-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .ps-step.done    { color: var(--success); }
+    .ps-step.active  { color: var(--exl-midnight); }
+    .ps-step.pending { color: var(--ink-faint); }
+    .ps-arrow { color: var(--ink-faint); font-size: 0.65rem; }
+
+    /* ── BODY: SIDEBAR + MAIN ── */
+    .body-row {
+      flex: 1; display: flex; overflow: hidden;
+    }
+
+    /* left sidebar */
+    .left-sidebar {
+      width: 240px; flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--surface-border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .ls-header {
+      padding: var(--space-sm) var(--space-sm) 0;
+      flex-shrink: 0;
+    }
+    .ls-new-btn {
+      display: block; width: 100%;
+      padding: 8px 12px; font-size: 0.8rem;
+      background: var(--exl-orange); color: #fff; border: none;
+      border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-sans);
+      font-weight: 600; letter-spacing: var(--letter-spacing);
+      transition: background 0.12s; margin-bottom: var(--space-sm);
+    }
+    .ls-new-btn:hover { background: var(--exl-orange-hover); }
+    .ls-list { flex: 1; overflow-y: auto; padding: var(--space-xs) var(--space-sm); }
+    .ls-item {
+      display: flex; align-items: center; gap: var(--space-sm);
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      cursor: pointer; font-size: 0.8rem; color: var(--ink);
+      transition: background 0.1s; min-width: 0;
+    }
+    .ls-item:hover { background: var(--surface-sunken); }
+    .ls-item.active { background: var(--brand-50); color: var(--exl-orange-press); }
+    .ls-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .ls-phase { font-size: 0.65rem; font-weight: 700; color: var(--ink-faint); flex-shrink: 0; }
+    .ls-item.active .ls-phase { color: var(--exl-orange); }
+
+    /* center: panels + chat */
+    .center-col {
+      flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+    }
+
+    /* data panels (plan + table) */
+    .data-panels { flex-shrink: 0; }
+
+    /* plan card */
+    .plan-card {
+      border-bottom: 1px solid var(--surface-border);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-sunken);
+    }
+    .plan-card h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-sm); }
+    .plan-table-list { display: flex; flex-direction: column; gap: var(--space-sm); max-height: 180px; overflow-y: auto; }
+    .plan-table-row {
+      display: grid; grid-template-columns: auto 1fr auto auto;
+      gap: var(--space-sm); align-items: center;
+      padding: 8px 12px; background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: var(--radius-sm); font-size: 0.8rem;
+    }
+    .plan-table-id { font-family: var(--font-mono); font-weight: 600; color: var(--exl-midnight); font-size: 0.75rem; }
+    .plan-rate-type { color: var(--ink-muted); }
+    .plan-cols { font-size: 0.72rem; color: var(--ink-faint); }
+
+    /* rate table strip */
+    .rate-table-strip {
+      border-bottom: 1px solid var(--surface-border);
+      background: var(--surface);
+      max-height: 260px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .rts-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px var(--space-lg);
+      border-bottom: 1px solid var(--surface-border);
+      flex-shrink: 0;
+    }
+    .rts-header h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+    .rts-body { flex: 1; overflow: auto; }
+
+    /* right panel: agent steps */
+    .right-panel {
+      width: 240px; flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--surface-border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .rp-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--surface-border);
+      flex-shrink: 0;
+    }
+    .rp-header h5 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+    .rp-steps { flex: 1; overflow-y: auto; padding: var(--space-sm) var(--space-md); }
+    .rp-step {
+      display: flex; gap: var(--space-sm); align-items: flex-start;
+      padding: 5px 0; font-size: 0.78rem; color: var(--ink-muted);
+    }
+    .rp-icon {
+      width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px; font-size: 0.5rem; color: #fff;
+    }
+    .rp-icon.done    { background: var(--success); }
+    .rp-icon.running { background: var(--warning); animation: pulse 1s infinite; }
+    .rp-icon.error   { background: var(--danger); }
+
+    /* ═══════════════════════════════════════════════════
+       CONVERSATION  (ai-sdk.dev/components/conversation)
+       ═══════════════════════════════════════════════════ */
+
+    /* chat section shell */
+    .chat-section {
+      flex: 1; display: flex; flex-direction: column;
+      overflow: hidden; min-width: 0;
+      position: relative;          /* anchor scroll-to-bottom btn */
+    }
+
+    /* ConversationContent — scrollable message list */
+    .conv-content {
+      flex: 1; overflow-y: auto;
+      padding: 24px 20px 16px;
+      display: flex; flex-direction: column;
+      gap: 0;                      /* gaps handled per-message */
+    }
+
+    /* ── Message wrapper ── */
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 20px;
+      animation: fade-up 0.2s ease-out both;
+    }
+
+    /* user messages — push to right */
+    .msg.user {
+      align-items: flex-end;
+    }
+    /* assistant messages — left-aligned, full width */
+    .msg.assistant {
+      align-items: flex-start;
+      max-width: 100%;
+    }
+
+    /* ── MessageContent row: avatar + bubble ── */
+    .msg-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .msg.user .msg-content {
+      flex-direction: row-reverse;  /* avatar on the right */
+    }
+
+    /* Avatar */
+    .msg-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .msg-avatar.user-av {
+      background: var(--exl-midnight);
+      color: #fff;
+    }
+    .msg-avatar.ai-av {
+      background: var(--surface-sunken);
+      border: 1px solid var(--surface-border);
+      color: var(--ink-muted);
+    }
+
+    /* ── MessageResponse — the actual message body ── */
+    .msg-response {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 72%;
+    }
+
+    /* User bubble: secondary background, rounded */
+    .msg.user .msg-response {
+      background: var(--exl-midnight);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 16px 4px 16px 16px;
+      max-width: 72%;
+    }
+    .msg.user .msg-response strong { color: #fff; }
+    .msg.user .msg-response code {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    /* Assistant: flat, full-width, no bubble */
+    .msg.assistant .msg-response {
+      background: none;
+      padding: 0;
+      max-width: 100%;
+      color: var(--ink);
+    }
+
+    /* Markdown inside assistant responses */
+    .msg-response p { margin: 0 0 8px; }
+    .msg-response p:last-child { margin-bottom: 0; }
+    .msg-response strong { font-weight: 600; color: var(--exl-midnight); }
+    .msg-response ul, .msg-response ol { padding-left: 18px; margin: 6px 0 8px; }
+    .msg-response li { margin-bottom: 3px; }
+    .msg-response code {
+      font-family: var(--font-mono); font-size: 0.8125rem;
+      background: var(--surface-sunken);
+      border: 1px solid var(--surface-border);
+      border-radius: 4px; padding: 1px 5px;
+      color: var(--exl-midnight);
+    }
+    .msg-response pre {
+      background: #0F1117; border-radius: 8px;
+      padding: 12px 14px; overflow-x: auto;
+      margin: 8px 0;
+    }
+    .msg-response pre code {
+      background: none; border: none; padding: 0;
+      color: #e2e8f0; font-size: 0.8rem;
+    }
+
+    /* ── Attachment chips below user message ── */
+    .msg-attachments {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      justify-content: flex-end;
+      margin-top: 5px;
+      padding-right: 38px;         /* align under bubble (past avatar) */
+    }
+    .msg-attach-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-full);
+      font-size: 0.72rem; font-weight: 500; color: var(--ink-muted);
+    }
+    .msg-attach-chip-ext {
+      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
+      color: #fff; border-radius: 3px; padding: 1px 4px;
+    }
+
+    /* ── MessageActions row (copy / retry / thumbs) ── */
+    .msg-actions {
+      display: flex; align-items: center; gap: 2px;
+      padding-left: 38px;          /* indent past avatar */
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .msg:hover .msg-actions { opacity: 1; }
+    .msg-action-btn {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 8px; height: 28px;
+      background: none; border: none; cursor: pointer;
+      border-radius: 6px;
+      color: var(--ink-faint); font-family: var(--font-sans);
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      transition: background 0.1s, color 0.1s;
+    }
+    .msg-action-btn:hover { background: var(--surface-sunken); color: var(--ink-muted); }
+    .msg-action-btn.copied { color: var(--success); }
+
+    /* ── Thinking / streaming indicator ── */
+    .msg-thinking .msg-response {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--ink-muted); font-style: italic; font-size: 0.875rem;
+    }
+    .thinking-dots {
+      display: inline-flex; gap: 3px; align-items: center;
+    }
+    .thinking-dots span {
+      width: 5px; height: 5px;
+      background: var(--ink-faint); border-radius: 50%;
+      animation: thinking-blink 1.3s infinite;
+    }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes thinking-blink {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40%            { opacity: 1;    transform: scale(1); }
+    }
+
+    /* ── Empty state ── */
+    .conv-empty {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px; padding: var(--space-3xl) var(--space-lg);
+      color: var(--ink-muted); text-align: center;
+    }
+    .conv-empty-icon {
+      width: 48px; height: 48px; opacity: 0.25;
+    }
+    .conv-empty h4 { font-size: 0.95rem; font-weight: 600; color: var(--ink-muted); }
+    .conv-empty p  { font-size: 0.8rem; color: var(--ink-faint); }
+
+    /* ── Scroll-to-bottom button ── */
+    .conv-scroll-btn {
+      position: absolute;
+      bottom: 14px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 12px; height: 30px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500;
+      color: var(--ink-muted); cursor: pointer;
+      transition: box-shadow 0.12s, background 0.12s;
+      z-index: 10;
+    }
+    .conv-scroll-btn:hover {
+      background: var(--surface-sunken);
+      box-shadow: var(--shadow-md);
+      color: var(--ink);
+    }
+
+    /* ═══════════════════════════════════════════════
+       PROMPT INPUT  (ai-sdk.dev/components/prompt-input)
+       Three-zone stacked form:
+         Header  — attachment chips
+         Body    — auto-grow textarea
+         Footer  — tools (left) | submit (right)
+       ═══════════════════════════════════════════════ */
+
+    /* outer wrapper — sits flush at bottom of chat section */
+    .pi-outer {
+      flex-shrink: 0;
+      padding: 10px 14px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--surface-border);
+    }
+
+    /* interrupt-active state (reply mode) */
+    .pi-outer.interrupt-active {
+      background: rgba(255,242,238,0.5);
+      border-top-color: #FFCBBA;
+    }
+
+    /* "Reply" micro-badge — only shown in interrupt-active */
+    .pi-reply-badge {
+      display: none;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--exl-orange-press);
+      background: var(--brand-100);
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin-bottom: 6px;
+    }
+    .interrupt-active .pi-reply-badge { display: inline-block; }
+
+    /* ── the card (rounded, bordered form shell) ── */
+    .pi-card {
+      border: 1.5px solid var(--surface-border);
+      border-radius: 14px;           /* generously rounded like ai-sdk.dev */
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .pi-card:focus-within {
+      border-color: var(--exl-midnight-70);
+      box-shadow: 0 0 0 3px rgba(0,80,113,0.09);
+    }
+    .interrupt-active .pi-card { border-color: #FFCBBA; }
+    .interrupt-active .pi-card:focus-within {
+      border-color: var(--exl-orange);
+      box-shadow: 0 0 0 3px rgba(251,78,11,0.10);
+    }
+
+    /* ── Header: attachment chips ── */
+    .pi-header {
+      padding: 10px 14px 0;
+      display: none;                 /* hidden when no attachments */
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pi-header.has-files { display: flex; }
+
+    /* each file chip */
+    .pi-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 8px 5px 10px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      font-size: 0.8125rem; color: var(--ink);
+      max-width: 210px;
+      transition: border-color 0.12s;
+    }
+    .pi-chip:hover { border-color: var(--exl-midnight-40); }
+    .pi-chip-name {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      flex: 1;
+    }
+    .pi-chip-ext {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+      color: #fff; border-radius: 3px; padding: 1px 5px; flex-shrink: 0;
+    }
+    .ext-pdf  { background: #e53935; }
+    .ext-xlsx { background: #217346; }
+    .ext-xls  { background: #1a5e39; }
+    .ext-other{ background: var(--ink-muted); }
+    .pi-chip-remove {
+      background: none; border: none; cursor: pointer;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-faint); flex-shrink: 0;
+      transition: background 0.1s, color 0.1s;
+      padding: 0;
+    }
+    .pi-chip-remove:hover { background: rgba(220,38,38,0.1); color: var(--danger); }
+
+    /* ── Body: textarea ── */
+    .pi-body { padding: 10px 14px 6px; }
+    .pi-textarea {
+      display: block; width: 100%;
+      min-height: 26px; max-height: 160px;
+      font-family: var(--font-sans); font-size: 0.9375rem;
+      letter-spacing: var(--letter-spacing); line-height: 1.55;
+      color: var(--ink); background: transparent;
+      border: none; outline: none; resize: none; overflow-y: auto;
+      field-sizing: content;
+    }
+    .pi-textarea::placeholder { color: var(--ink-faint); }
+
+    /* ── Footer: tools (left) + submit (right) ── */
+    .pi-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px 10px;
+      gap: 6px;
+    }
+    .pi-tools { display: flex; align-items: center; gap: 4px; }
+
+    /* ghost icon tool button */
+    .pi-tool-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0 10px; height: 32px; border-radius: 8px;
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-muted); font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      transition: background 0.12s, color 0.12s;
+      white-space: nowrap;
+    }
+    .pi-tool-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+    /* "active" variant — e.g. web search toggled on */
+    .pi-tool-btn.active {
+      background: var(--exl-midnight);
+      color: #fff;
+    }
+    .pi-tool-btn.active:hover { background: var(--exl-midnight-70); }
+
+    /* model selector dropdown */
+    .pi-model-select {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0 10px; height: 32px; border-radius: 8px;
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-muted); font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      transition: background 0.12s, color 0.12s;
+      appearance: none; -webkit-appearance: none;
+      /* chevron via background image */
+      padding-right: 26px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A9AEB5' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+    .pi-model-select:hover { background-color: var(--surface-sunken); color: var(--ink); }
+    .pi-model-select:focus { outline: none; }
+
+    /* vertical separator between tool groups */
+    .pi-sep {
+      width: 1px; height: 18px;
+      background: var(--surface-border);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    /* tooltip on hover (CSS-only) */
+    .pi-tool-wrap { position: relative; display: inline-flex; }
+    .pi-tooltip {
+      position: absolute; bottom: calc(100% + 6px); left: 50%;
+      transform: translateX(-50%);
+      background: var(--exl-slate); color: #fff;
+      font-size: 0.7rem; font-weight: 500; white-space: nowrap;
+      padding: 3px 8px; border-radius: 5px;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 20;
+    }
+    .pi-tool-wrap:hover .pi-tooltip { opacity: 1; }
+
+    /* ── Submit button ── */
+    .pi-submit {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--exl-midnight); border: none; cursor: pointer;
+      color: #fff; flex-shrink: 0;
+      transition: background 0.12s, transform 0.08s, box-shadow 0.12s;
+    }
+    .pi-submit:hover:not(:disabled) {
+      background: var(--exl-orange);
+      box-shadow: 0 2px 8px rgba(251,78,11,0.35);
+    }
+    .pi-submit:active:not(:disabled) { transform: scale(0.91); }
+    .pi-submit:disabled {
+      background: var(--surface-border);
+      color: var(--ink-faint); cursor: not-allowed;
+    }
+    /* streaming state → stop square */
+    .pi-submit.streaming { background: var(--danger); }
+    .pi-submit.streaming:hover { background: #b91c1c; box-shadow: none; }
+
+    /* source preview panel (popover) */
+    .src-popover {
+      position: absolute; right: 260px; bottom: 80px;
+      width: 280px; z-index: 50;
+    }
+    .src-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .src-hdr h5 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a href="03-dashboard.html" class="back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Dashboard
+    </a>
+    <div class="nav-divider"></div>
+    <span class="session-title">AIG Life Q4 2024 Rates</span>
+    <div class="nav-spacer"></div>
+    <!-- download button (visible in exported phase) -->
+    <button class="btn btn-sm" style="background:var(--success); color:#fff;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download CSV
+    </button>
+    <div class="brand-mark" style="margin-left:var(--space-md);">
+      <div class="brand-icon" style="width:24px; height:24px; font-size:0.6rem;">EXL</div>
+    </div>
+  </nav>
+
+  <!-- APPROVAL BANNER (review_ready phase) -->
+  <div class="approval-bar">
+    <p>📋 Extraction complete — please review the rate table below and approve or reject.</p>
+    <div style="display:flex; gap:var(--space-sm);">
+      <button class="btn btn-sm btn-danger">Reject</button>
+      <button class="btn btn-sm btn-primary">Approve &amp; export</button>
+    </div>
+  </div>
+
+  <!-- PHASE STRIP -->
+  <div class="phase-strip">
+    <div class="ps-step done"><span class="ps-dot"></span>Upload</div>
+    <span class="ps-arrow">›</span>
+    <div class="ps-step done"><span class="ps-dot"></span>Ingest</div>
+    <span class="ps-arrow">›</span>
+    <div class="ps-step done"><span class="ps-dot"></span>Plan</div>
+    <span class="ps-arrow">›</span>
+    <div class="ps-step done"><span class="ps-dot"></span>Extract</div>
+    <span class="ps-arrow">›</span>
+    <div class="ps-step active"><span class="ps-dot"></span>Review</div>
+    <span class="ps-arrow">›</span>
+    <div class="ps-step pending"><span class="ps-dot"></span>Export</div>
+  </div>
+
+  <!-- BODY ROW -->
+  <div class="body-row">
+
+    <!-- LEFT: SESSION LIST SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="ls-header">
+        <button class="ls-new-btn" onclick="alert('New session')">+ New session</button>
+      </div>
+      <div class="ls-list">
+        <div class="ls-item active">
+          <div class="status-dot review_ready"></div>
+          <span class="ls-name">AIG Life Q4 2024 Rates</span>
+          <span class="ls-phase">REVIEW</span>
+        </div>
+        <div class="ls-item">
+          <div class="status-dot exported"></div>
+          <span class="ls-name">MetLife Term Life 2025</span>
+          <span class="ls-phase">DONE</span>
+        </div>
+        <div class="ls-item">
+          <div class="status-dot extracting"></div>
+          <span class="ls-name">Prudential UL Rate Sheet</span>
+          <span class="ls-phase">EXTRACT</span>
+        </div>
+        <div class="ls-item">
+          <div class="status-dot ready"></div>
+          <span class="ls-name">Lincoln National VUL</span>
+          <span class="ls-phase">PLAN</span>
+        </div>
+        <div class="ls-item">
+          <div class="status-dot processing"></div>
+          <span class="ls-name">Nationwide Whole Life</span>
+          <span class="ls-phase">PARSE</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER COL -->
+    <div class="center-col">
+
+      <!-- EXTRACTION PLAN CARD (hidden during review) -->
+      <!-- (shown here for documentation purposes with opacity) -->
+      <div class="data-panels" style="opacity:0.4; pointer-events:none;">
+        <div class="plan-card">
+          <h4>Extraction plan</h4>
+          <div class="plan-table-list">
+            <div class="plan-table-row">
+              <span class="plan-table-id">T001</span>
+              <span class="plan-rate-type">Mortality</span>
+              <span><span class="badge badge-midnight">COI</span></span>
+              <span class="plan-cols">Age, Gender, Band → INSURED_AGE, INSURED_SEX, FACE_BAND</span>
+            </div>
+            <div class="plan-table-row">
+              <span class="plan-table-id">T002</span>
+              <span class="plan-rate-type">Flat Extra</span>
+              <span><span class="badge badge-warning">Clarification needed</span></span>
+              <span class="plan-cols">Rating class unclear</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RATE TABLE (visible in review phase) -->
+      <div class="rate-table-strip">
+        <div class="rts-header">
+          <h4>Rate Table — T001 Mortality (COI)</h4>
+          <div style="display:flex; gap:var(--space-sm); align-items:center;">
+            <span class="badge badge-danger">3 flagged</span>
+            <span class="badge badge-slate">247 rows</span>
+            <button class="btn btn-sm btn-ghost" style="font-size:0.75rem;">Show flagged only</button>
+          </div>
+        </div>
+        <div class="rts-body">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>INSURED_AGE</th>
+                <th>INSURED_SEX</th>
+                <th>FACE_BAND</th>
+                <th>SMOKER_STATUS</th>
+                <th>RATE_VALUE</th>
+                <th>RATE_TABLE_ID</th>
+                <th>FLAGS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-faint text-xs mono">1</td>
+                <td>25</td><td>M</td><td>100000</td><td>NS</td>
+                <td class="mono font-bold">0.85</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="text-faint text-xs mono">2</td>
+                <td>25</td><td>F</td><td>100000</td><td>NS</td>
+                <td class="mono font-bold">0.62</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td></td>
+              </tr>
+              <tr class="flagged">
+                <td class="text-faint text-xs mono">3</td>
+                <td>30</td><td>M</td><td>100000</td><td>NS</td>
+                <td class="mono font-bold text-danger">–</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td><span class="badge badge-danger">missing</span></td>
+              </tr>
+              <tr>
+                <td class="text-faint text-xs mono">4</td>
+                <td>35</td><td>M</td><td>100000</td><td>NS</td>
+                <td class="mono font-bold">1.24</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="text-faint text-xs mono">5</td>
+                <td>35</td><td>F</td><td>100000</td><td>NS</td>
+                <td class="mono font-bold">0.91</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="text-faint text-xs mono">6</td>
+                <td>40</td><td>M</td><td>100000</td><td>NS</td>
+                <td class="mono font-bold">1.89</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td></td>
+              </tr>
+              <tr class="flagged">
+                <td class="text-faint text-xs mono">7</td>
+                <td>40</td><td>F</td><td>100000</td><td>SM</td>
+                <td class="mono font-bold text-danger">9999.99</td>
+                <td class="mono text-xs text-muted">T001</td>
+                <td><span class="badge badge-warning">outlier</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+           CONVERSATION  (ai-sdk.dev/components/conversation)
+           ══════════════════════════════════════════════════ -->
+      <div class="chat-section">
+
+        <!-- ConversationContent -->
+        <div class="conv-content" id="conv-content">
+
+          <!-- ── Message 1: user ── -->
+          <div class="msg user" style="animation-delay:0s;">
+            <div class="msg-content">
+              <div class="msg-avatar user-av">SM</div>
+              <!-- MessageResponse -->
+              <div class="msg-response">
+                Please extract all COI rates from the uploaded files.
+              </div>
+            </div>
+            <!-- Attachment chips below user bubble -->
+            <div class="msg-attachments">
+              <span class="msg-attach-chip">
+                <span class="msg-attach-chip-ext" style="background:#e53935;">PDF</span>
+                AIG_LifeQ4_2024_RateManual.pdf
+              </span>
+              <span class="msg-attach-chip">
+                <span class="msg-attach-chip-ext" style="background:#217346;">XLS</span>
+                AIG_SupplementalRates_v3.xlsx
+              </span>
+            </div>
+          </div>
+
+          <!-- ── Message 2: assistant ── -->
+          <div class="msg assistant" style="animation-delay:0.08s;">
+            <div class="msg-content">
+              <div class="msg-avatar ai-av">
+                <!-- sparkle icon -->
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+                </svg>
+              </div>
+              <div class="msg-response">
+                I've parsed both files. Found <strong>2 rate tables</strong> in the PDF (pages 12–18) and
+                <strong>1 supplemental table</strong> in the Excel file. I'll now generate an extraction plan.
+              </div>
+            </div>
+            <!-- MessageActions (visible on hover) -->
+            <div class="msg-actions">
+              <button class="msg-action-btn" onclick="copyMsg(this, 'I\'ve parsed both files...')">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/>
+                </svg>
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/>
+                </svg>
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.9"/>
+                </svg>
+                Retry
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Message 3: assistant ── -->
+          <div class="msg assistant" style="animation-delay:0.16s;">
+            <div class="msg-content">
+              <div class="msg-avatar ai-av">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+                </svg>
+              </div>
+              <div class="msg-response">
+                <p>Extraction plan generated. I identified:</p>
+                <ul>
+                  <li><strong>T001</strong> — Mortality / COI rates (Age × Gender × Band)</li>
+                  <li><strong>T002</strong> — Flat Extra rates <span class="badge badge-warning" style="font-size:0.68rem; vertical-align:middle;">Needs clarification</span> rating class column unclear</li>
+                </ul>
+                <p>Does this look right? Confirm to proceed, or correct the plan.</p>
+              </div>
+            </div>
+            <div class="msg-actions">
+              <button class="msg-action-btn" onclick="copyMsg(this, 'Extraction plan generated...')">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/>
+                </svg>
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/>
+                </svg>
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.9"/>
+                </svg>
+                Retry
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Message 4: user ── -->
+          <div class="msg user" style="animation-delay:0.24s;">
+            <div class="msg-content">
+              <div class="msg-avatar user-av">SM</div>
+              <div class="msg-response">
+                T001 looks good. For T002, the rating class column is <code>"RTG_CLS"</code> — map it to <code>RATING_CLASS</code>.
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Message 5: assistant (last — shows actions) ── -->
+          <div class="msg assistant" style="animation-delay:0.32s;">
+            <div class="msg-content">
+              <div class="msg-avatar ai-av">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+                </svg>
+              </div>
+              <div class="msg-response">
+                Extraction complete. <strong>247 rows extracted</strong> across 2 tables.
+                3 validation flags found — review the table above and approve or reject when ready.
+              </div>
+            </div>
+            <div class="msg-actions" style="opacity:1;"><!-- always visible on last message -->
+              <button class="msg-action-btn" id="copy-last-btn" onclick="copyMsg(this, 'Extraction complete. 247 rows extracted...')">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/>
+                </svg>
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/>
+                </svg>
+              </button>
+              <button class="msg-action-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.9"/>
+                </svg>
+                Retry
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /conv-content -->
+
+        <!-- ConversationScrollButton (shown when not at bottom) -->
+        <button class="conv-scroll-btn" id="conv-scroll-btn" style="display:none;"
+          onclick="scrollToBottom()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+          Scroll to bottom
+        </button>
+
+        <!-- ════════════════════════════════════════════
+             PROMPT INPUT  (ai-sdk.dev/components/prompt-input)
+             ════════════════════════════════════════════ -->
+        <div class="pi-outer" id="pi-outer">
+
+          <!-- Reply micro-badge (interrupt-active only) -->
+          <span class="pi-reply-badge">Reply</span>
+
+          <!-- Hidden file input -->
+          <input type="file" id="pi-file-input" multiple accept=".pdf,.xlsx,.xls"
+            style="display:none" onchange="piFileChange(event)" />
+
+          <div class="pi-card">
+
+            <!-- ── Header: attachment chips ── -->
+            <div class="pi-header" id="pi-header"></div>
+
+            <!-- ── Body: auto-grow textarea ── -->
+            <div class="pi-body">
+              <textarea
+                id="pi-textarea"
+                class="pi-textarea"
+                rows="1"
+                placeholder="Type a message or correction…"
+                oninput="piSyncBtn()"
+                onkeydown="piKeyDown(event)"
+              ></textarea>
+            </div>
+
+            <!-- ── Footer: tools (left) | submit (right) ── -->
+            <div class="pi-footer">
+
+              <!-- LEFT: tools group -->
+              <div class="pi-tools">
+
+                <!-- Attach files -->
+                <div class="pi-tool-wrap">
+                  <button class="pi-tool-btn" onclick="document.getElementById('pi-file-input').click()" title="">
+                    <!-- Paperclip icon -->
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                    </svg>
+                    <span>Attach</span>
+                  </button>
+                  <span class="pi-tooltip">Add PDF or Excel files</span>
+                </div>
+
+                <div class="pi-sep"></div>
+
+                <!-- Model selector -->
+                <div class="pi-tool-wrap">
+                  <select class="pi-model-select" id="pi-model" title="Select model">
+                    <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+                    <option value="claude-opus-4-8">Claude Opus 4.8</option>
+                    <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+                  </select>
+                  <span class="pi-tooltip">Select model</span>
+                </div>
+
+              </div><!-- /pi-tools -->
+
+              <!-- RIGHT: submit button -->
+              <div class="pi-tool-wrap">
+                <button class="pi-submit" id="pi-submit" disabled onclick="piSend()" title="">
+                  <!-- ArrowUp (idle / enabled) -->
+                  <svg id="pi-icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="19" x2="12" y2="5"/>
+                    <polyline points="5 12 12 5 19 12"/>
+                  </svg>
+                  <!-- Stop square (streaming) — hidden by default -->
+                  <svg id="pi-icon-stop" width="14" height="14" viewBox="0 0 24 24"
+                    fill="currentColor" style="display:none;">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  </svg>
+                </button>
+                <span class="pi-tooltip" id="pi-submit-tip">Send message</span>
+              </div>
+
+            </div><!-- /pi-footer -->
+          </div><!-- /pi-card -->
+        </div><!-- /pi-outer -->
+
+        <script>
+          /* ═══════════════════════════════════════
+             Prompt Input — interactive demo logic
+             ═══════════════════════════════════════ */
+          let piFiles   = [];
+          let piStream  = false;   /* true while "streaming" demo */
+
+          /* ── sync submit button enabled state ── */
+          function piSyncBtn() {
+            const txt = document.getElementById('pi-textarea').value.trim();
+            const btn = document.getElementById('pi-submit');
+            btn.disabled = !piStream && txt.length === 0 && piFiles.length === 0;
+          }
+
+          /* Enter = send, Shift+Enter = newline */
+          function piKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); piSend(); }
+          }
+
+          /* ── send / stop ── */
+          function piSend() {
+            if (piStream) { piStopStream(); return; }
+            const ta = document.getElementById('pi-textarea');
+            if (!ta.value.trim() && piFiles.length === 0) return;
+
+            /* demo: simulate streaming for 2 s then reset */
+            ta.value = '';
+            piFiles = [];
+            piRenderHeader();
+            piSetStreaming(true);
+            setTimeout(() => piSetStreaming(false), 2000);
+          }
+
+          function piSetStreaming(on) {
+            piStream = on;
+            const btn  = document.getElementById('pi-submit');
+            const send = document.getElementById('pi-icon-send');
+            const stop = document.getElementById('pi-icon-stop');
+            const tip  = document.getElementById('pi-submit-tip');
+            if (on) {
+              btn.classList.add('streaming');
+              btn.disabled = false;
+              send.style.display = 'none';
+              stop.style.display = '';
+              tip.textContent = 'Stop generation';
+            } else {
+              btn.classList.remove('streaming');
+              send.style.display = '';
+              stop.style.display = 'none';
+              tip.textContent = 'Send message';
+              piSyncBtn();
+              document.getElementById('pi-textarea').focus();
+            }
+          }
+
+          /* ── file handling ── */
+          function piFileChange(e) {
+            piFiles = [...piFiles, ...Array.from(e.target.files || [])];
+            e.target.value = '';
+            piRenderHeader();
+            piSyncBtn();
+          }
+
+          function piRemoveFile(idx) {
+            piFiles.splice(idx, 1);
+            piRenderHeader();
+            piSyncBtn();
+          }
+
+          function piExtClass(name) {
+            const ext = name.split('.').pop().toLowerCase();
+            if (ext === 'pdf')  return 'ext-pdf';
+            if (ext === 'xlsx') return 'ext-xlsx';
+            if (ext === 'xls')  return 'ext-xls';
+            return 'ext-other';
+          }
+          function piExtLabel(name) {
+            return name.split('.').pop().toUpperCase();
+          }
+
+          function piRenderHeader() {
+            const hdr = document.getElementById('pi-header');
+            if (piFiles.length === 0) {
+              hdr.classList.remove('has-files');
+              hdr.innerHTML = '';
+              return;
+            }
+            hdr.classList.add('has-files');
+            hdr.innerHTML = piFiles.map((f, i) => `
+              <div class="pi-chip">
+                <span class="pi-chip-ext ${piExtClass(f.name)}">${piExtLabel(f.name)}</span>
+                <span class="pi-chip-name">${f.name}</span>
+                <button class="pi-chip-remove" onclick="piRemoveFile(${i})" title="Remove ${f.name}">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>`).join('');
+          }
+
+          /* ═══════════════════════════════════════
+             Conversation interactions
+             ═══════════════════════════════════════ */
+
+          /* Copy button — flashes "Copied!" then resets */
+          function copyMsg(btn, text) {
+            navigator.clipboard.writeText(text).catch(() => {});
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+            btn.classList.add('copied');
+            setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
+          }
+
+          /* Scroll-to-bottom button visibility */
+          const convContent = document.getElementById('conv-content');
+          const scrollBtn   = document.getElementById('conv-scroll-btn');
+
+          function scrollToBottom() {
+            convContent.scrollTo({ top: convContent.scrollHeight, behavior: 'smooth' });
+          }
+
+          convContent.addEventListener('scroll', () => {
+            const atBottom = convContent.scrollHeight - convContent.scrollTop - convContent.clientHeight < 60;
+            scrollBtn.style.display = atBottom ? 'none' : 'flex';
+          });
+
+          /* On send: append a demo user message + thinking bubble, then a reply */
+          const origPiSend = piSend;
+          piSend = function() {
+            const ta  = document.getElementById('pi-textarea');
+            const txt = ta.value.trim();
+            if (!txt && piFiles.length === 0) return;
+
+            /* append user message */
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.innerHTML = `
+              <div class="msg-content">
+                <div class="msg-avatar user-av">SM</div>
+                <div class="msg-response">${txt.replace(/</g,'&lt;')}</div>
+              </div>`;
+            convContent.appendChild(userMsg);
+
+            /* append thinking bubble */
+            const thinkMsg = document.createElement('div');
+            thinkMsg.className = 'msg assistant msg-thinking';
+            thinkMsg.innerHTML = `
+              <div class="msg-content">
+                <div class="msg-avatar ai-av">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+                  </svg>
+                </div>
+                <div class="msg-response">
+                  <span class="thinking-dots"><span></span><span></span><span></span></span>
+                </div>
+              </div>`;
+            convContent.appendChild(thinkMsg);
+            scrollToBottom();
+
+            /* clear + start streaming simulation */
+            ta.value = '';
+            piFiles = [];
+            piRenderHeader();
+            piSetStreaming(true);
+
+            setTimeout(() => {
+              /* replace thinking with reply */
+              thinkMsg.classList.remove('msg-thinking');
+              thinkMsg.innerHTML = `
+                <div class="msg-content">
+                  <div class="msg-avatar ai-av">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+                    </svg>
+                  </div>
+                  <div class="msg-response">Got it — I'll process your message and update accordingly.</div>
+                </div>
+                <div class="msg-actions" style="opacity:1;">
+                  <button class="msg-action-btn" onclick="copyMsg(this,'Got it...')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>`;
+              piSetStreaming(false);
+              scrollToBottom();
+            }, 2000);
+          };
+        </script>
+      </div>
+
+    </div><!-- /center-col -->
+
+    <!-- RIGHT: AGENT STEPS PANEL -->
+    <aside class="right-panel">
+      <div class="rp-header">
+        <h5>Agent steps</h5>
+        <button class="btn btn-ghost btn-icon btn-sm" style="width:22px; height:22px; color:var(--ink-faint);">−</button>
+      </div>
+      <div class="rp-steps">
+        <div class="rp-step">
+          <div class="rp-icon done">✓</div>
+          <span>Ingest PDF (tool: pdf_reader)</span>
+        </div>
+        <div class="rp-step">
+          <div class="rp-icon done">✓</div>
+          <span>Ingest Excel (tool: excel_reader)</span>
+        </div>
+        <div class="rp-step">
+          <div class="rp-icon done">✓</div>
+          <span>Generate extraction plan</span>
+        </div>
+        <div class="rp-step">
+          <div class="rp-icon done">✓</div>
+          <span>Apply plan corrections</span>
+        </div>
+        <div class="rp-step">
+          <div class="rp-icon done">✓</div>
+          <span>Extract T001 — Mortality (247 rows)</span>
+        </div>
+        <div class="rp-step" style="color: var(--warning);">
+          <div class="rp-icon done" style="background:var(--warning);">!</div>
+          <span>Flag validation issues (3)</span>
+        </div>
+        <div class="rp-step">
+          <div class="rp-icon done">✓</div>
+          <span>Surface for human review</span>
+        </div>
+      </div>
+
+      <!-- Summary card (shown after export) -->
+      <div style="border-top: 1px solid var(--surface-border); padding: var(--space-sm) var(--space-md); flex-shrink:0;">
+        <h5 style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom: var(--space-sm);">Document summary</h5>
+        <div style="font-size:0.78rem; color:var(--ink-muted); display:flex; flex-direction:column; gap:3px;">
+          <div>Pages: <strong style="color:var(--ink);">42</strong></div>
+          <div>Tables found: <strong style="color:var(--ink);">2</strong></div>
+          <div>Excel sheets: <strong style="color:var(--ink);">1</strong></div>
+          <div>Rate types: <strong style="color:var(--ink);">COI, Flat Extra</strong></div>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- /body-row -->
+
+</div><!-- /app-shell -->
+</body>
+</html>

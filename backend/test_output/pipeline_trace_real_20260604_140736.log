@@ -1,0 +1,11 @@
+
+========================================================================
+  REAL-DATA PIPELINE TRACE  20260604_140736
+========================================================================
+[14:07:36.175]  CONFIG  bucket=test-e2e-bucket
+[14:07:36.176]  CONFIG  lambda_mcp_url=https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/
+[14:07:36.176]  CONFIG  bedrock_model=us.anthropic.claude-sonnet-4-6
+[14:07:36.176]  CONFIG  region=us-east-1
+[14:07:36.176]  CONFIG  excel_file=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\Test data\2024 Annuitization Mortality with Improvement.xlsx
+[14:07:36.204]  CONFIG  trace_log=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_real_20260604_140736.log
+[14:07:37.056]  UPLOAD  2024 Annuitization Mortality with Improvement.xlsx  1,121,509 bytes  -> s3://test-e2e-bucket/e2e-real-test/2024 Annuitization Mortality with Improvement.xlsx

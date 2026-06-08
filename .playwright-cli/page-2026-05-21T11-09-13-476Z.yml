@@ -1,0 +1,76 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "Session May 21 May 21" [ref=e16] [cursor=pointer]:
+          - /url: /session/b313102d-c3ac-4a71-8195-a6c2ff476238
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: Session May 21
+            - paragraph [ref=e20]: May 21
+        - link "Chat Fix Test May 5" [ref=e21] [cursor=pointer]:
+          - /url: /session/5a2e6671-4c3b-4d4f-b160-504f0c6da49b
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: Chat Fix Test
+            - paragraph [ref=e25]: May 5
+        - link "tws May 7" [ref=e26] [cursor=pointer]:
+          - /url: /session/64e9e174-97bc-4baa-91d2-d4cb7feb0a62
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: tws
+            - paragraph [ref=e30]: May 7
+      - generic [ref=e31]:
+        - link "All sessions" [ref=e32] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e33]
+          - text: All sessions
+        - generic [ref=e35]:
+          - generic [ref=e36]: T
+          - generic [ref=e37]: test
+          - button "Sign out" [ref=e38]:
+            - img [ref=e39]
+    - generic [ref=e41]:
+      - banner [ref=e42]:
+        - heading "Session May 21" [level=1] [ref=e45]
+        - generic [ref=e47]:
+          - generic [ref=e51]: Parse
+          - generic [ref=e56]: Plan
+          - generic [ref=e61]: Extract
+          - generic [ref=e66]: Review
+          - generic [ref=e71]: Export
+      - generic [ref=e72]:
+        - generic [ref=e126]: Parsing uploaded documents…
+        - generic [ref=e75]:
+          - generic [ref=e127]:
+            - generic [ref=e128]: Please extract this rate card
+            - generic [ref=e130]:
+              - generic [ref=e131]: XLS
+              - generic [ref=e132]: 2024 Annuitization Mortality with Improvement.xlsx
+            - button "Copy" [ref=e135] [cursor=pointer]:
+              - img
+          - generic:
+            - generic [ref=e87]:
+              - button [ref=e89] [cursor=pointer]:
+                - img
+              - textbox "Ask about the extraction, or click + to upload a rate card…" [active] [ref=e91]
+              - button [ref=e138] [cursor=pointer]:
+                - img
+            - generic: AI can make mistakes. Please verify important information.
+  - generic [ref=e98] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e99]:
+      - img [ref=e100]
+    - generic [ref=e103]:
+      - button "Open issues overlay" [ref=e104]:
+        - generic [ref=e105]:
+          - generic [ref=e106]: "0"
+          - generic [ref=e107]: "1"
+        - generic [ref=e108]: Issue
+      - button "Collapse issues badge" [ref=e109]:
+        - img [ref=e110]
+  - alert [ref=e112]

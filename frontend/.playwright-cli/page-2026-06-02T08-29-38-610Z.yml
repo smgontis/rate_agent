@@ -1,0 +1,67 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e58] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e59]:
+      - img [ref=e60]
+    - generic [ref=e167]:
+      - button "Open issues overlay" [ref=e168]:
+        - generic [ref=e169]:
+          - generic [ref=e170]: "0"
+          - generic [ref=e171]: "1"
+        - generic [ref=e172]: Issue
+      - button "Collapse issues badge" [ref=e173]:
+        - img [ref=e174]
+  - alert [ref=e63]
+  - generic [ref=e176]:
+    - complementary [ref=e177]:
+      - generic [ref=e178]:
+        - img [ref=e180]
+        - generic [ref=e182]:
+          - generic [ref=e183]: EXL Service
+          - generic [ref=e184]: Rate Extraction
+      - button "New session" [ref=e186]:
+        - img [ref=e187]
+        - text: New session
+      - navigation [ref=e189]:
+        - link "2024 Annuitization Mortality with Improvement Exported" [ref=e190] [cursor=pointer]:
+          - /url: /session/2bccd702-b9eb-476d-b58c-a92f7185bf1a
+          - generic [ref=e192]:
+            - paragraph [ref=e193]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e194]: Exported
+        - link "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2 Jun 1" [ref=e195] [cursor=pointer]:
+          - /url: /session/83372260-313b-4d53-b856-5feea19a39e0
+          - generic [ref=e197]:
+            - paragraph [ref=e198]: Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2
+            - paragraph [ref=e199]: Jun 1
+        - link "Session Jun 2 Jun 2" [ref=e200] [cursor=pointer]:
+          - /url: /session/f98a8105-f986-4e2e-ad18-d30c6ab98123
+          - generic [ref=e202]:
+            - paragraph [ref=e203]: Session Jun 2
+            - paragraph [ref=e204]: Jun 2
+      - generic [ref=e205]:
+        - link "All sessions" [ref=e206] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e207]
+          - text: All sessions
+        - generic [ref=e209]:
+          - generic [ref=e210]: S
+          - generic [ref=e211]: sm_gontis
+          - button "Sign out" [ref=e212]:
+            - img [ref=e213]
+    - generic [ref=e215]:
+      - banner [ref=e216]:
+        - generic [ref=e217]:
+          - heading "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2" [level=1] [ref=e219]
+          - generic [ref=e220]: · Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2.xlsx
+        - generic [ref=e222]:
+          - generic [ref=e226]: Parse
+          - generic [ref=e231]: Plan
+          - generic [ref=e236]: Extract
+          - generic [ref=e241]: Review
+          - generic [ref=e246]: Export
+      - generic [ref=e248]:
+        - generic [ref=e250]:
+          - generic:
+            - generic: AI can make mistakes. Please verify important information.
+        - generic [ref=e256]:
+          - textbox "Ask me about the extraction, request changes, or click + to upload…" [ref=e257]
+          - button "Send" [disabled]

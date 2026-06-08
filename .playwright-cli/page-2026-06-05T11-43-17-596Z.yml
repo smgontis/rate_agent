@@ -1,0 +1,112 @@
+- generic [ref=e10]:
+  - generic [ref=e5] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e6]:
+      - img [ref=e7]
+    - generic [ref=e148]:
+      - button "Open issues overlay" [ref=e149]:
+        - generic [ref=e150]:
+          - generic [ref=e151]: "0"
+          - generic [ref=e152]: "1"
+        - generic [ref=e153]: Issue
+      - button "Collapse issues badge" [ref=e154]:
+        - img [ref=e155]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e14]:
+        - img [ref=e16]
+        - generic [ref=e18]:
+          - generic [ref=e19]: EXL Service
+          - generic [ref=e20]: Rate Extraction
+      - button "New session" [ref=e22]:
+        - img [ref=e23]
+        - text: New session
+      - navigation [ref=e25]:
+        - link "Session Jun 5 Jun 5" [ref=e26] [cursor=pointer]:
+          - /url: /session/181ebae8-c276-497a-9dd0-403c5cc3651f
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: Session Jun 5
+            - paragraph [ref=e30]: Jun 5
+        - link "Session Jun 5 Error" [ref=e31] [cursor=pointer]:
+          - /url: /session/237c8dcb-90fd-4e6b-a895-e281eba39f5d
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: Session Jun 5
+            - paragraph [ref=e35]: Error
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e36] [cursor=pointer]:
+          - /url: /session/a0e9e1a3-b8f2-41af-b08c-8fe7c6f864ab
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e40]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e41] [cursor=pointer]:
+          - /url: /session/a4876571-a62c-4ca3-bfa3-2706b7149b94
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e45]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e46] [cursor=pointer]:
+          - /url: /session/9c303bee-c899-4e29-88dd-9c57dc967c84
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e50]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e51] [cursor=pointer]:
+          - /url: /session/9dfc7bf6-23bb-4e35-a80e-53904484cb97
+          - generic [ref=e53]:
+            - paragraph [ref=e54]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e55]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e56] [cursor=pointer]:
+          - /url: /session/57616412-c3d9-4b00-921e-159cb8dbaabd
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e60]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e61] [cursor=pointer]:
+          - /url: /session/760172e8-1249-4eec-a8b8-3065df278304
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: Session Jun 5
+            - paragraph [ref=e65]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e66] [cursor=pointer]:
+          - /url: /session/6eae6aff-bab1-47f9-948d-be1241245634
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e70]: Jun 5
+      - generic [ref=e71]:
+        - link "All sessions" [ref=e72] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e73]
+          - text: All sessions
+        - generic [ref=e75]:
+          - generic [ref=e76]: S
+          - generic [ref=e77]: sm_gontis
+          - button "Sign out" [ref=e78]:
+            - img [ref=e79]
+    - generic [ref=e81]:
+      - banner [ref=e82]:
+        - heading "Session Jun 5" [level=1] [ref=e85]
+        - generic [ref=e87]:
+          - generic [ref=e91]: Parse
+          - generic [ref=e96]: Plan
+          - generic [ref=e101]: Extract
+          - generic [ref=e106]: Review
+          - generic [ref=e111]: Export
+      - generic [ref=e114]:
+        - generic:
+          - generic:
+            - img
+          - generic:
+            - paragraph: Upload a rate card to get started
+            - paragraph:
+              - text: Click
+              - strong: +
+              - text: to attach a PDF or Excel file, or type a question below
+        - generic [ref=e116]:
+          - button "Remove attachment" [ref=e146] [cursor=pointer]: ✕
+          - generic [ref=e122]:
+            - button "Select model" [ref=e125]:
+              - img [ref=e126]
+              - generic [ref=e129]: Claude Sonnet 4
+              - img [ref=e130]
+            - generic [ref=e134]:
+              - button [ref=e136] [cursor=pointer]:
+                - img
+              - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [active] [ref=e138]
+              - generic [ref=e140]:
+                - button [disabled]:
+                  - img

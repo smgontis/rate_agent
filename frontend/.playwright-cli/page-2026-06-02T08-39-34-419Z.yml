@@ -1,0 +1,63 @@
+- generic [ref=e1]:
+  - generic [ref=e93] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e94]:
+      - img [ref=e95]
+    - generic [ref=e99]:
+      - button "Open issues overlay" [ref=e100]:
+        - generic [ref=e101]:
+          - generic [ref=e102]: "0"
+          - generic [ref=e103]: "1"
+        - generic [ref=e104]: Issue
+      - button "Collapse issues badge" [ref=e105]:
+        - img [ref=e106]
+  - alert [ref=e98]
+  - generic [ref=e208]:
+    - generic [ref=e209]:
+      - generic [ref=e212]:
+        - generic [ref=e213]:
+          - img [ref=e215]
+          - generic [ref=e217]:
+            - generic [ref=e218]: EXL Service
+            - generic [ref=e219]: Rate Extraction Agent
+        - heading "Extract insurance rates in minutes, not hours." [level=2] [ref=e220]:
+          - text: Extract insurance
+          - text: rates in minutes,
+          - text: not hours.
+        - paragraph [ref=e221]: AI-powered extraction from any PDF or Excel rate card — reviewed by you, exported to LifePRO format automatically.
+      - list [ref=e222]:
+        - listitem [ref=e223]:
+          - img [ref=e225]
+          - generic [ref=e227]:
+            - paragraph [ref=e228]: PDF & Excel ingestion
+            - paragraph [ref=e229]: Automatically parses rate card tables from any format
+        - listitem [ref=e230]:
+          - img [ref=e232]
+          - generic [ref=e234]:
+            - paragraph [ref=e235]: Human-in-loop review
+            - paragraph [ref=e236]: Confirm the extraction plan before committing data
+        - listitem [ref=e237]:
+          - img [ref=e239]
+          - generic [ref=e241]:
+            - paragraph [ref=e242]: LifePRO CSV export
+            - paragraph [ref=e243]: One-click download in the exact upload format required
+      - paragraph [ref=e244]: Powered by Claude on AWS Bedrock · EXL Service
+    - generic [ref=e246]:
+      - generic [ref=e247]:
+        - heading "Sign in" [level=1] [ref=e248]
+        - paragraph [ref=e249]: Welcome back — enter your credentials to continue.
+      - generic [ref=e250]:
+        - generic [ref=e260]: Email and password are required.
+        - generic [ref=e251]:
+          - generic [ref=e252]: Email address
+          - textbox "Email address" [active] [ref=e253]:
+            - /placeholder: you@example.com
+            - text: sm_gontis@exlservice.com
+        - generic [ref=e254]:
+          - generic [ref=e255]: Password
+          - textbox "Password" [ref=e256]:
+            - /placeholder: ••••••••
+        - button "Sign in" [ref=e257]
+      - paragraph [ref=e258]:
+        - text: No account?
+        - link "Create one" [ref=e259] [cursor=pointer]:
+          - /url: /signup

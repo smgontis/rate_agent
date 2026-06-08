@@ -1,0 +1,107 @@
+- generic:
+  - generic [ref=e119] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e120]:
+      - img [ref=e121]
+    - generic [ref=e125]:
+      - button "Open issues overlay" [ref=e126]:
+        - generic [ref=e127]:
+          - generic [ref=e128]: "0"
+          - generic [ref=e129]: "1"
+        - generic [ref=e130]: Issue
+      - button "Collapse issues badge" [ref=e131]:
+        - img [ref=e132]
+  - alert
+  - generic:
+    - complementary:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - generic: EXL Service
+          - generic: Rate Extraction
+      - generic:
+        - button:
+          - img
+          - text: New session
+      - navigation:
+        - link:
+          - /url: /session/2bccd702-b9eb-476d-b58c-a92f7185bf1a
+          - generic:
+            - paragraph: 2024 Annuitization Mortality with Improvement
+            - paragraph: Exported
+        - link:
+          - /url: /session/83372260-313b-4d53-b856-5feea19a39e0
+          - generic:
+            - paragraph: Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2
+            - paragraph: Jun 1
+        - link:
+          - /url: /session/f98a8105-f986-4e2e-ad18-d30c6ab98123
+          - generic:
+            - paragraph: Session Jun 2
+            - paragraph: Jun 2
+        - link:
+          - /url: /session/f3ec4ad0-355a-4a85-9a17-6cb2d5bd78fd
+          - generic:
+            - paragraph: HVWL_CV-Rates
+            - paragraph: Jun 2
+        - link:
+          - /url: /session/4c6014e6-8465-4c9c-9f83-fc62a4920580
+          - generic:
+            - paragraph: Session Jun 2
+            - paragraph: Jun 2
+        - link:
+          - /url: /session/83d1e86c-6ab1-4ec4-b76e-26b032e89a13
+          - generic:
+            - paragraph: Session Jun 2
+            - paragraph: Jun 2
+      - generic:
+        - link:
+          - /url: /dashboard
+          - img
+          - text: All sessions
+        - generic:
+          - generic: S
+          - generic: sm_gontis
+          - button:
+            - img
+    - generic:
+      - banner:
+        - generic:
+          - heading [level=1]: Session Jun 2
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Parse
+            - generic:
+              - generic:
+                - generic: Plan
+            - generic:
+              - generic:
+                - generic: Extract
+            - generic:
+              - generic:
+                - generic: Review
+            - generic:
+              - generic:
+                - generic: Export
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic [ref=e232]:
+                  - button [expanded] [ref=e234] [cursor=pointer]:
+                    - img
+                  - textbox [ref=e243]:
+                    - /placeholder: Ask about the extraction, or click + to upload a rate card…
+                  - generic [ref=e238]:
+                    - button [disabled]:
+                      - img
+                - generic: AI can make mistakes. Please verify important information.
+          - generic:
+            - textbox:
+              - /placeholder: Upload a rate card (PDF/Excel) to get started, or ask what I can do…
+            - button [disabled]: Send
+  - menu [active] [ref=e244]:
+    - menuitem "Add attachments" [ref=e245]

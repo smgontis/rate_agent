@@ -1,0 +1,99 @@
+- generic [active] [ref=e11]:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e10]
+  - generic [ref=e444]:
+    - complementary [ref=e445]:
+      - generic [ref=e446]:
+        - img [ref=e448]
+        - generic [ref=e450]:
+          - generic [ref=e451]: EXL Service
+          - generic [ref=e452]: Rate Extraction
+      - button "New session" [ref=e454]:
+        - img [ref=e455]
+        - text: New session
+      - navigation [ref=e457]:
+        - link "Session May 22 May 22" [ref=e458] [cursor=pointer]:
+          - /url: /session/33f62017-d96c-474d-a6a4-bb9301658909
+          - generic [ref=e460]:
+            - paragraph [ref=e461]: Session May 22
+            - paragraph [ref=e462]: May 22
+        - link "Session May 22 May 22" [ref=e463] [cursor=pointer]:
+          - /url: /session/89e9f435-b304-48b7-ac66-de348b79d406
+          - generic [ref=e465]:
+            - paragraph [ref=e466]: Session May 22
+            - paragraph [ref=e467]: May 22
+        - link "Session May 22 May 22" [ref=e468] [cursor=pointer]:
+          - /url: /session/550aa9a3-1d79-4812-9b3a-bc71fa1d5635
+          - generic [ref=e470]:
+            - paragraph [ref=e471]: Session May 22
+            - paragraph [ref=e472]: May 22
+        - link "Session May 22 May 22" [ref=e473] [cursor=pointer]:
+          - /url: /session/339fdbd4-db6a-48bd-bfad-8c39f79d7e46
+          - generic [ref=e475]:
+            - paragraph [ref=e476]: Session May 22
+            - paragraph [ref=e477]: May 22
+        - link "Session May 22 May 22" [ref=e478] [cursor=pointer]:
+          - /url: /session/01f77844-5c76-4743-bf08-b0fad624f1b5
+          - generic [ref=e480]:
+            - paragraph [ref=e481]: Session May 22
+            - paragraph [ref=e482]: May 22
+        - link "Session May 22 May 22" [ref=e483] [cursor=pointer]:
+          - /url: /session/90275ad7-5ecf-447f-be78-c7735addf442
+          - generic [ref=e485]:
+            - paragraph [ref=e486]: Session May 22
+            - paragraph [ref=e487]: May 22
+        - link "Session May 22 May 22" [ref=e488] [cursor=pointer]:
+          - /url: /session/1643ef31-0fab-4c92-a4b1-f2f8e5a8310c
+          - generic [ref=e490]:
+            - paragraph [ref=e491]: Session May 22
+            - paragraph [ref=e492]: May 22
+        - link "Session May 22 May 22" [ref=e493] [cursor=pointer]:
+          - /url: /session/9d6e491b-9796-447c-852c-c969e440b371
+          - generic [ref=e495]:
+            - paragraph [ref=e496]: Session May 22
+            - paragraph [ref=e497]: May 22
+        - link "Session May 22 May 22" [ref=e498] [cursor=pointer]:
+          - /url: /session/6959a50e-7ea8-4b8f-88b3-c5729a4b5a59
+          - generic [ref=e500]:
+            - paragraph [ref=e501]: Session May 22
+            - paragraph [ref=e502]: May 22
+        - link "Session May 22 May 22" [ref=e503] [cursor=pointer]:
+          - /url: /session/7f1d93a7-9a3a-48b1-b212-e31e9e7ce2bd
+          - generic [ref=e505]:
+            - paragraph [ref=e506]: Session May 22
+            - paragraph [ref=e507]: May 22
+        - link "Session May 22 May 22" [ref=e508] [cursor=pointer]:
+          - /url: /session/4fc7bdea-f41f-4607-bf92-d23e20159bad
+          - generic [ref=e510]:
+            - paragraph [ref=e511]: Session May 22
+            - paragraph [ref=e512]: May 22
+      - generic [ref=e513]:
+        - link "All sessions" [ref=e514] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e515]
+          - text: All sessions
+        - generic [ref=e517]:
+          - generic [ref=e518]: S
+          - generic [ref=e519]: sm_gontis
+          - button "Sign out" [ref=e520]:
+            - img [ref=e521]
+    - generic [ref=e523]:
+      - banner [ref=e524]:
+        - heading "Session May 22" [level=1] [ref=e527]
+        - generic [ref=e529]:
+          - generic [ref=e533]: Parse
+          - generic [ref=e538]: Plan
+          - generic [ref=e543]: Extract
+          - generic [ref=e548]: Review
+          - generic [ref=e553]: Export
+      - generic [ref=e557]:
+        - generic:
+          - generic [ref=e565]:
+            - button [ref=e567] [cursor=pointer]:
+              - img
+            - textbox "Ask about the extraction, or click + to upload a rate card…" [ref=e569]
+            - generic [ref=e571]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.

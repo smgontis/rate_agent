@@ -1,0 +1,113 @@
+
+========================================================================
+  REAL-DATA PIPELINE TRACE  20260604_142606
+========================================================================
+[14:26:06.581]  CONFIG  bucket=gen-ai-dev-team
+[14:26:06.581]  CONFIG  lambda_mcp_url=https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/
+[14:26:06.582]  CONFIG  bedrock_model=us.anthropic.claude-sonnet-4-6
+[14:26:06.582]  CONFIG  region=us-east-1
+[14:26:06.582]  CONFIG  excel_file=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\Test data\2024 Annuitization Mortality with Improvement.xlsx
+[14:26:06.595]  CONFIG  trace_log=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_real_20260604_142606.log
+[14:26:06.605]  UPLOAD  2024 Annuitization Mortality with Improvement.xlsx  1,121,509 bytes  -> s3://gen-ai-dev-team/e2e-real-test/2024 Annuitization Mortality with Improvement.xlsx
+[14:26:10.913]  UPLOAD  Done.
+
+========================================================================
+  PIPELINE STREAM START  (real Bedrock + real MCP)
+========================================================================
+19:56:11.012  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=0 phase=idle
+19:56:11.012  INFO      src.agent.nodes.chat                                chat_node → ingest_node (first upload, 1 files)
+
+------------------------------------------------------------------------
+[14:26:11.015]  NODE  chat_node                                   phase=?  (+0.0s)
+------------------------------------------------------------------------
+[14:26:11.015]  STATE  messages=[1 msg(s)]
+19:56:11.015  INFO      src.agent.nodes.ingest                              ingest_node entered
+[14:26:11.016]  emit_state  phase=parsing
+[14:26:11.017]  emit_state  phase=parsing
+19:56:12.008  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:56:12.011  INFO      mcp.client.streamable_http                          Negotiated protocol version: 2025-06-18
+19:56:13.002  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 202 Accepted"
+19:56:13.934  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:56:14.838  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:56:14.839  INFO      mcp.client.streamable_http                          Negotiated protocol version: 2025-06-18
+19:56:15.756  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 202 Accepted"
+19:56:16.945  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:56:18.038  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:56:20.600  INFO      src.agent.nodes.ingest                              Uploaded Excel cache to S3: real-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+[14:26:20.604]  emit_state  phase=parsing
+[14:26:20.605]  emit_state  phase=parsing
+[14:26:20.605]  emit_message  Parsed **2024 Annuitization Mortality with Improvement.xlsx** — 9 sheets found: "Input", "Qx Table", "Annuity_Due @1%", "Annuity", "PV@1%", "NPV@1", "Cumulative_Mort_Imp_Scale", "Base_Mortality_Rate",
+[14:26:20.606]  emit_state  phase=plan_ready
+[14:26:20.606]  emit_message  Documents are ready. What would you like to extract? For example: *'Get COI rates from Table 1'* or *'Extract all mortality rates'*.
+
+------------------------------------------------------------------------
+[14:26:20.609]  NODE  ingest_node                                 phase=plan_ready  (+9.6s)
+------------------------------------------------------------------------
+[14:26:20.609]  STATE  phase=plan_ready
+[14:26:20.609]  STATE  document  id=excel:2024 Annuitization Mortality with Improvement.xlsx  type=excel  sheets=['Input', 'Qx Table', 'Annuity_Due @1%', 'Annuity', 'PV@1%', 'NPV@1', 'Cumulative_Mort_Imp_Scale', 'Base_Mortality_Rate', 'Mortality_Improvement_Scale']
+[14:26:20.609]  STATE  agent_steps=[{'label': 'Parsing document', 'detail': '2024 Annuitization Mortality with Improvement.xlsx', 'status': 'done'}]
+[14:26:20.609]  STATE  render_summary_card={'doc_name': '2024 Annuitization Mortality with Improvement.xlsx', 'page_count': 0, 'table_count': 9, 'sheet_names': ['Input', 'Qx Table', 'Annuity_Due @1%', 'A
+19:56:20.610  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+19:56:20.611  INFO      src.agent.nodes.chat                                chat_node → END (last message is not HumanMessage — reconnect replay)
+
+------------------------------------------------------------------------
+[14:26:20.614]  NODE  chat_node                                   phase=plan_ready  (+9.6s)
+------------------------------------------------------------------------
+19:56:21.690  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=0 phase=idle
+19:56:21.691  INFO      src.agent.nodes.chat                                chat_node → ingest_node (first upload, 1 files)
+19:56:21.695  INFO      src.agent.nodes.ingest                              ingest_node entered
+19:56:21.700  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+19:56:21.701  INFO      src.agent.nodes.chat                                chat_node → END (last message is not HumanMessage — reconnect replay)
+19:56:21.748  INFO      src.agent.nodes.export                              approval_hitl_node entered
+19:56:21.762  INFO      src.agent.nodes.export                              approval_hitl_node entered
+19:56:21.776  INFO      src.agent.nodes.export                              approval_hitl_node entered
+19:56:21.789  INFO      src.agent.nodes.export                              approval_hitl_node entered
+19:56:21.791  ERROR     src.agent.nodes.export                              approval_hitl_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\export.py", line 93, in approval_hitl_node
+    answer, _msgs = copilotkit_interrupt(
+                    ~~~~~~~~~~~~~~~~~~~~^
+        action="approveAndExport",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args={"flagged_count": flagged_count, "total_rows": total_rows},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: unexpected
+19:56:21.950  WARNING   src.parser.pdf_parser                               parse_raw: expected 'kids' to be a list, got str — returning empty result
+19:56:22.153  ERROR     src.agent.reviewers.drift_detector                  Drift detection failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 36, in run_drift_detection
+    await _detect_rising_corrections()
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 48, in _detect_rising_corrections
+    rows = await execute_query(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<35 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 2321, in _execute_mock_call
+    raise effect
+RuntimeError: db unavailable
+19:56:22.175  INFO      src.agent.reviewers.memory_reviewer                 Memory reviewer: CONTEXT.md updated (237 chars)
+19:56:22.191  INFO      src.agent.reviewers.memory_reviewer                 Memory reviewer: CONTEXT.md updated (237 chars)
+19:56:22.203  INFO      src.agent.reviewers.synthesis                       Synthesis: no correction clusters above threshold
+19:56:22.216  ERROR     src.agent.reviewers.synthesis                       Synthesis check failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 35, in run_synthesis_check
+    clusters = await _find_correction_clusters()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 100, in _find_correction_clusters
+    "format_name": row["format_name"],
+                   ~~~^^^^^^^^^^^^^^^
+KeyError: 'format_name'
+19:56:22.232  INFO      src.agent.reviewers.skill_reviewer                  Skill reviewer: session was clean (no corrections), skipping
+19:56:22.257  INFO      src.agent.reviewers.skill_reviewer                  Skill reviewer finished: No skill updates needed.
+19:56:22.271  INFO      src.agent.reviewers.post_session                    Firing background reviewers for thread=test-thread format=unknown corrections=0

@@ -1,0 +1,136 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "hvwl-reload-test May 13" [ref=e16] [cursor=pointer]:
+          - /url: /session/ba97d6ed-a41c-4406-9022-b09a0baa1641
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: hvwl-reload-test
+            - paragraph [ref=e20]: May 13
+        - link "test1 May 13" [ref=e21] [cursor=pointer]:
+          - /url: /session/d24708a6-eaa5-4795-8dc2-4417a02d3f1a
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: test1
+            - paragraph [ref=e25]: May 13
+        - link "rate_test1 May 13" [ref=e26] [cursor=pointer]:
+          - /url: /session/99af4a69-fb34-46ad-af1e-644f5d32b58b
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: rate_test1
+            - paragraph [ref=e30]: May 13
+        - link "rert2 May 13" [ref=e31] [cursor=pointer]:
+          - /url: /session/cb416085-a16f-4450-bb92-2d1d7a0da2f0
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: rert2
+            - paragraph [ref=e35]: May 13
+        - link "debug-test-1354 May 13" [ref=e36] [cursor=pointer]:
+          - /url: /session/fdeda39b-2f50-4bc6-b3df-7f8674b0131a
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: debug-test-1354
+            - paragraph [ref=e40]: May 13
+        - link "rate_test1 May 13" [ref=e41] [cursor=pointer]:
+          - /url: /session/8d405828-8d7e-4c6d-98d5-0a04e2dddb54
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: rate_test1
+            - paragraph [ref=e45]: May 13
+        - link "excel-test-1435 May 13" [ref=e46] [cursor=pointer]:
+          - /url: /session/cc714391-1957-4400-adf8-c15fad8ba3dc
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: excel-test-1435
+            - paragraph [ref=e50]: May 13
+        - link "xlsx-fix-test May 13" [ref=e51] [cursor=pointer]:
+          - /url: /session/7fe9abff-239f-4621-992e-ec1f41657255
+          - generic [ref=e53]:
+            - paragraph [ref=e54]: xlsx-fix-test
+            - paragraph [ref=e55]: May 13
+        - link "xlsx-test2 May 13" [ref=e56] [cursor=pointer]:
+          - /url: /session/54dc8adb-3fdb-4574-aea4-0286415df922
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: xlsx-test2
+            - paragraph [ref=e60]: May 13
+        - link "hvwl-test-summary May 13" [ref=e61] [cursor=pointer]:
+          - /url: /session/317d0d78-cf57-4a2d-8f02-5a4e4621d97a
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: hvwl-test-summary
+            - paragraph [ref=e65]: May 13
+      - generic [ref=e66]:
+        - link "All sessions" [ref=e67] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e68]
+          - text: All sessions
+        - generic [ref=e70]:
+          - generic [ref=e71]: S
+          - generic [ref=e72]: sm_gontis
+          - button "Sign out" [ref=e73]:
+            - img [ref=e74]
+    - generic [ref=e76]:
+      - banner [ref=e77]:
+        - generic [ref=e78]:
+          - heading "hvwl-reload-test" [level=1] [ref=e80]
+          - generic [ref=e81]: · HVWL_CV-Rates.xlsx
+        - generic [ref=e83]:
+          - generic [ref=e87]: Parse
+          - generic [ref=e92]: Plan
+          - generic [ref=e97]: Extract
+          - generic [ref=e102]: Review
+          - generic [ref=e107]: Export
+      - generic [ref=e111]:
+        - generic:
+          - generic [ref=e119]:
+            - button [ref=e121] [cursor=pointer]:
+              - img
+            - textbox "Type a message..." [ref=e123]
+            - generic [ref=e125]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.
+    - generic [ref=e127]:
+      - generic [ref=e128]:
+        - generic [ref=e129]:
+          - heading "New extraction session" [level=2] [ref=e130]
+          - button [ref=e131]:
+            - img [ref=e132]
+        - generic [ref=e134]:
+          - generic [ref=e136]:
+            - generic [ref=e137]: "1"
+            - generic [ref=e138]: Configure
+          - generic [ref=e141]:
+            - generic [ref=e142]: "2"
+            - generic [ref=e143]: Upload
+          - generic [ref=e146]:
+            - generic [ref=e147]: "3"
+            - generic [ref=e148]: Processing
+      - generic [ref=e149]:
+        - generic [ref=e150]:
+          - generic [ref=e151]: Session name
+          - textbox "Session name" [active] [ref=e152]:
+            - /placeholder: e.g. PathPRO Q2 2025 Rates
+        - generic [ref=e153]:
+          - generic [ref=e154]: Agent type
+          - generic [ref=e155] [cursor=pointer]:
+            - radio "Rate Extraction Agent Extracts rate tables from PDF and Excel documents into LifePRO format" [checked] [ref=e156]
+            - generic [ref=e157]:
+              - paragraph [ref=e158]: Rate Extraction Agent
+              - paragraph [ref=e159]: Extracts rate tables from PDF and Excel documents into LifePRO format
+        - generic [ref=e160]:
+          - button "Cancel" [ref=e161]
+          - button "Continue →" [ref=e162]
+  - generic [ref=e167] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e168]:
+      - img [ref=e169]
+    - generic [ref=e172]:
+      - button "Open issues overlay" [ref=e173]:
+        - generic [ref=e174]:
+          - generic [ref=e175]: "0"
+          - generic [ref=e176]: "1"
+        - generic [ref=e177]: Issue
+      - button "Collapse issues badge" [ref=e178]:
+        - img [ref=e179]
+  - alert [ref=e181]

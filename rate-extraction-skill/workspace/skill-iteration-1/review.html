@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "rate-extraction", "runs": [{"id": "eval-cfo-a100-extraction-with_skill", "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?", "eval_id": 1, "outputs": [{"name": "response.md", "type": "text", "content": "# CFO A100 Rate Extraction: Explanation and Script\n\n## Format Identification\n\nYour file has columns **PLAN, AGE, MALE, FEMALE** -- this is a **CFO A100** format, the simplest of the CFO rate file family. In this layout, rates are given directly per plan, age, and gender, with no discount calculations required.\n\n### Raw Layout Example\n\n```\nPLAN  | AGE | MALE    | FEMALE\nA100  | 40  | 0.0010  | 0.0009\nA100  | 41  | 0.0011  | 0.0010\n```\n\n## Target Output Format\n\nThe standard output schema for all CFO formats is:\n\n```\nRate ID | Rate Type | Gender | Band | UW Class | Age | Rate\n```\n\n## Transformation Rules\n\nHere are the specific rules for converting CFO A100 data into the standard format:\n\n1. **Unpivot (melt) the gender columns.** The raw file has `MALE` and `FEMALE` as separate columns. Each row in the source becomes two rows in the output -- one for Male and one for Female.\n\n2. **Set Gender** to `\"Male\"` or `\"Female\"` based on which column the rate came from.\n\n3. **Set Rate ID** to the value in the `PLAN` column (e.g., `\"A100\"`).\n\n4. **Set Rate Type** to `\"issue_age\"` for all rows. This is a constant for all CFO formats.\n\n5. **Set Band** to `0` for all rows. A100 does not use premium bands.\n\n6. **Set UW Class** to `\"S\"` (Standard) for all rows. A100 provides a single rate per gender/age with no discount tiers, so all rates are treated as Standard.\n\n7. **Drop rows** where the Rate is less than or equal to 0 or is null/missing.\n\n8. **Round Rate** to 4 decimal places.\n\n### Column Mapping Summary\n\n| Output Column | Source / Rule |\n|---------------|---------------|\n| `Rate ID` | Value from `PLAN` column |\n| `Rate Type` | Always `\"issue_age\"` |\n| `Gender` | `\"Male\"` from MALE column, `\"Female\"` from FEMALE column |\n| `Band` | Always `0` |\n| `UW Class` | Always `\"S\"` |\n| `Age` | Value from `AGE` column |\n| `Rate` | Value from `MALE` or `FEMALE` column, rounded to 4 decimals |\n\n## Python Script\n\n```python\nimport pandas as pd\nimport sys\nimport os\n\ndef extract_cfo_a100(input_file, output_file=None):\n    \"\"\"\n    Convert a CFO A100 rate file (PLAN, AGE, MALE, FEMALE)\n    into the standard format (Rate ID, Rate Type, Gender, Band, UW Class, Age, Rate).\n\n    Parameters\n    ----------\n    input_file : str\n        Path to the input .xlsx file with columns PLAN, AGE, MALE, FEMALE.\n    output_file : str, optional\n        Path to save the output CSV. If not provided, saves alongside the input\n        file with '_standardized.csv' suffix.\n\n    Returns\n    -------\n    pd.DataFrame\n        The standardized rate table.\n    \"\"\"\n\n    # -------------------------------------------------------------------------\n    # 1. Read the Excel file\n    # -------------------------------------------------------------------------\n    df = pd.read_excel(input_file)\n\n    # Normalize column names to uppercase for case-insensitive matching\n    df.columns = df.columns.str.strip().str.upper()\n\n    # Validate that the required columns exist\n    required_cols = {\"PLAN\", \"AGE\", \"MALE\", \"FEMALE\"}\n    if not required_cols.issubset(set(df.columns)):\n        missing = required_cols - set(df.columns)\n        raise ValueError(\n            f\"Input file is missing required columns: {missing}. \"\n            f\"Found columns: {list(df.columns)}\"\n        )\n\n    # -------------------------------------------------------------------------\n    # 2. Clean rate values\n    # -------------------------------------------------------------------------\n    # Convert MALE and FEMALE columns to numeric, coercing errors to NaN\n    for col in [\"MALE\", \"FEMALE\"]:\n        # Handle string values: strip %, commas, whitespace\n        if df[col].dtype == object:\n            df[col] = (\n                df[col]\n                .astype(str)\n                .str.strip()\n                .str.replace(\"%\", \"\", regex=False)\n                .str.replace(\",\", \"\", regex=False)\n                .replace({\"N/A\": None, \"nan\": None, \"\": None})\n            )\n        df[col] = pd.to_numeric(df[col], errors=\"coerce\")\n\n    # Ensure AGE is numeric\n    df[\"AGE\"] = pd.to_numeric(df[\"AGE\"], errors=\"coerce\")\n\n    # Drop rows where AGE is missing\n    df = df.dropna(subset=[\"AGE\"])\n\n    # -------------------------------------------------------------------------\n    # 3. Unpivot (melt) MALE and FEMALE into rows\n    # -------------------------------------------------------------------------\n    melted = df.melt(\n        id_vars=[\"PLAN\", \"AGE\"],\n        value_vars=[\"MALE\", \"FEMALE\"],\n        var_name=\"Gender_Raw\",\n        value_name=\"Rate\",\n    )\n\n    # -------------------------------------------------------------------------\n    # 4. Map gender values\n    # -------------------------------------------------------------------------\n    melted[\"Gender\"] = melted[\"Gender_Raw\"].map({\"MALE\": \"Male\", \"FEMALE\": \"Female\"})\n\n    # -------------------------------------------------------------------------\n    # 5. Assign fixed columns\n    # -------------------------------------------------------------------------\n    melted[\"Rate ID\"] = melted[\"PLAN\"].astype(str)\n    melted[\"Rate Type\"] = \"issue_age\"\n    melted[\"Band\"] = 0\n    melted[\"UW Class\"] = \"S\"\n    melted[\"Age\"] = melted[\"AGE\"].astype(int)\n\n    # -------------------------------------------------------------------------\n    # 6. Round rates to 4 decimal places\n    # -------------------------------------------------------------------------\n    melted[\"Rate\"] = melted[\"Rate\"].round(4)\n\n    # -------------------------------------------------------------------------\n    # 7. Drop rows where Rate <= 0 or Rate is null\n    # -------------------------------------------------------------------------\n    melted = melted.dropna(subset=[\"Rate\"])\n    melted = melted[melted[\"Rate\"] > 0]\n\n    # -------------------------------------------------------------------------\n    # 8. Select and order the output columns\n    # -------------------------------------------------------------------------\n    output = melted[[\"Rate ID\", \"Rate Type\", \"Gender\", \"Band\", \"UW Class\", \"Age\", \"Rate\"]].copy()\n    output = output.sort_values(by=[\"Rate ID\", \"Gender\", \"Age\"]).reset_index(drop=True)\n\n    # -------------------------------------------------------------------------\n    # 9. Save the output\n    # -------------------------------------------------------------------------\n    if output_file is None:\n        base, _ = os.path.splitext(input_file)\n        output_file = base + \"_standardized.csv\"\n\n    output.to_csv(output_file, index=False)\n    print(f\"Standardized output saved to: {output_file}\")\n    print(f\"Total rows: {len(output)}\")\n    print(f\"\\nFirst 10 rows:\")\n    print(output.head(10).to_string(index=False))\n\n    return output\n\n\n# -------------------------------------------------------------------------\n# Run from command line\n# -------------------------------------------------------------------------\nif __name__ == \"__main__\":\n    if len(sys.argv) < 2:\n        print(\"Usage: python cfo_a100_extraction.py <input_file.xlsx> [output_file.csv]\")\n        sys.exit(1)\n\n    input_path = sys.argv[1]\n    output_path = sys.argv[2] if len(sys.argv) > 2 else None\n\n    extract_cfo_a100(input_path, output_path)\n```\n\n## How to Use\n\n1. **Install dependencies** (if not already installed):\n   ```bash\n   pip install pandas openpyxl\n   ```\n\n2. **Run the script from the command line:**\n   ```bash\n   python cfo_a100_extraction.py your_rates_file.xlsx\n   ```\n   This produces `your_rates_file_standardized.csv` in the same directory.\n\n3. **Or specify a custom output path:**\n   ```bash\n   python cfo_a100_extraction.py your_rates_file.xlsx output_rates.csv\n   ```\n\n4. **Or use it as a library in your own code:**\n   ```python\n   from cfo_a100_extraction import extract_cfo_a100\n\n   df = extract_cfo_a100(\"your_rates_file.xlsx\", \"output.csv\")\n   ```\n\n## Example Walkthrough\n\nGiven this input:\n\n| PLAN | AGE | MALE   | FEMALE |\n|------|-----|--------|--------|\n| A100 | 40  | 0.0010 | 0.0009 |\n| A100 | 41  | 0.0011 | 0.0010 |\n| A100 | 42  | 0.0013 | 0.0011 |\n\nThe script produces:\n\n| Rate ID | Rate Type | Gender | Band | UW Class | Age | Rate   |\n|---------|-----------|--------|------|----------|-----|--------|\n| A100    | issue_age | Female | 0    | S        | 40  | 0.0009 |\n| A100    | issue_age | Female | 0    | S        | 41  | 0.0010 |\n| A100    | issue_age | Female | 0    | S        | 42  | 0.0011 |\n| A100    | issue_age | Male   | 0    | S        | 40  | 0.0010 |\n| A100    | issue_age | Male   | 0    | S        | 41  | 0.0011 |\n| A100    | issue_age | Male   | 0    | S        | 42  | 0.0013 |\n\nNotice that:\n- Each input row becomes **two** output rows (one Male, one Female).\n- The output is sorted by Rate ID, then Gender, then Age.\n- Band is always `0` and UW Class is always `\"S\"` for A100.\n- Rate Type is always `\"issue_age\"`.\n- The Rate ID comes directly from the PLAN column value.\n\n## Validation Checklist\n\nAfter running the script, verify:\n- [ ] Row count = 2 x (number of input rows with valid rates). Some rows may be excluded if both MALE and FEMALE values are missing or zero.\n- [ ] All rates are > 0 and rounded to 4 decimal places.\n- [ ] Ages are reasonable for insurance (typically 0-120).\n- [ ] Rate ID matches the plan codes from your source file.\n- [ ] No duplicate rows exist for the same (Rate ID, Gender, Age) combination.\n"}], "grading": {"expectations": [{"text": "Explains melt/unpivot of Male+Female columns", "passed": true, "evidence": "Response explains 'Unpivot (melt) the gender columns' and uses pd.melt with value_vars=['MALE', 'FEMALE']"}, {"text": "Lists all 7 standard output columns", "passed": true, "evidence": "Output columns listed: Rate ID, Rate Type, Gender, Band, UW Class, Age, Rate"}, {"text": "Rate Type set to issue_age", "passed": true, "evidence": "melted['Rate Type'] = 'issue_age'"}, {"text": "Band=0 and UW Class=S", "passed": true, "evidence": "melted['Band'] = 0 and melted['UW Class'] = 'S'"}, {"text": "Rounds rates to 4 decimal places", "passed": true, "evidence": "melted['Rate'] = melted['Rate'].round(4)"}, {"text": "Drops zero/negative rates", "passed": true, "evidence": "melted = melted[melted['Rate'] > 0]"}]}}, {"id": "eval-cfo-a100-extraction-without_skill", "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?", "eval_id": 1, "outputs": [{"name": "response.md", "type": "text", "content": "# CFO A100 Rate Extraction: Rules and Script\n\n## Overview\n\nThe A100 format is one of the simpler CFO rate file layouts. The source file is an Excel workbook (`.xlsx`) with four columns:\n\n| PLAN | AGE | MALE | FEMALE |\n|------|-----|------|--------|\n| 123  | 18  | 16.82 | 16.31 |\n| 123  | 19  | 17.216 | 16.676 |\n| 456  | 18  | 18.45 | 17.92 |\n\nThe goal is to transform (unpivot) this into the standard **Rate Load File** format with seven columns:\n\n| Rate ID | Rate Type | Gender | Band | UW Class | Age | Rate |\n|---------|-----------|--------|------|----------|-----|------|\n\n---\n\n## Transformation Rules\n\n### 1. Unpivot Male/Female into separate rows\nEach source row produces **two** output rows -- one for MALE and one for FEMALE. The rate value from the MALE column goes into one row, and the rate value from the FEMALE column goes into another.\n\n### 2. Column Mapping\n\n| Output Column | Rule |\n|---------------|------|\n| **Rate ID** | Set to the `PLAN` value (as a string, stripped of whitespace). This is the plan code identifier. |\n| **Rate Type** | Always set to `\"issue_age\"`. A100 rates are issue-age-based rates (the rate is determined by the insured's age at policy issue). |\n| **Gender** | Set to `\"M\"` for the Male rate row and `\"F\"` for the Female rate row. Derived from the first character of the melted column name, uppercased. |\n| **Band** | Always set to `0`. A100 files do not have banding -- there is a single band for all rates. |\n| **UW Class** | Always set to `\"S\"` (Standard). A100 files do not carry underwriting class discounts (unlike B100 and C100 which have S/N/P/T classes based on smoking and preferred status). |\n| **Age** | Copied directly from the `AGE` column, cast to integer. |\n| **Rate** | The numeric rate value from either the `MALE` or `FEMALE` column, rounded to 4 decimal places. |\n\n### 3. Data Cleaning Rules\n- **Drop rows where Rate <= 0**: Any row where the rate is zero or negative is excluded.\n- **Drop rows with missing values**: Rows missing Plan, Age, or Rate are dropped.\n- **Numeric coercion**: The MALE and FEMALE columns are coerced to numeric; non-numeric values become NaN and are dropped.\n- **Column name normalization**: Column names are stripped of whitespace to handle minor formatting inconsistencies.\n- **Rate rounding**: All rates are rounded to 4 decimal places.\n\n### 4. Why A100 is Simpler than Other CFO Formats\n\n- **B100** files have discount columns (Disc_S, Disc_N, Disc_P, Disc_T) that must be subtracted from base rates to compute four UW classes (Standard, Non-smoker, Preferred, and Tobacco/Preferred Non-smoker).\n- **C100** files have gender-specific base rates plus `PFD-DISC-1` and `NS-DISC-1` discount columns, requiring cross-computation of four UW classes.\n- **A100** files have no discount columns -- the MALE and FEMALE values are the final rates, always assigned UW Class = \"S\" and Band = 0.\n\n---\n\n## Example\n\n**Input:**\n\n| Plan | Age | Male   | Female |\n|------|-----|--------|--------|\n| 123  | 18  | 16.82  | 16.31  |\n| 123  | 19  | 17.216 | 16.676 |\n\n**Output:**\n\n| Rate ID | Rate Type | Gender | Band | UW Class | Age | Rate    |\n|---------|-----------|--------|------|----------|-----|---------|\n| 123     | issue_age | M      | 0    | S        | 18  | 16.82   |\n| 123     | issue_age | M      | 0    | S        | 19  | 17.216  |\n| 123     | issue_age | F      | 0    | S        | 18  | 16.31   |\n| 123     | issue_age | F      | 0    | S        | 19  | 16.676  |\n\n---\n\n## Python Script\n\n```python\n\"\"\"\nCFO A100 Rate Extraction Script\n================================\nConverts an A100-format Excel file (columns: PLAN, AGE, MALE, FEMALE)\ninto the standard Rate Load File format:\n    Rate ID | Rate Type | Gender | Band | UW Class | Age | Rate\n\nUsage:\n    python cfo_a100_extract.py input_file.xlsx output_file.csv\n\nRequirements:\n    pip install pandas openpyxl\n\"\"\"\n\nimport pandas as pd\nimport sys\nimport os\n\n\ndef process_cfo_a100(input_path: str, output_path: str = None) -> pd.DataFrame:\n    \"\"\"\n    Process a CFO A100 Excel file and convert to the standard rate format.\n\n    Parameters\n    ----------\n    input_path : str\n        Path to the input .xlsx file with columns: Plan, Age, Male, Female\n    output_path : str, optional\n        Path for the output CSV file. If None, derived from input filename.\n\n    Returns\n    -------\n    pd.DataFrame\n        The transformed DataFrame in standard rate format.\n    \"\"\"\n\n    # ------------------------------------------------------------------\n    # Step 1: Read the Excel file\n    # ------------------------------------------------------------------\n    df = pd.read_excel(input_path)\n\n    # Normalize column names (strip whitespace, title-case for consistency)\n    df.columns = df.columns.astype(str).str.strip()\n\n    # Attempt to map columns case-insensitively\n    col_map = {}\n    for col in df.columns:\n        upper = col.upper()\n        if upper == 'PLAN':\n            col_map[col] = 'Plan'\n        elif upper == 'AGE':\n            col_map[col] = 'Age'\n        elif upper == 'MALE':\n            col_map[col] = 'Male'\n        elif upper == 'FEMALE':\n            col_map[col] = 'Female'\n    df.rename(columns=col_map, inplace=True)\n\n    # Validate required columns\n    required = {'Plan', 'Age', 'Male', 'Female'}\n    missing = required - set(df.columns)\n    if missing:\n        raise ValueError(f\"Missing required columns: {missing}. Found: {list(df.columns)}\")\n\n    # ------------------------------------------------------------------\n    # Step 2: Unpivot (melt) Male and Female into separate rows\n    # ------------------------------------------------------------------\n    melted_df = df.melt(\n        id_vars=['Plan', 'Age'],\n        value_vars=['Male', 'Female'],\n        var_name='Gender',\n        value_name='Rate'\n    )\n\n    # ------------------------------------------------------------------\n    # Step 3: Clean and coerce data types\n    # ------------------------------------------------------------------\n    melted_df['Rate'] = pd.to_numeric(melted_df['Rate'], errors='coerce')\n\n    # Drop rows with missing or non-positive rates\n    melted_df = melted_df.dropna(subset=['Plan', 'Age', 'Rate'])\n    melted_df = melted_df[melted_df['Rate'] > 0]\n\n    # ------------------------------------------------------------------\n    # Step 4: Build the standard output columns\n    # ------------------------------------------------------------------\n    # Rate ID = Plan code as string\n    melted_df['Rate ID'] = melted_df['Plan'].astype(str).str.strip()\n\n    # Rate Type is always \"issue_age\" for A100\n    melted_df['Rate Type'] = 'issue_age'\n\n    # Gender: take first character and uppercase -> \"M\" or \"F\"\n    melted_df['Gender'] = melted_df['Gender'].str[0].str.upper()\n\n    # Band: always 0 (A100 has no banding)\n    melted_df['Band'] = 0\n\n    # UW Class: always \"S\" (Standard; A100 has no discount-based classes)\n    melted_df['UW Class'] = 'S'\n\n    # Age: integer\n    melted_df['Age'] = melted_df['Age'].astype(int)\n\n    # Rate: rounded to 4 decimal places\n    melted_df['Rate'] = melted_df['Rate'].round(4)\n\n    # ------------------------------------------------------------------\n    # Step 5: Select and order the output columns\n    # ------------------------------------------------------------------\n    output_columns = ['Rate ID', 'Rate Type', 'Gender', 'Band', 'UW Class', 'Age', 'Rate']\n    result_df = melted_df[output_columns].copy()\n\n    # Sort for consistent output\n    result_df = result_df.sort_values(\n        by=['Rate ID', 'Gender', 'Age']\n    ).reset_index(drop=True)\n\n    # ------------------------------------------------------------------\n    # Step 6: Write to CSV\n    # ------------------------------------------------------------------\n    if output_path is None:\n        base = os.path.splitext(input_path)[0]\n        output_path = f\"{base}_rate_load.csv\"\n\n    result_df.to_csv(output_path, index=False)\n\n    print(f\"Input records:  {len(df)}\")\n    print(f\"Output records: {len(result_df)}\")\n    print(f\"Output saved to: {output_path}\")\n\n    return result_df\n\n\n# ------------------------------------------------------------------\n# CLI entry point\n# ------------------------------------------------------------------\nif __name__ == '__main__':\n    if len(sys.argv) < 2:\n        print(\"Usage: python cfo_a100_extract.py <input.xlsx> [output.csv]\")\n        sys.exit(1)\n\n    input_file = sys.argv[1]\n    output_file = sys.argv[2] if len(sys.argv) > 2 else None\n\n    result = process_cfo_a100(input_file, output_file)\n    print(\"\\nFirst 10 rows of output:\")\n    print(result.head(10).to_string(index=False))\n```\n\n---\n\n## How to Run\n\n```bash\n# Install dependencies (if not already installed)\npip install pandas openpyxl\n\n# Run the script\npython cfo_a100_extract.py path/to/your/A100_rates.xlsx\n\n# Optionally specify output path\npython cfo_a100_extract.py path/to/your/A100_rates.xlsx path/to/output.csv\n```\n\nThe script will:\n1. Read the XLSX file\n2. Validate that PLAN, AGE, MALE, and FEMALE columns exist\n3. Unpivot the male/female rates into separate rows\n4. Apply the standard column mappings (Rate ID, Rate Type, Gender, Band, UW Class, Age, Rate)\n5. Clean the data (drop nulls, drop zero/negative rates, round to 4 decimals)\n6. Write the result to a CSV file\n\n---\n\n## Summary of Key A100 Rules\n\n| Property        | A100 Value       | Notes                                       |\n|-----------------|------------------|---------------------------------------------|\n| Rate Type       | `issue_age`      | All A100 rates are issue-age based          |\n| Band            | `0`              | No banding in A100                          |\n| UW Class        | `S` (Standard)   | No smoking/preferred discounts in A100      |\n| Gender values   | `M` / `F`        | Derived from Male/Female column names       |\n| Rate ID         | Plan code        | Directly from the PLAN column               |\n| Rate precision  | 4 decimal places | Rates are rounded to 4 decimals             |\n| Zero-rate rows  | Excluded         | Only rows with Rate > 0 are kept            |\n"}], "grading": {"expectations": [{"text": "Explains melt/unpivot of Male+Female columns", "passed": true, "evidence": "Describes melting Male/Female using pd.melt with value_vars=['Male', 'Female']"}, {"text": "Lists all 7 standard output columns", "passed": true, "evidence": "Output columns listed in table and code: Rate ID, Rate Type, Gender, Band, UW Class, Age, Rate"}, {"text": "Rate Type set to issue_age", "passed": true, "evidence": "melted_df['Rate Type'] = 'issue_age'"}, {"text": "Band=0 and UW Class=S", "passed": true, "evidence": "melted_df['Band'] = 0, melted_df['UW Class'] = 'S'"}, {"text": "Rounds rates to 4 decimal places", "passed": true, "evidence": "melted_df['Rate'] = melted_df['Rate'].round(4)"}, {"text": "Drops zero/negative rates", "passed": true, "evidence": "melted_df = melted_df[melted_df['Rate'] > 0]"}]}}, {"id": "eval-hvwl-cv-extraction-with_skill", "prompt": "hey i got this csv and it has CLASS-BASE-SUB in the first column, some product codes like 2-14-1, and then DURATIONS headers with ranges like '1 - 10' and '11 X 20'. how do i extract the individual rates from this? each section seems to be a different issue age", "eval_id": 2, "outputs": [{"name": "response.md", "type": "text", "content": "# Extracting Individual Rates from an HVWL CV Codes File\n\n## What You Have\n\nYour file is an **HVWL CV Codes** (High Value Whole Life Cash Value) rate file. Here is how the layout works:\n\n- **`CLASS-BASE-SUB`** in the first column marks the start of each section.\n- The row immediately below it contains the **product code** (like `2-14-1`) in column 0 and the **issue age** in column 1.\n- A **`DURATIONS`** row follows, whose columns are duration range headers like `1 - 10`, `11 X 20`, `21 - 30`, etc.\n- Below the DURATIONS row are up to 10 **data rows**, each holding the actual rates for those duration ranges.\n- Each section may also have **NFO DUR** and **NFO AMT** columns (columns 11 and 12) on the first data row.\n\nThe trick is that each rate cell doesn't correspond to a single duration -- the column tells you the *starting* duration of a range, and the row's position within the data block tells you the offset. So:\n\n```\nduration = range_start + (row_number_within_block - 1)\nattained_age = issue_age + duration\n```\n\nFor example, if the column header is `11 X 20` (starting duration = 11) and you are on the 3rd data row in the block, the duration is `11 + 2 = 13`.\n\n## How to Extract the Rates\n\nThe approach:\n\n1. Scan the first column to find every row where the value is `CLASS-BASE-SUB` -- each one marks a new section.\n2. For each section, read the product code and issue age from the next row.\n3. Find the `DURATIONS` row and parse the range headers to get starting durations.\n4. Walk through the data rows below DURATIONS, and for each cell, compute the individual duration and attained age.\n5. Collect everything into a flat table with one row per rate.\n\n## Complete Python Script\n\n```python\nimport pandas as pd\nimport re\nimport sys\n\n\ndef parse_duration_start(label):\n    \"\"\"\n    Extract the starting duration number from a duration range label.\n    Examples:\n        '1 - 10'  -> 1\n        '11 X 20' -> 11\n        '21 - 30' -> 21\n    \"\"\"\n    s = str(label).strip()\n\n    # Try space-dash-space split first\n    if ' - ' in s:\n        return int(s.split(' - ')[0].strip())\n\n    # Try space-X-space (case insensitive)\n    if re.search(r'\\sX\\s', s, re.IGNORECASE):\n        return int(re.split(r'\\sX\\s', s, flags=re.IGNORECASE)[0].strip())\n\n    # Try bare dash\n    if '-' in s:\n        return int(s.split('-')[0].strip())\n\n    # Fallback: extract first number\n    m = re.search(r'\\d+', s)\n    if m:\n        return int(m.group())\n\n    return None\n\n\ndef extract_hvwl_cv(filepath):\n    \"\"\"\n    Extract individual rates from an HVWL CV Codes CSV file.\n\n    Parameters\n    ----------\n    filepath : str\n        Path to the CSV file.\n\n    Returns\n    -------\n    pd.DataFrame\n        Flat table with columns:\n        Issue_Age, Attained_Age, Duration, Rate, Gender, Segment,\n        Product_Code, CLASS-BASE-SUB, NFO DUR, NFO AMT\n    \"\"\"\n    # Read the raw CSV with no header -- we'll parse structure ourselves\n    df = pd.read_csv(filepath, header=None, dtype=str)\n\n    # Identify key rows by looking at the first column\n    col0 = df.iloc[:, 0].astype(str).str.strip()\n    class_rows = col0[col0 == 'CLASS-BASE-SUB'].index.tolist()\n    duration_rows = col0[col0 == 'DURATIONS'].index.tolist()\n\n    records = []\n\n    for class_idx in class_rows:\n        # --- Read section metadata ---\n        # Product code row is CLASS-BASE-SUB + 1\n        prod_row_idx = class_idx + 1\n        if prod_row_idx >= len(df):\n            continue\n\n        product_code = str(df.iloc[prod_row_idx, 0]).strip()\n\n        # Validate product code pattern (e.g., 2-14-1)\n        if not re.match(r'\\d+-\\d+-\\d+', product_code):\n            continue\n\n        # Issue age is in column 1 of the product code row\n        try:\n            issue_age = int(float(str(df.iloc[prod_row_idx, 1]).strip()))\n        except (ValueError, TypeError):\n            continue\n\n        # CLASS-BASE-SUB value (the full content of that header row)\n        class_base_sub = str(df.iloc[class_idx, 0]).strip()\n\n        # --- Find the DURATIONS row for this section ---\n        dur_idx = None\n        for d in duration_rows:\n            if d > class_idx:\n                dur_idx = d\n                break\n        if dur_idx is None:\n            continue\n\n        # --- Parse duration range headers (starting from column 1) ---\n        duration_starts = []\n        for col_pos in range(1, len(df.columns)):\n            cell = str(df.iloc[dur_idx, col_pos]).strip()\n            if cell in ('', 'nan', 'NFO DUR', 'NFO AMT'):\n                continue\n            start = parse_duration_start(cell)\n            if start is not None:\n                duration_starts.append((col_pos, start))\n\n        # --- Identify NFO DUR and NFO AMT column positions ---\n        nfo_dur_col = None\n        nfo_amt_col = None\n        for col_pos in range(1, len(df.columns)):\n            cell = str(df.iloc[dur_idx, col_pos]).strip().upper()\n            if cell == 'NFO DUR':\n                nfo_dur_col = col_pos\n            elif cell == 'NFO AMT':\n                nfo_amt_col = col_pos\n\n        # --- Read data rows (up to 10 rows after DURATIONS) ---\n        # Determine where the section ends: at the next CLASS-BASE-SUB row,\n        # or after 10 data rows, whichever comes first.\n        next_class_rows = [c for c in class_rows if c > dur_idx]\n        section_end = next_class_rows[0] if next_class_rows else len(df)\n        max_data_rows = min(10, section_end - dur_idx - 1)\n\n        # Read NFO values from the first data row\n        nfo_dur = None\n        nfo_amt = None\n        first_data_idx = dur_idx + 1\n        if first_data_idx < len(df):\n            if nfo_dur_col is not None:\n                val = str(df.iloc[first_data_idx, nfo_dur_col]).strip()\n                if val not in ('', 'nan'):\n                    nfo_dur = val\n            if nfo_amt_col is not None:\n                val = str(df.iloc[first_data_idx, nfo_amt_col]).strip()\n                if val not in ('', 'nan'):\n                    nfo_amt = val\n\n        for row_offset in range(max_data_rows):\n            data_row_idx = dur_idx + 1 + row_offset\n            if data_row_idx >= len(df):\n                break\n\n            row_number = row_offset + 1  # 1-based\n\n            for col_pos, range_start in duration_starts:\n                cell_val = str(df.iloc[data_row_idx, col_pos]).strip()\n\n                # Skip empty / NaN cells\n                if cell_val in ('', 'nan', 'N/A'):\n                    continue\n\n                # Clean the rate value\n                try:\n                    rate = float(cell_val.replace(',', '').replace('%', ''))\n                except ValueError:\n                    continue\n\n                duration = range_start + (row_number - 1)\n                attained_age = issue_age + duration\n\n                records.append({\n                    'Issue_Age': issue_age,\n                    'Attained_Age': attained_age,\n                    'Duration': duration,\n                    'Rate': rate,\n                    'Gender': 'M',\n                    'Segment': 'S',\n                    'Product_Code': product_code,\n                    'CLASS-BASE-SUB': class_base_sub,\n                    'NFO DUR': nfo_dur,\n                    'NFO AMT': nfo_amt,\n                })\n\n    result = pd.DataFrame(records)\n    return result\n\n\n# --- Main execution ---\nif __name__ == '__main__':\n    input_file = sys.argv[1] if len(sys.argv) > 1 else 'input.csv'\n    output_file = sys.argv[2] if len(sys.argv) > 2 else 'output.csv'\n\n    print(f\"Reading: {input_file}\")\n    output_df = extract_hvwl_cv(input_file)\n    output_df.to_csv(output_file, index=False)\n    print(f\"Wrote {len(output_df)} rows to: {output_file}\")\n    print(output_df.head(20).to_string(index=False))\n```\n\n## How to Run It\n\n```bash\npython extract_hvwl.py your_file.csv output.csv\n```\n\nOr if you want to use it interactively in a notebook:\n\n```python\ndf = extract_hvwl_cv(\"your_file.csv\")\ndf.head(20)\n```\n\n## What the Output Looks Like\n\nEach row in the output represents a single rate at a specific issue age, duration, and attained age:\n\n| Issue_Age | Attained_Age | Duration | Rate   | Gender | Segment | Product_Code | CLASS-BASE-SUB | NFO DUR | NFO AMT |\n|-----------|-------------|----------|--------|--------|---------|-------------|----------------|---------|---------|\n| 45        | 46          | 1        | 0.0012 | M      | S       | 2-14-1       | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 47          | 2        | 0.0013 | M      | S       | 2-14-1       | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 48          | 3        | 0.0014 | M      | S       | 2-14-1       | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 56          | 11       | 0.0089 | M      | S       | 2-14-1       | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 57          | 12       | 0.0091 | M      | S       | 2-14-1       | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 58          | 13       | 0.0093 | M      | S       | 2-14-1       | CLASS-BASE-SUB | 5       | 1000    |\n\n## Key Details to Keep in Mind\n\n1. **Duration calculation**: Within each data block, the first row maps to the starting duration of each range, the second row maps to starting duration + 1, and so on. This is why row position within the block matters.\n\n2. **Product code validation**: Only rows where column 0 matches the `\\d+-\\d+-\\d+` pattern (like `2-14-1`) are treated as valid sections. Anything else is skipped.\n\n3. **The `X` separator**: Some duration headers use `X` instead of `-` (e.g., `11 X 20`). The parser handles both.\n\n4. **NFO DUR and NFO AMT**: These are read once from the first data row of each section and applied to all records in that section.\n\n5. **Gender and Segment**: For HVWL CV files, Gender is always `M` (Male) and Segment is always `S` (Standard) -- these are hardcoded per the format specification.\n\n6. **Multiple sections**: The script processes all sections in the file automatically. Each `CLASS-BASE-SUB` marker starts a new section, potentially with a different issue age or product code.\n"}], "grading": {"expectations": [{"text": "Identifies CLASS-BASE-SUB as section boundary", "passed": true, "evidence": "Explains CLASS-BASE-SUB marks the start of each section and scans first column for it"}, {"text": "Parses duration range headers correctly", "passed": true, "evidence": "parse_duration_start handles ' - ', ' X ', bare dash, and regex fallback"}, {"text": "Duration formula: range_start + (row_number - 1)", "passed": true, "evidence": "duration = range_start + (row_number_within_block - 1)"}, {"text": "Attained Age = Issue_Age + Duration", "passed": true, "evidence": "attained_age = issue_age + duration"}, {"text": "Validates product code with regex", "passed": true, "evidence": "re.match(r'\\d+-\\d+-\\d+', product_code)"}, {"text": "Output has all 10 columns including NFO DUR/AMT", "passed": true, "evidence": "Column order includes Issue_Age, Attained_Age, Duration, Rate, Gender, Segment, Product_Code, CLASS-BASE-SUB, NFO DUR, NFO AMT"}]}}, {"id": "eval-hvwl-cv-extraction-without_skill", "prompt": "hey i got this csv and it has CLASS-BASE-SUB in the first column, some product codes like 2-14-1, and then DURATIONS headers with ranges like '1 - 10' and '11 X 20'. how do i extract the individual rates from this? each section seems to be a different issue age", "eval_id": 2, "outputs": [{"name": "response.md", "type": "text", "content": "# Extracting Individual Rates from an HVWL CV-Style CSV\n\n## Understanding the Format\n\nYour CSV follows a repeating **section block** pattern used in HVWL (High Value Whole Life) Cash Value rate tables. Each section represents a single **issue age** and **product code**, and contains:\n\n1. **CLASS-BASE-SUB header row** -- a row where the first column literally says `CLASS-BASE-SUB`, with column headers for class info following it.\n2. **Product code / metadata row** -- the very next row contains the product code (e.g., `2-14-1`) in column 0 and the **issue age** (e.g., `45`) in column 1.\n3. **DURATIONS header row** -- a row where column 0 says `DURATIONS` and the remaining columns have duration range labels like `1 - 10`, `11 X 20`, `21 - 30`, etc. The last columns may be `NFO DUR` and `NFO AMT`.\n4. **Data rows** -- up to 10 rows of rate values underneath the DURATIONS header. Each row corresponds to an offset within each duration range.\n\nThis pattern then repeats for the next issue age / product code.\n\n### Visual Example\n\n```\nCLASS-BASE-SUB | AGE  | ...other headers...\n2-14-1         | 45   | ...other metadata...\nDURATIONS      | 1 - 10 | 11 X 20 | 21 - 30 | NFO DUR | NFO AMT\n(label)        | 0.0012 | 0.0089  | 0.0145  | 5       | 1000\n(label)        | 0.0013 | 0.0091  | 0.0148  |         |\n(label)        | 0.0014 | 0.0093  | 0.0151  |         |\n... (up to 10 data rows)\n\nCLASS-BASE-SUB | AGE  | ...\n2-14-1         | 46   | ...\nDURATIONS      | 1 - 10 | 11 X 20 | ...\n...\n```\n\n## How the Duration Ranges Map to Individual Durations\n\nEach column header like `1 - 10` or `11 X 20` represents a **range** of durations. The key insight is:\n\n- The **starting duration** is the first number in the range (e.g., `1` from `1 - 10`, `11` from `11 X 20`).\n- Each **data row** within the section adds an offset: row 1 = offset 0, row 2 = offset 1, row 3 = offset 2, etc.\n- So the actual duration for a cell = `range_start + (row_number - 1)`.\n\n### Concrete Example\n\nGiven issue age = 45, duration ranges `1 - 10`, `11 X 20`, `21 - 30`:\n\n| Data Row # | \"1 - 10\" column | \"11 X 20\" column | \"21 - 30\" column |\n|-----------|-----------------|-------------------|-------------------|\n| Row 1     | Duration=1, Rate=0.0012 | Duration=11, Rate=0.0089 | Duration=21, Rate=0.0145 |\n| Row 2     | Duration=2, Rate=0.0013 | Duration=12, Rate=0.0091 | Duration=22, Rate=0.0148 |\n| Row 3     | Duration=3, Rate=0.0014 | Duration=13, Rate=0.0093 | Duration=23, Rate=0.0151 |\n| ...       | ... | ... | ... |\n| Row 10    | Duration=10, Rate=... | Duration=20, Rate=... | Duration=30, Rate=... |\n\nThe **Attained Age** is simply: `Issue_Age + Duration` (e.g., 45 + 3 = 48).\n\n## Parsing the Duration Range Headers\n\nThe duration range strings use inconsistent separators. Here is how to parse them:\n\n- `\"1 - 10\"` -- split on ` - ` (space-dash-space), take the first part -> `1`\n- `\"11 X 20\"` -- split on ` X ` (space-X-space, case-insensitive), take the first part -> `11`\n- `\"21-30\"` or `\"91 -100\"` -- split on `-` with optional spaces, take the first part -> `21` or `91`\n- Fallback: extract the first number using regex `\\d+`\n\n## Complete Python Code\n\n```python\nimport pandas as pd\nimport numpy as np\nimport re\n\n\ndef parse_duration_start(duration_str: str) -> int:\n    \"\"\"\n    Extract the starting duration number from a range string.\n    \n    Examples:\n        \"1 - 10\"  -> 1\n        \"11 X 20\" -> 11\n        \"21 - 30\" -> 21\n        \"91 -100\" -> 91\n    \"\"\"\n    duration_str = str(duration_str).strip()\n    \n    # \"1 - 10\" style\n    if ' - ' in duration_str:\n        return int(duration_str.split(' - ')[0])\n    \n    # \"11 X 20\" style (case-insensitive)\n    if ' X ' in duration_str.upper():\n        parts = re.split(r'\\s+[Xx]\\s+', duration_str)\n        return int(parts[0])\n    \n    # \"21-30\" or \"91 -100\" style (bare dash with optional spaces)\n    if '-' in duration_str:\n        parts = re.split(r'\\s*-\\s*', duration_str)\n        return int(parts[0])\n    \n    # Fallback: grab the first number\n    numbers = re.findall(r'\\d+', duration_str)\n    if numbers:\n        return int(numbers[0])\n    \n    return 1  # last resort default\n\n\ndef extract_hvwl_cv_rates(csv_path: str) -> pd.DataFrame:\n    \"\"\"\n    Extract individual rates from an HVWL CV-style CSV file.\n    \n    The CSV has repeating section blocks:\n      - CLASS-BASE-SUB header row\n      - Product code row (with issue age)\n      - DURATIONS row (with range headers)\n      - Up to 10 data rows with rates\n    \n    Args:\n        csv_path: Path to the input CSV file.\n    \n    Returns:\n        A DataFrame with one row per (Issue_Age, Duration, Rate) combination.\n    \"\"\"\n    # Read the CSV with no header (raw)\n    df = pd.read_csv(csv_path, header=None)\n    \n    # Convert first column to trimmed strings for scanning\n    first_col = df.iloc[:, 0].astype(str).str.strip()\n    \n    # Find all CLASS-BASE-SUB and DURATIONS row indices\n    class_base_indices = first_col[first_col == 'CLASS-BASE-SUB'].index.tolist()\n    durations_indices = first_col[first_col == 'DURATIONS'].index.tolist()\n    \n    product_pattern = re.compile(r'^\\d+-\\d+-\\d+$')\n    all_records = []\n    \n    for class_idx in class_base_indices:\n        # --- Read the CLASS-BASE-SUB row ---\n        class_base_sub_row = df.iloc[class_idx].values.tolist()\n        class_base_sub_value = str(class_base_sub_row[0]).strip()\n        \n        # --- Read the product code / issue age row (next row) ---\n        if class_idx + 1 >= len(df):\n            continue\n        \n        product_row = df.iloc[class_idx + 1]\n        product_code = str(product_row.iloc[0]).strip() if pd.notna(product_row.iloc[0]) else \"\"\n        \n        if not product_pattern.match(product_code):\n            continue  # Not a valid product code row; skip this section\n        \n        issue_age = int(product_row.iloc[1])\n        \n        # --- Find the DURATIONS row for this section ---\n        durations_idx = None\n        for dur_idx in durations_indices:\n            if dur_idx > class_idx:\n                durations_idx = dur_idx\n                break\n        \n        if durations_idx is None:\n            continue\n        \n        # --- Parse duration range columns ---\n        durations_row = df.iloc[durations_idx].values.tolist()\n        duration_ranges = []   # list of (column_index, range_label, start_duration)\n        \n        for col_idx in range(1, len(durations_row)):\n            cell = durations_row[col_idx]\n            if pd.notna(cell):\n                label = str(cell).strip()\n                if label and label not in ('NFO DUR', 'NFO AMT', ''):\n                    start_dur = parse_duration_start(label)\n                    duration_ranges.append((col_idx, label, start_dur))\n        \n        # --- Read NFO DUR and NFO AMT from the first data row ---\n        nfo_dur = \"\"\n        nfo_amt = \"\"\n        if durations_idx + 1 < len(df):\n            first_data_row = df.iloc[durations_idx + 1].values.tolist()\n            if len(first_data_row) > 11 and pd.notna(first_data_row[11]):\n                nfo_dur = str(first_data_row[11]).strip()\n            if len(first_data_row) > 12 and pd.notna(first_data_row[12]):\n                nfo_amt = str(first_data_row[12]).strip()\n        \n        # --- Process up to 10 data rows after the DURATIONS header ---\n        for row_offset in range(1, 11):\n            data_row_idx = durations_idx + row_offset\n            if data_row_idx >= len(df):\n                break\n            \n            data_row = df.iloc[data_row_idx].values.tolist()\n            \n            # Stop if we hit an empty row or the next CLASS-BASE-SUB\n            first_cell = str(data_row[0]).strip() if pd.notna(data_row[0]) else \"\"\n            if first_cell == 'CLASS-BASE-SUB':\n                break\n            \n            row_number = row_offset  # 1-based row within the data block\n            \n            for col_idx, range_label, start_dur in duration_ranges:\n                if col_idx >= len(data_row):\n                    continue\n                \n                rate_value = data_row[col_idx]\n                if pd.isna(rate_value):\n                    continue\n                \n                # Clean and convert to float\n                rate_str = str(rate_value).replace(',', '').strip()\n                if not rate_str:\n                    continue\n                \n                try:\n                    rate_float = float(rate_str)\n                except (ValueError, TypeError):\n                    continue\n                \n                duration = start_dur + (row_number - 1)\n                attained_age = issue_age + duration\n                \n                all_records.append({\n                    'Issue_Age': issue_age,\n                    'Attained_Age': attained_age,\n                    'Duration': duration,\n                    'Rate': rate_float,\n                    'Gender': 'M',\n                    'Segment': 'S',\n                    'Product_Code': product_code,\n                    'CLASS-BASE-SUB': class_base_sub_value,\n                    'NFO DUR': nfo_dur,\n                    'NFO AMT': nfo_amt,\n                })\n    \n    # Build the final DataFrame\n    if not all_records:\n        print(\"No rate records found. Check that the CSV matches the expected format.\")\n        return pd.DataFrame()\n    \n    result_df = pd.DataFrame(all_records)\n    \n    # Enforce column order\n    column_order = [\n        'Issue_Age', 'Attained_Age', 'Duration', 'Rate',\n        'Gender', 'Segment', 'Product_Code', 'CLASS-BASE-SUB',\n        'NFO DUR', 'NFO AMT'\n    ]\n    result_df = result_df[column_order]\n    \n    return result_df\n\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac Usage \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nif __name__ == \"__main__\":\n    input_csv = \"your_hvwl_cv_file.csv\"   # <-- replace with your CSV path\n    output_csv = \"extracted_rates.csv\"\n    \n    rates = extract_hvwl_cv_rates(input_csv)\n    \n    print(f\"Extracted {len(rates)} individual rate records.\")\n    print(rates.head(20))\n    \n    rates.to_csv(output_csv, index=False)\n    print(f\"Saved to {output_csv}\")\n```\n\n## Step-by-Step Explanation of What the Code Does\n\n1. **Reads the CSV with no header** (`header=None`) so that every row is accessible by integer index. This is necessary because the file has no single header row -- it has repeating block structures.\n\n2. **Scans the first column** to find every row that says `CLASS-BASE-SUB` and every row that says `DURATIONS`. These are the structural landmarks.\n\n3. **For each CLASS-BASE-SUB row**, it:\n   - Reads the next row to get the **product code** (e.g., `2-14-1`) and the **issue age** (e.g., `45`).\n   - Validates the product code matches the `digit-digit-digit` pattern.\n   - Finds the next `DURATIONS` row after this section start.\n\n4. **Parses the DURATIONS header** to extract each duration range column and its starting duration number.\n\n5. **Reads the NFO DUR and NFO AMT** values from columns 11 and 12 of the first data row.\n\n6. **Iterates through up to 10 data rows** below the DURATIONS header:\n   - For each data row and each duration range column, it calculates:\n     - `duration = range_start + (row_number - 1)`\n     - `attained_age = issue_age + duration`\n   - Extracts the rate value from the cell, cleans it (strips commas), and converts to float.\n   - Produces one output record per non-empty cell.\n\n7. **Assembles all records** into a flat DataFrame with columns: `Issue_Age`, `Attained_Age`, `Duration`, `Rate`, `Gender`, `Segment`, `Product_Code`, `CLASS-BASE-SUB`, `NFO DUR`, `NFO AMT`.\n\n## Key Gotchas\n\n- **Duration range separators vary**: You may see ` - ` (space-dash-space), ` X ` (space-X-space), or just `-`. The `parse_duration_start` function handles all of these.\n- **Up to 10 data rows per section**: Each section can have 1 to 10 rows of data beneath the DURATIONS header. Each row fills in the next duration within each range.\n- **NFO DUR and NFO AMT**: These are metadata columns that appear only in the first data row of each section (columns 11 and 12). They apply to the entire section.\n- **Gender and Segment are hardcoded**: In HVWL CV files, these are typically always `M` (Male) and `S` (Standard). Adjust if your file differs.\n- **Empty cells are skipped**: If a cell in the rate grid is empty or NaN, no record is generated for that duration.\n\n## Output Example\n\nRunning this on a file with issue age 45 and three duration range columns would produce something like:\n\n| Issue_Age | Attained_Age | Duration | Rate   | Gender | Segment | Product_Code | CLASS-BASE-SUB | NFO DUR | NFO AMT |\n|-----------|-------------|----------|--------|--------|---------|-------------|----------------|---------|---------|\n| 45        | 46          | 1        | 0.0012 | M      | S       | 2-14-1      | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 56          | 11       | 0.0089 | M      | S       | 2-14-1      | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 66          | 21       | 0.0145 | M      | S       | 2-14-1      | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 47          | 2        | 0.0013 | M      | S       | 2-14-1      | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 57          | 12       | 0.0091 | M      | S       | 2-14-1      | CLASS-BASE-SUB | 5       | 1000    |\n| 45        | 67          | 22       | 0.0148 | M      | S       | 2-14-1      | CLASS-BASE-SUB | 5       | 1000    |\n| ...       | ...         | ...      | ...    | ...    | ...     | ...         | ...            | ...     | ...     |\n"}], "grading": {"expectations": [{"text": "Identifies CLASS-BASE-SUB as section boundary", "passed": true, "evidence": "Explains repeating section block pattern with CLASS-BASE-SUB header row"}, {"text": "Parses duration range headers correctly", "passed": true, "evidence": "parse_duration_start handles ' - ', ' X ', bare dash, and regex fallback"}, {"text": "Duration formula: range_start + (row_number - 1)", "passed": true, "evidence": "duration = start_dur + (row_number - 1)"}, {"text": "Attained Age = Issue_Age + Duration", "passed": true, "evidence": "attained_age = issue_age + duration"}, {"text": "Validates product code with regex", "passed": true, "evidence": "product_pattern = re.compile(r'^\\d+-\\d+-\\d+$')"}, {"text": "Output has all 10 columns including NFO DUR/AMT", "passed": true, "evidence": "Column order includes all 10 columns with NFO DUR, NFO AMT"}]}}, {"id": "eval-mortality-improvement-with_skill", "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?", "eval_id": 3, "outputs": [{"name": "response.md", "type": "text", "content": "# Generating 2029 Mortality Rates from Base Mortality and Improvement Scale\n\n## Format Identification\n\nThis is a **Mortality Improvement** file. The source workbook `2024 Annuitization Mortality with Improvement.xlsx` contains two sheets -- `Base_Mortality_Rate` and `Mortality_Improvement_Scale` -- which matches the Mortality Improvement format family. The task is to project mortality rates forward to issue year 2029 by applying annual improvement factors to the base mortality table.\n\n## Formula Explanation\n\nThe mortality improvement formula projects base mortality rates (calibrated to 2012) forward in time by compounding an annual improvement factor. Here is how it works:\n\n### Inputs\n\n1. **Base Mortality Rate**: The un-improved mortality rate for a given attained age and gender, read from the `Base_Mortality_Rate` sheet. This table is calibrated to the year 2012.\n\n2. **Improvement Scale**: The annual rate of mortality improvement for a given attained age and gender, read from the `Mortality_Improvement_Scale` sheet. For example, a scale of 0.015 means mortality improves by 1.5% per year at that age.\n\n3. **Issue Year**: The year the policy is issued. For this task, `issue_year = 2029`.\n\n4. **Improvement Base Year**: A fixed constant of **2012**. This is the year to which the base mortality table is calibrated.\n\n### Calculation Steps\n\nFor each combination of issue age (40-120), duration (1-80), and gender (Male, Female):\n\n**Step 1: Compute the attained age**\n```\nattained_age = issue_age + duration - 1\n```\nThe attained age is the policyholder's actual age at the start of the given policy duration. For example, if someone was issued a policy at age 50 and we are looking at duration 5, their attained age is 50 + 5 - 1 = 54.\n\n**Step 2: Look up the base rate and improvement scale for the attained age**\n```\nbase_rate = base_mortality_rate[attained_age]   (from the Base_Mortality_Rate sheet)\nscale     = improvement_scale[attained_age]     (from the Mortality_Improvement_Scale sheet)\n```\nIf the attained age exceeds the range in the base rate table, the final rate is 0.0. If an improvement scale value is missing, default to 0.01 (1%).\n\n**Step 3: Compute years of improvement**\n```\nyears_of_improvement = (issue_year + duration - 1) - 2012\n```\nThis represents how many years of mortality improvement have accumulated from the base year (2012) to the calendar year corresponding to the given duration. For issue year 2029 and duration 1: years = (2029 + 1 - 1) - 2012 = 17.\n\n**Step 4: Apply the improvement formula**\n```\nfinal_rate = base_rate * (1 - scale) ^ years_of_improvement\n```\nEach year of improvement compounds, reducing the mortality rate. The factor `(1 - scale)` is raised to the power of the number of improvement years.\n\n### Worked Example\n\nFor issue_year=2029, issue_age=50, duration=5:\n```\nattained_age         = 50 + 5 - 1 = 54\nyears_of_improvement = (2029 + 5 - 1) - 2012 = 21\n```\nIf base_rate[54] = 0.003 and scale[54] = 0.015:\n```\nfinal_rate = 0.003 * (1 - 0.015) ^ 21\n           = 0.003 * 0.985 ^ 21\n           = 0.003 * 0.7278\n           = 0.002183\n```\n\n## Output Format\n\nThe output follows the standard mortality improvement schema:\n\n| Column    | Value                                           |\n|-----------|-------------------------------------------------|\n| Rate ID   | `\"2029IA\"`                                      |\n| Rate Type | `\"PM\"` (per-mille mortality)                    |\n| Age       | Issue age (40-120)                              |\n| Gender    | `\"Male\"` or `\"Female\"`                          |\n| Band      | `1`                                             |\n| UW Class  | `\"S\"` (Standard)                                |\n| Duration  | 1-80                                            |\n| Rate      | Calculated final rate (full precision float)    |\n\nThe output file is `2029_Age Duration.xlsx` with a single sheet named `2029_Age Duration`. Each gender produces 81 ages x 80 durations = 6,480 rows. Both genders together yield **12,960 rows**.\n\n## Python Code\n\n```python\nimport pandas as pd\nimport openpyxl\nimport os\nimport sys\n\ndef generate_2029_mortality_rates(source_file=None):\n    \"\"\"\n    Generate 2029 mortality rates by applying the mortality improvement scale\n    to the base mortality table from the 2024 Annuitization workbook.\n    \n    The base mortality table is calibrated to 2012. The improvement formula\n    compounds annual improvement from 2012 to the calendar year of each\n    policy duration.\n    \"\"\"\n    \n    # --- Configuration ---\n    issue_year = 2029\n    improvement_base_year = 2012\n    rate_id = f\"{issue_year}IA\"\n    output_file = f\"{issue_year}_Age Duration.xlsx\"\n    sheet_name = f\"{issue_year}_Age Duration\"\n    \n    if source_file is None:\n        source_file = r\"c:\\Users\\sm_gontis\\OneDrive - EXLService.com (I) Pvt. Ltd\\Desktop\\rate extraction\\Data\\2024 Annuitization Mortality with Improvement.xlsx\"\n    \n    if not os.path.exists(source_file):\n        print(f\"Error: Source file not found: {source_file}\")\n        sys.exit(1)\n    \n    print(f\"Reading base data from: {source_file}...\")\n    wb = openpyxl.load_workbook(source_file, data_only=True)\n    \n    # --- 1. Extract Base Mortality Rates (Male & Female) ---\n    # Sheet layout (rows 7-127):\n    #   Column 1: Age (Male)     Column 2: Base Rate (Male)\n    #   Column 5: Age (Female)   Column 6: Base Rate (Female)\n    print(\"Extracting base mortality rates (Male & Female)...\")\n    sheet_base = wb['Base_Mortality_Rate']\n    base_rates = {'Male': {}, 'Female': {}}\n    \n    for r in range(7, 128):\n        # Male\n        age_m = sheet_base.cell(row=r, column=1).value\n        rate_m = sheet_base.cell(row=r, column=2).value\n        if age_m is not None:\n            base_rates['Male'][int(age_m)] = float(rate_m) if rate_m is not None else 0.0\n        \n        # Female\n        age_f = sheet_base.cell(row=r, column=5).value\n        rate_f = sheet_base.cell(row=r, column=6).value\n        if age_f is not None:\n            base_rates['Female'][int(age_f)] = float(rate_f) if rate_f is not None else 0.0\n    \n    print(f\"  Male base rates: {len(base_rates['Male'])} ages loaded\")\n    print(f\"  Female base rates: {len(base_rates['Female'])} ages loaded\")\n    \n    # --- 2. Extract Improvement Scales (Male & Female) ---\n    # Sheet layout (rows 6-126):\n    #   Column 1: Age\n    #   Column 2: Male Scale (decimal, e.g., 0.01 = 1%)\n    #   Column 3: Female Scale\n    print(\"Extracting improvement scales (Male & Female)...\")\n    sheet_scale = wb['Mortality_Improvement_Scale']\n    imp_scales = {'Male': {}, 'Female': {}}\n    \n    for r in range(6, 127):\n        age = sheet_scale.cell(row=r, column=1).value\n        scale_m = sheet_scale.cell(row=r, column=2).value\n        scale_f = sheet_scale.cell(row=r, column=3).value\n        if age is not None:\n            age_int = int(age)\n            imp_scales['Male'][age_int] = float(scale_m) if scale_m is not None else 0.01\n            imp_scales['Female'][age_int] = float(scale_f) if scale_f is not None else 0.01\n    \n    print(f\"  Male improvement scales: {len(imp_scales['Male'])} ages loaded\")\n    print(f\"  Female improvement scales: {len(imp_scales['Female'])} ages loaded\")\n    \n    # --- 3. Calculate Projected Mortality Rates ---\n    # Formula:\n    #   attained_age = issue_age + duration - 1\n    #   years_of_improvement = (issue_year + duration - 1) - improvement_base_year\n    #   final_rate = base_rate[attained_age] * (1 - scale[attained_age]) ^ years_of_improvement\n    print(f\"Calculating rates for {issue_year} (Male & Female)...\")\n    rows = []\n    \n    for gender in ['Male', 'Female']:\n        gender_base = base_rates[gender]\n        gender_scale = imp_scales[gender]\n        \n        for issue_age in range(40, 121):  # Ages 40 to 120\n            for duration in range(1, 81):  # Durations 1 to 80\n                attained_age = issue_age + duration - 1\n                \n                if attained_age in gender_base:\n                    base_rate = gender_base[attained_age]\n                    scale = gender_scale.get(attained_age, 0.01)  # Default 1% if missing\n                    \n                    years_imp = (issue_year + duration - 1) - improvement_base_year\n                    final_rate = base_rate * ((1 - scale) ** years_imp)\n                else:\n                    final_rate = 0.0\n                \n                rows.append({\n                    'Rate ID': rate_id,\n                    'Rate Type': 'PM',\n                    'Age': issue_age,\n                    'Gender': gender,\n                    'Band': 1,\n                    'UW Class': 'S',\n                    'Duration': duration,\n                    'Rate': final_rate\n                })\n    \n    # --- 4. Save Output ---\n    df_output = pd.DataFrame(rows)\n    print(f\"Total records: {len(df_output)}\")\n    print(f\"Saving to {output_file}...\")\n    df_output.to_excel(output_file, sheet_name=sheet_name, index=False)\n    print(f\"Done! Created {output_file} with sheet '{sheet_name}'.\")\n    \n    # --- 5. Spot-check validation ---\n    print(\"\\n--- Spot Check ---\")\n    sample = df_output[(df_output['Age'] == 50) & (df_output['Duration'] == 1) & (df_output['Gender'] == 'Male')]\n    if not sample.empty:\n        r = sample.iloc[0]\n        att_age = 50\n        yrs = (issue_year + 1 - 1) - improvement_base_year\n        print(f\"  Male, Age 50, Duration 1:\")\n        print(f\"    Attained age = {att_age}\")\n        print(f\"    Years of improvement = {yrs}\")\n        print(f\"    Rate = {r['Rate']}\")\n    \n    sample_f = df_output[(df_output['Age'] == 65) & (df_output['Duration'] == 10) & (df_output['Gender'] == 'Female')]\n    if not sample_f.empty:\n        r = sample_f.iloc[0]\n        att_age = 65 + 10 - 1\n        yrs = (issue_year + 10 - 1) - improvement_base_year\n        print(f\"  Female, Age 65, Duration 10:\")\n        print(f\"    Attained age = {att_age}\")\n        print(f\"    Years of improvement = {yrs}\")\n        print(f\"    Rate = {r['Rate']}\")\n\n\nif __name__ == \"__main__\":\n    import argparse\n    parser = argparse.ArgumentParser(description='Generate 2029 mortality rates with improvement.')\n    parser.add_argument('--source', type=str, default=None, help='Path to source Excel workbook')\n    args = parser.parse_args()\n    generate_2029_mortality_rates(args.source)\n```\n\n## How to Run\n\nSave the code above as `generate_2029.py` and run:\n\n```bash\npython generate_2029.py\n```\n\nOr specify a custom source file path:\n\n```bash\npython generate_2029.py --source \"path/to/2024 Annuitization Mortality with Improvement.xlsx\"\n```\n\nThe script will produce `2029_Age Duration.xlsx` containing 12,960 rows (6,480 per gender) in the standard output format.\n\n## Summary of Key Parameters for 2029\n\n| Parameter              | Value   |\n|------------------------|---------|\n| Issue Year             | 2029    |\n| Improvement Base Year  | 2012    |\n| Rate ID                | 2029IA  |\n| Issue Ages             | 40-120  |\n| Durations              | 1-80    |\n| Genders                | Male, Female |\n| Total Output Rows      | 12,960  |\n| Output File            | `2029_Age Duration.xlsx` |\n| Output Sheet           | `2029_Age Duration` |\n"}], "grading": {"expectations": [{"text": "Uses improvement base year 2012", "passed": true, "evidence": "improvement_base_year = 2012"}, {"text": "Correct improvement formula", "passed": true, "evidence": "final_rate = base_rate * ((1 - scale) ** years_imp)"}, {"text": "Correct years formula", "passed": true, "evidence": "years_imp = (issue_year + duration - 1) - improvement_base_year"}, {"text": "Issue ages 40 to 120", "passed": true, "evidence": "for issue_age in range(40, 121)"}, {"text": "Durations 1 to 80", "passed": true, "evidence": "for duration in range(1, 81)"}, {"text": "Processes both Male and Female", "passed": true, "evidence": "for gender in ['Male', 'Female']"}, {"text": "Rate ID is 2029IA", "passed": true, "evidence": "rate_id = f'{issue_year}IA' which evaluates to 2029IA"}]}}, {"id": "eval-mortality-improvement-without_skill", "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?", "eval_id": 3, "outputs": [{"name": "response.md", "type": "text", "content": "# Generating 2029 Mortality Rates from Base Mortality and Improvement Scale\n\n## Overview\n\nThe goal is to produce projected mortality rates for **issue year 2029** by applying a mortality improvement scale to base mortality rates. The source workbook `2024 Annuitization Mortality with Improvement.xlsx` contains two key sheets:\n\n1. **Base_Mortality_Rate** -- contains static (base year) mortality rates by age for both Male and Female.\n2. **Mortality_Improvement_Scale** -- contains annual improvement factors by age for both Male and Female.\n\n---\n\n## Formula Explanation\n\n### Concept\n\nMortality improvement modeling assumes that mortality rates decrease over time due to medical advances, lifestyle improvements, etc. Starting from a base mortality rate observed in a reference year, you project forward by compounding an annual improvement factor.\n\n### The Projection Formula\n\n```\nProjected_Rate(age, duration) = Base_Rate(attained_age) * (1 - Improvement_Scale(attained_age)) ^ N\n```\n\nWhere:\n\n| Variable | Definition |\n|---|---|\n| **Issue Age** | The age at which the annuity policy is issued (ranges from 40 to 120). |\n| **Duration** | The number of years since policy issue (ranges from 1 to 80). |\n| **Attained Age** | `Issue_Age + Duration - 1` -- the actual age of the individual at a given duration. |\n| **Base_Rate(attained_age)** | The base (2012-era) mortality rate `q(x)` for the attained age, read from the `Base_Mortality_Rate` sheet. |\n| **Improvement_Scale(attained_age)** | The annual improvement factor for that attained age, read from the `Mortality_Improvement_Scale` sheet. For example, a value of 0.01 means mortality improves by 1% per year. |\n| **N (years of improvement)** | `(Issue_Year + Duration - 1) - Improvement_Base_Year`. The improvement base year is **2012**. This counts how many years of compounded improvement are applied. |\n| **Issue_Year** | The target year -- in this case **2029**. |\n\n### Worked Example\n\nFor a **Male**, Issue Age = 65, Duration = 1, in issue year 2029:\n\n- Attained Age = 65 + 1 - 1 = **65**\n- N = (2029 + 1 - 1) - 2012 = **17 years**\n- Projected Rate = Base_Rate(65) * (1 - Improvement_Scale(65))^17\n\nIf `Base_Rate(65) = 0.01200` and `Improvement_Scale(65) = 0.01`:\n\n```\nProjected Rate = 0.01200 * (1 - 0.01)^17\n               = 0.01200 * (0.99)^17\n               = 0.01200 * 0.84308\n               = 0.010117 (approximately)\n```\n\n### Source Workbook Layout\n\n**Base_Mortality_Rate sheet:**\n- Row 7 onward contains data (rows 1-6 are headers).\n- Column A = Age (Male), Column B = Rate (Male).\n- Column E = Age (Female), Column F = Rate (Female).\n- Ages range from 0 to 120.\n\n**Mortality_Improvement_Scale sheet:**\n- Row 6 onward contains data (rows 1-5 are headers).\n- Column A = Age, Column B = Male improvement scale, Column C = Female improvement scale.\n- Ages range from 0 to 120.\n\n---\n\n## Python Code\n\n```python\nimport pandas as pd\nimport openpyxl\nimport os\nimport argparse\n\ndef generate_2029_mortality_rates(source_file=None, output_file=None):\n    \"\"\"\n    Generate 2029 projected mortality rates for both Male and Female\n    from the base mortality rates and mortality improvement scale.\n\n    Formula:\n        Projected_Rate = Base_Rate(attained_age) * (1 - Improvement_Scale(attained_age)) ^ N\n        where N = (issue_year + duration - 1) - improvement_base_year\n\n    Parameters\n    ----------\n    source_file : str, optional\n        Path to the source workbook. Defaults to the standard location.\n    output_file : str, optional\n        Path for the output Excel file. Defaults to '2029_Age Duration.xlsx'.\n    \"\"\"\n\n    # -------------------------------------------------------------------------\n    # Configuration\n    # -------------------------------------------------------------------------\n    issue_year = 2029\n    improvement_base_year = 2012  # The year the base mortality rates correspond to\n    age_range = range(40, 121)    # Issue ages: 40 through 120\n    duration_range = range(1, 81) # Durations: 1 through 80\n\n    if source_file is None:\n        source_file = (\n            r'c:\\Users\\sm_gontis\\OneDrive - EXLService.com (I) Pvt. Ltd'\n            r'\\Desktop\\rate extraction\\Data'\n            r'\\2024 Annuitization Mortality with Improvement.xlsx'\n        )\n\n    if output_file is None:\n        output_file = '2029_Age Duration.xlsx'\n\n    sheet_name = '2029_Age Duration'\n\n    # -------------------------------------------------------------------------\n    # Validate source file exists\n    # -------------------------------------------------------------------------\n    if not os.path.exists(source_file):\n        print(f\"Error: Source file not found: {source_file}\")\n        return\n\n    # -------------------------------------------------------------------------\n    # Load workbook\n    # -------------------------------------------------------------------------\n    print(f\"Reading base data from: {source_file}...\")\n    try:\n        wb = openpyxl.load_workbook(source_file, data_only=True)\n    except Exception as e:\n        print(f\"Error loading workbook: {e}\")\n        return\n\n    # -------------------------------------------------------------------------\n    # 1. Extract Base Mortality Rates (Male & Female)\n    #    Sheet: Base_Mortality_Rate\n    #    Male:   Column A (age), Column B (rate) -- rows 7 to 127\n    #    Female: Column E (age), Column F (rate) -- rows 7 to 127\n    # -------------------------------------------------------------------------\n    print(\"Extracting base mortality rates (Male & Female)...\")\n    sheet_base = wb['Base_Mortality_Rate']\n    base_rates = {'Male': {}, 'Female': {}}\n\n    for r in range(7, 128):  # rows 7 through 127 (ages 0-120)\n        # Male\n        age_m = sheet_base.cell(row=r, column=1).value\n        rate_m = sheet_base.cell(row=r, column=2).value\n        if age_m is not None:\n            base_rates['Male'][int(age_m)] = float(rate_m) if rate_m is not None else 0.0\n\n        # Female\n        age_f = sheet_base.cell(row=r, column=5).value\n        rate_f = sheet_base.cell(row=r, column=6).value\n        if age_f is not None:\n            base_rates['Female'][int(age_f)] = float(rate_f) if rate_f is not None else 0.0\n\n    print(f\"  Loaded {len(base_rates['Male'])} male and {len(base_rates['Female'])} female base rates.\")\n\n    # -------------------------------------------------------------------------\n    # 2. Extract Improvement Scales (Male & Female)\n    #    Sheet: Mortality_Improvement_Scale\n    #    Column A = Age, Column B = Male scale, Column C = Female scale\n    #    Data starts at row 6\n    # -------------------------------------------------------------------------\n    print(\"Extracting improvement scales (Male & Female)...\")\n    sheet_scale = wb['Mortality_Improvement_Scale']\n    imp_scales = {'Male': {}, 'Female': {}}\n\n    for r in range(6, 127):  # rows 6 through 126 (ages 0-120)\n        age = sheet_scale.cell(row=r, column=1).value\n        scale_m = sheet_scale.cell(row=r, column=2).value\n        scale_f = sheet_scale.cell(row=r, column=3).value\n        if age is not None:\n            age_int = int(age)\n            imp_scales['Male'][age_int] = float(scale_m) if scale_m is not None else 0.01\n            imp_scales['Female'][age_int] = float(scale_f) if scale_f is not None else 0.01\n\n    print(f\"  Loaded {len(imp_scales['Male'])} male and {len(imp_scales['Female'])} female improvement scales.\")\n\n    # -------------------------------------------------------------------------\n    # 3. Calculate Projected 2029 Mortality Rates\n    #\n    #    For each (gender, issue_age, duration):\n    #      attained_age = issue_age + duration - 1\n    #      N = (issue_year + duration - 1) - improvement_base_year\n    #      projected_rate = base_rate(attained_age) * (1 - improvement_scale(attained_age))^N\n    # -------------------------------------------------------------------------\n    print(f\"Calculating projected mortality rates for {issue_year} (Male & Female)...\")\n    rows = []\n\n    for gender in ['Male', 'Female']:\n        gender_base = base_rates[gender]\n        gender_scale = imp_scales[gender]\n\n        for issue_age in age_range:\n            for duration in duration_range:\n                attained_age = issue_age + duration - 1\n\n                if attained_age in gender_base:\n                    base_rate = gender_base[attained_age]\n                    scale = gender_scale.get(attained_age, 0.01)  # Default 1% if missing\n\n                    # Number of years of improvement from base year to calendar year at this duration\n                    years_of_improvement = (issue_year + duration - 1) - improvement_base_year\n\n                    # Apply compounded improvement\n                    projected_rate = base_rate * ((1 - scale) ** years_of_improvement)\n                else:\n                    projected_rate = 0.0\n\n                rows.append({\n                    'Rate ID': f'{issue_year}IA',\n                    'Rate Type': 'PM',\n                    'Age': issue_age,\n                    'Gender': gender,\n                    'Band': 1,\n                    'UW Class': 'S',\n                    'Duration': duration,\n                    'Rate': projected_rate\n                })\n\n    # -------------------------------------------------------------------------\n    # 4. Save Output\n    # -------------------------------------------------------------------------\n    df_output = pd.DataFrame(rows)\n    print(f\"Saving {len(df_output)} records to {output_file}...\")\n\n    try:\n        df_output.to_excel(output_file, sheet_name=sheet_name, index=False)\n        print(f\"Done! Created '{output_file}' with sheet '{sheet_name}'.\")\n    except Exception as e:\n        print(f\"Error saving to Excel: {e}\")\n\n    return df_output\n\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser(\n        description='Generate 2029 projected mortality rates (Male & Female).'\n    )\n    parser.add_argument(\n        '--source', type=str, default=None,\n        help='Path to the source Excel workbook (optional).'\n    )\n    parser.add_argument(\n        '--output', type=str, default=None,\n        help='Path for the output Excel file (optional).'\n    )\n\n    args = parser.parse_args()\n    generate_2029_mortality_rates(source_file=args.source, output_file=args.output)\n```\n\n---\n\n## How to Run\n\n```bash\n# Default paths (source from Data folder, output to current directory)\npython generate_2029_mortality_rates.py\n\n# Custom paths\npython generate_2029_mortality_rates.py --source \"path/to/source.xlsx\" --output \"path/to/output.xlsx\"\n```\n\n---\n\n## Output Format\n\nThe output Excel file `2029_Age Duration.xlsx` contains a single sheet `2029_Age Duration` with these columns:\n\n| Column | Description | Example |\n|---|---|---|\n| Rate ID | Identifier for the rate set | `2029IA` |\n| Rate Type | Type of rate | `PM` |\n| Age | Issue age | 40-120 |\n| Gender | Male or Female | `Male` |\n| Band | Band number | 1 |\n| UW Class | Underwriting class | `S` |\n| Duration | Policy duration in years | 1-80 |\n| Rate | Projected mortality rate | 0.001234 |\n\n**Total records:** 81 ages x 80 durations x 2 genders = **12,960 records**\n\n---\n\n## Key Assumptions\n\n1. **Improvement base year is 2012.** The base mortality rates in the workbook correspond to 2012 mortality levels. All improvement is compounded forward from that year.\n\n2. **Attained age model.** The mortality rate for a given (issue age, duration) pair is looked up using the attained age (`issue_age + duration - 1`), not the issue age alone.\n\n3. **Calendar year for improvement.** The calendar year at which mortality is evaluated is `issue_year + duration - 1`. For duration 1 in 2029, the calendar year is 2029; for duration 2, it is 2030; and so on.\n\n4. **Default improvement scale.** If an improvement scale is missing for a particular age, a default of 1% (0.01) is used.\n\n5. **Ages beyond 120.** If the attained age exceeds the range of available base rates (i.e., beyond age 120), the projected rate defaults to 0.0.\n"}], "grading": {"expectations": [{"text": "Uses improvement base year 2012", "passed": true, "evidence": "improvement_base_year = 2012"}, {"text": "Correct improvement formula", "passed": true, "evidence": "projected_rate = base_rate * ((1 - scale) ** years_of_improvement)"}, {"text": "Correct years formula", "passed": true, "evidence": "years_of_improvement = (issue_year + duration - 1) - improvement_base_year"}, {"text": "Issue ages 40 to 120", "passed": true, "evidence": "age_range = range(40, 121)"}, {"text": "Durations 1 to 80", "passed": true, "evidence": "duration_range = range(1, 81)"}, {"text": "Processes both Male and Female", "passed": true, "evidence": "for gender in ['Male', 'Female']"}, {"text": "Rate ID is 2029IA", "passed": true, "evidence": "'Rate ID': f'{issue_year}IA'"}]}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"skill_name": "rate-extraction", "iterations": [{"iteration": 1, "configurations": [{"name": "with_skill", "pass_rate": {"mean": 1.0, "stddev": 0.0}, "time_seconds": {"mean": 97.97, "stddev": 31.38}, "tokens": {"mean": 20331, "stddev": 3474}, "evals": [{"eval_name": "cfo-a100-extraction", "pass_rate": 1.0, "assertions_passed": 6, "assertions_total": 6, "time_seconds": 74.1, "tokens": 18304}, {"eval_name": "hvwl-cv-extraction", "pass_rate": 1.0, "assertions_passed": 6, "assertions_total": 6, "time_seconds": 87.2, "tokens": 18243}, {"eval_name": "mortality-improvement", "pass_rate": 1.0, "assertions_passed": 7, "assertions_total": 7, "time_seconds": 132.6, "tokens": 24447}]}, {"name": "without_skill", "pass_rate": {"mean": 1.0, "stddev": 0.0}, "time_seconds": {"mean": 120.56, "stddev": 20.62}, "tokens": {"mean": 23708, "stddev": 3545}, "evals": [{"eval_name": "cfo-a100-extraction", "pass_rate": 1.0, "assertions_passed": 6, "assertions_total": 6, "time_seconds": 123.7, "tokens": 26765}, {"eval_name": "hvwl-cv-extraction", "pass_rate": 1.0, "assertions_passed": 6, "assertions_total": 6, "time_seconds": 139.3, "tokens": 24569}, {"eval_name": "mortality-improvement", "pass_rate": 1.0, "assertions_passed": 7, "assertions_total": 7, "time_seconds": 98.7, "tokens": 19791}]}], "delta": {"pass_rate": 0.0, "time_seconds": -22.59, "tokens": -3377}}]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

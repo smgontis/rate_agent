@@ -1,0 +1,81 @@
+- generic [active] [ref=e10]:
+  - button "Open Next.js Dev Tools" [ref=e158] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e11]
+  - generic [ref=e159]:
+    - complementary [ref=e160]:
+      - generic [ref=e161]:
+        - img [ref=e163]
+        - generic [ref=e165]:
+          - generic [ref=e166]: EXL Service
+          - generic [ref=e167]: Rate Extraction
+      - button "New session" [ref=e169]:
+        - img [ref=e170]
+        - text: New session
+      - navigation [ref=e172]:
+        - link "Session Jun 5 Error" [ref=e173] [cursor=pointer]:
+          - /url: /session/237c8dcb-90fd-4e6b-a895-e281eba39f5d
+          - generic [ref=e175]:
+            - paragraph [ref=e176]: Session Jun 5
+            - paragraph [ref=e177]: Error
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e178] [cursor=pointer]:
+          - /url: /session/a0e9e1a3-b8f2-41af-b08c-8fe7c6f864ab
+          - generic [ref=e180]:
+            - paragraph [ref=e181]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e182]: Jun 5
+      - generic [ref=e183]:
+        - link "All sessions" [ref=e184] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e185]
+          - text: All sessions
+        - generic [ref=e187]:
+          - generic [ref=e188]: S
+          - generic [ref=e189]: sm_gontis
+          - button "Sign out" [ref=e190]:
+            - img [ref=e191]
+    - generic [ref=e193]:
+      - banner [ref=e194]:
+        - generic [ref=e195]:
+          - heading "2024 Annuitization Mortality with Improvement" [level=1] [ref=e197]
+          - generic [ref=e198]: · 2024 Annuitization Mortality with Improvement.xlsx
+        - generic [ref=e200]:
+          - generic [ref=e204]: Parse
+          - generic [ref=e209]: Plan
+          - generic [ref=e214]: Extract
+          - generic [ref=e219]: Review
+          - generic [ref=e224]: Export
+      - generic [ref=e229]:
+        - generic [ref=e236]:
+          - generic [ref=e237]:
+            - img [ref=e239]
+            - generic [ref=e242]: You
+          - generic [ref=e244]: hi
+          - img [ref=e247]
+          - paragraph [ref=e252]: Hi there! I'm here to help you extract insurance rate cards from PDF or Excel files and convert them to LifePRO-compatible CSV format. Click the '+' button to upload a rate card file to get started.
+          - generic [ref=e253]:
+            - img [ref=e255]
+            - generic [ref=e258]: You
+          - generic [ref=e260]: get me rates for give file
+          - img [ref=e263]
+          - paragraph [ref=e268]: "I've received 1 file: \"2024 Annuitization Mortality with Improvement.xlsx\". I'll now parse the documents, identify rate formats, and build an extraction plan. I'll share the plan with you once it's ready."
+          - generic [ref=e269]:
+            - button "1 step completed Hide steps" [ref=e270]:
+              - generic [ref=e273]: 1 step completed
+              - generic [ref=e274]: Hide steps
+            - list [ref=e275]:
+              - listitem [ref=e276]:
+                - img [ref=e277]
+                - generic [ref=e280]: Parsing document
+                - generic [ref=e281]: · 2024 Annuitization Mortality with Improvement.xlsx
+        - generic [ref=e282]:
+          - button "Select model" [ref=e285]:
+            - img [ref=e286]
+            - generic [ref=e289]: Claude Sonnet 4
+            - img [ref=e290]
+          - generic [ref=e294]:
+            - button [ref=e296] [cursor=pointer]:
+              - img
+            - textbox "Ask me about the extraction, request changes, or click + to upload…" [ref=e298]
+            - generic [ref=e300]:
+              - button [disabled]:
+                - img

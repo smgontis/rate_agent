@@ -1,0 +1,4 @@
+19:06:58.581  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+19:06:58.581  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+19:07:07.418  INFO      src.agent.nodes.ingest                         Uploaded Excel cache to S3: analysis-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+19:10:01.271  WARNING   src.agent.nodes.plan                           LLM call timed out on round 6

@@ -1,0 +1,70 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e93] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e94]:
+      - img [ref=e95]
+    - generic [ref=e99]:
+      - button "Open issues overlay" [ref=e100]:
+        - generic [ref=e101]:
+          - generic [ref=e102]: "0"
+          - generic [ref=e103]: "1"
+        - generic [ref=e104]: Issue
+      - button "Collapse issues badge" [ref=e105]:
+        - img [ref=e106]
+  - alert [ref=e98]
+  - generic [ref=e108]:
+    - complementary [ref=e109]:
+      - generic [ref=e110]:
+        - img [ref=e112]
+        - generic [ref=e114]:
+          - generic [ref=e115]: EXL Service
+          - generic [ref=e116]: Rate Extraction
+      - button "New session" [ref=e118]:
+        - img [ref=e119]
+        - text: New session
+      - navigation [ref=e121]:
+        - link "Session Jun 2 Jun 2" [ref=e122] [cursor=pointer]:
+          - /url: /session/f3ec4ad0-355a-4a85-9a17-6cb2d5bd78fd
+          - generic [ref=e124]:
+            - paragraph [ref=e125]: Session Jun 2
+            - paragraph [ref=e126]: Jun 2
+        - link "2024 Annuitization Mortality with Improvement Exported" [ref=e127] [cursor=pointer]:
+          - /url: /session/2bccd702-b9eb-476d-b58c-a92f7185bf1a
+          - generic [ref=e129]:
+            - paragraph [ref=e130]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e131]: Exported
+        - link "Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2 Jun 1" [ref=e132] [cursor=pointer]:
+          - /url: /session/83372260-313b-4d53-b856-5feea19a39e0
+          - generic [ref=e134]:
+            - paragraph [ref=e135]: Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2
+            - paragraph [ref=e136]: Jun 1
+        - link "Session Jun 2 Jun 2" [ref=e137] [cursor=pointer]:
+          - /url: /session/f98a8105-f986-4e2e-ad18-d30c6ab98123
+          - generic [ref=e139]:
+            - paragraph [ref=e140]: Session Jun 2
+            - paragraph [ref=e141]: Jun 2
+      - generic [ref=e142]:
+        - link "All sessions" [ref=e143] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e144]
+          - text: All sessions
+        - generic [ref=e146]:
+          - generic [ref=e147]: S
+          - generic [ref=e148]: sm_gontis
+          - button "Sign out" [ref=e149]:
+            - img [ref=e150]
+    - generic [ref=e152]:
+      - banner [ref=e153]:
+        - heading "Session Jun 2" [level=1] [ref=e156]
+        - generic [ref=e158]:
+          - generic [ref=e162]: Parse
+          - generic [ref=e167]: Plan
+          - generic [ref=e172]: Extract
+          - generic [ref=e177]: Review
+          - generic [ref=e182]: Export
+      - generic [ref=e184]:
+        - generic [ref=e186]:
+          - generic:
+            - generic: AI can make mistakes. Please verify important information.
+        - generic [ref=e192]:
+          - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e193]
+          - button "Send" [disabled]

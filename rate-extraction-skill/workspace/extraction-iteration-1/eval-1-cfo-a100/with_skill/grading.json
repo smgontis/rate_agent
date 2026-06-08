@@ -1,0 +1,27 @@
+{
+  "eval_id": 1,
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Response explains that Male/Female columns must be unpivoted (melted) into separate rows",
+      "passed": true,
+      "evidence": "Line 43: 'Unpivot (melt) the gender columns. Each input row becomes two output rows'"
+    },
+    {
+      "text": "Response sets Band=0 for A100 (no band dimension in raw file)",
+      "passed": true,
+      "evidence": "Line 28: 'Band: 0 — A100 has no band dimension; default is 0'"
+    },
+    {
+      "text": "Response does NOT hardcode a Rate ID value — treats it as a parameter or asks the user",
+      "passed": true,
+      "evidence": "Line 24: 'Rate ID: User-defined. Ask the user before assigning — never invent one.' RATE_ID = REPLACE_WITH_YOUR_RATE_ID in script."
+    },
+    {
+      "text": "Response does NOT hardcode 'issue_age' or 'PM' as Rate Type — treats it as user-directed",
+      "passed": true,
+      "evidence": "Line 25: 'Rate Type: Segment code (e.g., PR, DB, DV). Ask the user — never hardcode.'"
+    }
+  ],
+  "pass_rate": 1.0
+}

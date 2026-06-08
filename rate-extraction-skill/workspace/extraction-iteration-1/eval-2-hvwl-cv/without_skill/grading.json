@@ -1,0 +1,22 @@
+{
+  "eval_id": 2,
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Response explains that CLASS-BASE-SUB rows act as section boundaries separating different issue ages",
+      "passed": false,
+      "evidence": "Without-skill response guesses CLASS-BASE-SUB is a composite product/risk code used as a row key — does not identify it as a section boundary marker between issue age blocks."
+    },
+    {
+      "text": "Response explains how to parse duration range headers like '1 - 10' and '11 X 20' to extract start/end values",
+      "passed": true,
+      "evidence": "Response correctly identifies '11 X 20' as a formatting artifact for a dash and explains parsing start/end values."
+    },
+    {
+      "text": "Response states Attained_Age = Issue_Age + Duration (or equivalent)",
+      "passed": false,
+      "evidence": "Without-skill response does not compute Attained_Age at all — outputs issue_age, duration_start, duration_end as separate fields with no attained age derivation."
+    }
+  ],
+  "pass_rate": 0.33
+}

@@ -1,0 +1,96 @@
+- generic [active] [ref=e10]:
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e14]:
+        - img [ref=e16]
+        - generic [ref=e18]:
+          - generic [ref=e19]: EXL Service
+          - generic [ref=e20]: Rate Extraction
+      - button "New session" [ref=e22]:
+        - img [ref=e23]
+        - text: New session
+      - navigation [ref=e25]:
+        - link "Session Jun 5 Jun 5" [ref=e26] [cursor=pointer]:
+          - /url: /session/43044b8a-a922-4d91-ac62-697f516a03b3
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: Session Jun 5
+            - paragraph [ref=e30]: Jun 5
+        - link "2024 Annuitization Mortality with Improvement Jun 5" [ref=e31] [cursor=pointer]:
+          - /url: /session/38ef5e34-7eda-42b5-aeca-dde3c1c606fd
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e35]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e36] [cursor=pointer]:
+          - /url: /session/54739269-502e-4016-83d6-f92eb4f7a335
+          - generic [ref=e38]:
+            - paragraph [ref=e39]: Session Jun 5
+            - paragraph [ref=e40]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e41] [cursor=pointer]:
+          - /url: /session/21e14fe1-3c2f-40df-9656-3b8d44e6b63c
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: Session Jun 5
+            - paragraph [ref=e45]: Jun 5
+        - link "Session Jun 5 Jun 5" [ref=e46] [cursor=pointer]:
+          - /url: /session/141483a7-01fd-4998-9e31-65670e9be58f
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: Session Jun 5
+            - paragraph [ref=e50]: Jun 5
+        - link "HVWL_CV-Rates Jun 5" [ref=e51] [cursor=pointer]:
+          - /url: /session/130c9900-c4c5-4506-8c7a-fd7113b72cac
+          - generic [ref=e53]:
+            - paragraph [ref=e54]: HVWL_CV-Rates
+            - paragraph [ref=e55]: Jun 5
+        - link "Session Jun 5 Error" [ref=e56] [cursor=pointer]:
+          - /url: /session/d5162854-55be-4089-bad4-ff48035185c8
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: Session Jun 5
+            - paragraph [ref=e60]: Error
+        - link "Session Jun 5 Error" [ref=e61] [cursor=pointer]:
+          - /url: /session/bc0afe15-cee4-4e08-a41d-594f15be82d7
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: Session Jun 5
+            - paragraph [ref=e65]: Error
+      - generic [ref=e66]:
+        - link "All sessions" [ref=e67] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e68]
+          - text: All sessions
+        - generic [ref=e70]:
+          - generic [ref=e71]: S
+          - generic [ref=e72]: sm_gontis
+          - button "Sign out" [ref=e73]:
+            - img [ref=e74]
+    - generic [ref=e76]:
+      - banner [ref=e77]:
+        - heading "Session Jun 5" [level=1] [ref=e80]
+        - generic [ref=e82]:
+          - generic [ref=e86]: Parse
+          - generic [ref=e91]: Plan
+          - generic [ref=e96]: Extract
+          - generic [ref=e101]: Review
+          - generic [ref=e106]: Export
+      - generic [ref=e109]:
+        - generic:
+          - generic:
+            - img
+          - generic:
+            - paragraph: Upload a rate card to get started
+            - paragraph:
+              - text: Click
+              - strong: +
+              - text: to attach a PDF or Excel file, or type a question below
+        - generic [ref=e117]:
+          - button "Select model" [ref=e120]:
+            - img [ref=e121]
+            - generic [ref=e124]: Claude Haiku 4.5
+            - img [ref=e125]
+          - generic [ref=e129]:
+            - button [ref=e131] [cursor=pointer]:
+              - img
+            - textbox "Upload a rate card (PDF/Excel) to get started, or ask what I can do…" [ref=e133]
+            - generic [ref=e135]:
+              - button [disabled]:
+                - img

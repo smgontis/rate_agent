@@ -1,0 +1,58 @@
+19:59:06.549  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=0 phase=idle
+19:59:06.550  INFO      src.agent.nodes.chat                      chat_node → ingest_node (first upload, 1 files)
+19:59:06.553  INFO      src.agent.nodes.ingest                    ingest_node entered
+19:59:06.561  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+19:59:06.562  INFO      src.agent.nodes.chat                      chat_node → END (last message is not HumanMessage — reconnect replay)
+19:59:06.609  INFO      src.agent.nodes.export                    approval_hitl_node entered
+19:59:06.622  INFO      src.agent.nodes.export                    approval_hitl_node entered
+19:59:06.632  INFO      src.agent.nodes.export                    approval_hitl_node entered
+19:59:06.646  INFO      src.agent.nodes.export                    approval_hitl_node entered
+19:59:06.648  ERROR     src.agent.nodes.export                    approval_hitl_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\export.py", line 93, in approval_hitl_node
+    answer, _msgs = copilotkit_interrupt(
+                    ~~~~~~~~~~~~~~~~~~~~^
+        action="approveAndExport",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args={"flagged_count": flagged_count, "total_rows": total_rows},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: unexpected
+19:59:06.817  WARNING   src.parser.pdf_parser                     parse_raw: expected 'kids' to be a list, got str — returning empty result
+19:59:06.948  ERROR     src.agent.reviewers.drift_detector        Drift detection failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 36, in run_drift_detection
+    await _detect_rising_corrections()
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 48, in _detect_rising_corrections
+    rows = await execute_query(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<35 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 2321, in _execute_mock_call
+    raise effect
+RuntimeError: db unavailable
+19:59:06.966  INFO      src.agent.reviewers.memory_reviewer       Memory reviewer: CONTEXT.md updated (237 chars)
+19:59:06.983  INFO      src.agent.reviewers.memory_reviewer       Memory reviewer: CONTEXT.md updated (237 chars)
+19:59:06.999  INFO      src.agent.reviewers.synthesis             Synthesis: no correction clusters above threshold
+19:59:07.012  ERROR     src.agent.reviewers.synthesis             Synthesis check failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 35, in run_synthesis_check
+    clusters = await _find_correction_clusters()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 100, in _find_correction_clusters
+    "format_name": row["format_name"],
+                   ~~~^^^^^^^^^^^^^^^
+KeyError: 'format_name'
+19:59:07.026  INFO      src.agent.reviewers.skill_reviewer        Skill reviewer: session was clean (no corrections), skipping
+19:59:07.045  INFO      src.agent.reviewers.skill_reviewer        Skill reviewer finished: No skill updates needed.
+19:59:07.059  INFO      src.agent.reviewers.post_session          Firing background reviewers for thread=test-thread format=unknown corrections=0

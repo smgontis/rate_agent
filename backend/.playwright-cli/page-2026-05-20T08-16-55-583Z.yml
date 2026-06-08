@@ -1,0 +1,73 @@
+- generic [ref=e10]:
+  - generic [ref=e11]:
+    - complementary [ref=e12]:
+      - generic [ref=e13]:
+        - img [ref=e15]
+        - generic [ref=e17]:
+          - generic [ref=e18]: EXL Service
+          - generic [ref=e19]: Rate Extraction
+      - button "New session" [ref=e21]:
+        - img [ref=e22]
+        - text: New session
+      - navigation [ref=e24]:
+        - link "Session May 20 May 20" [ref=e25] [cursor=pointer]:
+          - /url: /session/093f7e9d-228b-4f05-904f-fcff947a88fc
+          - generic [ref=e27]:
+            - paragraph [ref=e28]: Session May 20
+            - paragraph [ref=e29]: May 20
+        - link "Session May 20 May 20" [ref=e30] [cursor=pointer]:
+          - /url: /session/04fd8395-418b-42e2-a0ce-3eb3f317e24f
+          - generic [ref=e32]:
+            - paragraph [ref=e33]: Session May 20
+            - paragraph [ref=e34]: May 20
+        - link "Session May 19 May 20" [ref=e35] [cursor=pointer]:
+          - /url: /session/9e263f4a-a8f8-486c-8fa9-7a8dc2d48d5a
+          - generic [ref=e37]:
+            - paragraph [ref=e38]: Session May 19
+            - paragraph [ref=e39]: May 20
+        - link "Session May 20 May 20" [ref=e40] [cursor=pointer]:
+          - /url: /session/e251db4e-4c6a-4920-9159-41fe2006a26d
+          - generic [ref=e42]:
+            - paragraph [ref=e43]: Session May 20
+            - paragraph [ref=e44]: May 20
+      - generic [ref=e45]:
+        - link "All sessions" [ref=e46] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e47]
+          - text: All sessions
+        - generic [ref=e49]:
+          - generic [ref=e50]: S
+          - generic [ref=e51]: sm_gontis
+          - button "Sign out" [ref=e52]:
+            - img [ref=e53]
+    - generic [ref=e55]:
+      - banner [ref=e56]:
+        - heading "Session May 20" [level=1] [ref=e59]
+        - generic [ref=e61]:
+          - generic [ref=e65]: Parse
+          - generic [ref=e70]: Plan
+          - generic [ref=e75]: Extract
+          - generic [ref=e80]: Review
+          - generic [ref=e85]: Export
+      - generic [ref=e89]:
+        - generic:
+          - generic [ref=e97]:
+            - button [ref=e99] [cursor=pointer]:
+              - img
+            - textbox "Type a message..." [active] [ref=e101]
+            - generic [ref=e103]:
+              - button [disabled]:
+                - img
+          - generic: AI can make mistakes. Please verify important information.
+  - generic [ref=e5] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e6]:
+      - img [ref=e7]
+    - generic [ref=e104]:
+      - button "Open issues overlay" [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e107]: "0"
+          - generic [ref=e108]: "1"
+        - generic [ref=e109]: Issue
+      - button "Collapse issues badge" [ref=e110]:
+        - img [ref=e111]
+  - alert [ref=e113]

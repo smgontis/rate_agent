@@ -1,0 +1,23 @@
+
+========================================================================
+  REAL-DATA PIPELINE TRACE  20260604_135351
+========================================================================
+[13:53:51.650]  CONFIG  bucket=gen-ai-dev-team
+[13:53:51.650]  CONFIG  lambda_mcp_url=https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/
+[13:53:51.651]  CONFIG  bedrock_model=us.anthropic.claude-sonnet-4-6
+[13:53:51.651]  CONFIG  region=us-east-1
+[13:53:51.651]  CONFIG  excel_file=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\Test data\2024 Annuitization Mortality with Improvement.xlsx
+[13:53:51.678]  CONFIG  trace_log=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_real_20260604_135351.log
+[13:53:51.691]  UPLOAD  2024 Annuitization Mortality with Improvement.xlsx  1,121,509 bytes  -> s3://gen-ai-dev-team/e2e-real-test/2024 Annuitization Mortality with Improvement.xlsx
+[13:53:57.741]  UPLOAD  Done.
+
+========================================================================
+  PIPELINE STREAM START  (real Bedrock + real MCP)
+========================================================================
+
+========================================================================
+  PIPELINE EXCEPTION
+========================================================================
+[13:53:57.826]  FAILURE  Last node   : START
+[13:53:57.826]  FAILURE  Last phase  : unknown
+[13:53:57.826]  FAILURE  Exception   : AttributeError: <module 'src.agent.nodes.chat' from 'C:\\Users\\sm_gontis\\OneDrive - EXLService.com (I) Pvt. Ltd\\Desktop\\Jira\\LAI-1393\\backend\\src\\agent\\nodes\\chat.py'> does not

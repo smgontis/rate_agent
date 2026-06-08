@@ -1,0 +1,27 @@
+{
+  "eval_id": 3,
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Response includes the improvement formula: final_rate = base_rate * (1 - scale) ^ years (or equivalent)",
+      "passed": true,
+      "evidence": "Without-skill response correctly states: q(x,2029) = q(x,base_year) * (1 - AI(x))^(2029 - base_year)"
+    },
+    {
+      "text": "Response mentions 2012 as the fixed base year for the improvement calculation",
+      "passed": false,
+      "evidence": "Without-skill response does NOT know the base year is 2012 — says 'check the workbook header to determine base year' and uses (2029 - base_year) as a variable."
+    },
+    {
+      "text": "Response does NOT hardcode Rate ID (e.g., '2029IA') — asks user or treats as parameter",
+      "passed": true,
+      "evidence": "Without-skill response produces output file 'Mortality_Rates_2029.xlsx' but does not assign a Rate ID column — neither hardcodes nor asks."
+    },
+    {
+      "text": "Response does NOT hardcode Rate Type as 'PM' — treats as user-directed",
+      "passed": true,
+      "evidence": "Without-skill response does not include a Rate Type column at all."
+    }
+  ],
+  "pass_rate": 0.75
+}

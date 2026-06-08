@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Phase States — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    body { padding: var(--space-xl) var(--space-3xl); background: var(--surface-sunken); }
+    h1 { font-size: 1.1rem; margin-bottom: var(--space-xs); color: var(--exl-midnight); }
+    .section-lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-md); }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+    .phase-demo {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .phase-demo h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-sm); }
+
+    /* approval banner variants */
+    .banner-demo {
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+      font-size: 0.875rem; font-weight: 500;
+    }
+    .banner-review { background: var(--brand-50); border: 1px solid #FFCBBA; color: var(--exl-orange-press); border-left: 3px solid var(--exl-orange); }
+    .banner-approved { background: #F0FDF4; border: 1px solid #86efac; color: #166534; border-left: 3px solid var(--success); }
+    .banner-exporting { background: #EFF6FF; border: 1px solid #93c5fd; color: #1e40af; border-left: 3px solid #3b82f6; }
+    .banner-exported { background: #F0FDF4; border: 1px solid #86efac; color: #166534; border-left: 3px solid var(--success); }
+    .banner-error { background: #FEF2F2; border: 1px solid #fca5a5; color: #991b1b; border-left: 3px solid var(--danger); }
+    .banner-plan { background: #EFF6FF; border: 1px solid #93c5fd; color: #1e40af; border-left: 3px solid #3b82f6; }
+
+    /* chat states (stall / thinking) */
+    .thinking-dots { display: inline-flex; gap: 3px; align-items: center; }
+    .thinking-dots span {
+      width: 6px; height: 6px; background: var(--ink-muted); border-radius: 50%;
+      animation: blink 1.2s infinite;
+    }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+    /* stall banner */
+    .stall-banner {
+      background: #FFFBEB; border: 1px solid #fcd34d;
+      border-left: 3px solid var(--warning);
+      color: #92400e; padding: 8px 14px;
+      font-size: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Session — All Phase States &amp; UI Variants</h1>
+  <p style="color:var(--ink-muted); font-size:0.875rem; margin-bottom:var(--space-xl);">Documents every possible session phase and its corresponding UI state.</p>
+
+  <!-- ── PHASE BANNERS ── -->
+  <p class="section-lbl">Approval / Status Banners (phase-dependent)</p>
+  <div style="display:flex; flex-direction:column; gap:var(--space-sm); margin-bottom:var(--space-2xl);">
+
+    <div class="banner-demo banner-plan">
+      <span>🤖 Extraction plan ready — review the plan and confirm, or send corrections.</span>
+      <div style="display:flex;gap:var(--space-sm);">
+        <button class="btn btn-sm btn-secondary" style="font-size:0.8rem; border-color:#93c5fd; color:#1e40af;">Edit plan</button>
+        <button class="btn btn-sm" style="background:#3b82f6; color:#fff; font-size:0.8rem;">Confirm plan →</button>
+      </div>
+    </div>
+
+    <div class="banner-demo banner-review">
+      <span>📋 Extraction complete — review the rate table and approve or reject.</span>
+      <div style="display:flex;gap:var(--space-sm);">
+        <button class="btn btn-sm btn-danger">Reject</button>
+        <button class="btn btn-sm btn-primary">Approve &amp; export</button>
+      </div>
+    </div>
+
+    <div class="banner-demo banner-approved">
+      <span>✓ Approved — export in progress…</span>
+    </div>
+
+    <div class="banner-demo banner-exporting">
+      <span>⟳ Generating LifePRO CSV export…</span>
+    </div>
+
+    <div class="banner-demo banner-exported">
+      <span>✓ Export ready — 247 rows in 2 tables.</span>
+      <button class="btn btn-sm" style="background:var(--success); color:#fff; font-size:0.8rem;">↓ Download CSV</button>
+    </div>
+
+    <div class="banner-demo banner-error">
+      <span>✕ An error occurred during extraction. Review the error below and retry.</span>
+      <button class="btn btn-sm btn-danger">Retry</button>
+    </div>
+
+  </div>
+
+  <!-- ── PHASE TIMELINE VARIANTS ── -->
+  <p class="section-lbl">Phase Timeline Strip — State Variants</p>
+  <div style="display:flex; flex-direction:column; gap:var(--space-sm); margin-bottom:var(--space-2xl);">
+
+    <!-- upload phase -->
+    <div style="background:var(--surface); border:1px solid var(--surface-border); border-radius:var(--radius-sm); padding:10px var(--space-lg); display:flex; align-items:center; gap:var(--space-sm);">
+      <span style="font-size:0.65rem; color:var(--ink-muted); width:80px; font-weight:600;">UPLOADING</span>
+      <div class="phase-step active"><span class="dot"></span>Upload</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Ingest</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Plan</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Extract</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Review</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Export</div>
+    </div>
+
+    <!-- extracting phase -->
+    <div style="background:var(--surface); border:1px solid var(--surface-border); border-radius:var(--radius-sm); padding:10px var(--space-lg); display:flex; align-items:center; gap:var(--space-sm);">
+      <span style="font-size:0.65rem; color:var(--ink-muted); width:80px; font-weight:600;">EXTRACTING</span>
+      <div class="phase-step done"><span class="dot"></span>Upload</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Ingest</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Plan</div>
+      <div class="phase-step active"><span class="line"></span><span class="dot"></span>Extract</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Review</div>
+      <div class="phase-step pending"><span class="line"></span><span class="dot"></span>Export</div>
+    </div>
+
+    <!-- exported phase -->
+    <div style="background:var(--surface); border:1px solid var(--surface-border); border-radius:var(--radius-sm); padding:10px var(--space-lg); display:flex; align-items:center; gap:var(--space-sm);">
+      <span style="font-size:0.65rem; color:var(--ink-muted); width:80px; font-weight:600;">EXPORTED</span>
+      <div class="phase-step done"><span class="dot"></span>Upload</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Ingest</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Plan</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Extract</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Review</div>
+      <div class="phase-step done"><span class="line"></span><span class="dot"></span>Export</div>
+    </div>
+
+  </div>
+
+  <!-- ── CHAT STATES ── -->
+  <p class="section-lbl">Chat — AI Thinking + Stall State</p>
+  <div class="phase-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="phase-demo">
+      <h4>AI Thinking</h4>
+      <div class="chat-message">
+        <div class="message-avatar avatar-ai">AI</div>
+        <div class="message-bubble bubble-ai">
+          <div class="thinking-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phase-demo">
+      <h4>Stall Detected</h4>
+      <div class="stall-banner">
+        <span>⚠ Agent seems stuck. You can send a message to nudge it or wait.</span>
+        <button class="btn btn-sm" style="background:var(--warning); color:#fff; font-size:0.75rem; padding:4px 10px;">Nudge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STATUS BADGE VARIANTS ── -->
+  <p class="section-lbl">All Phase Badge Variants</p>
+  <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-2xl);">
+    <span class="badge badge-slate">idle</span>
+    <span class="badge badge-orange">uploading</span>
+    <span class="badge badge-warning" style="border-color:#fcd34d;">processing</span>
+    <span class="badge badge-midnight">ready</span>
+    <span class="badge" style="background:#EFF6FF; color:#1e40af; border-color:#93c5fd;">plan_generating</span>
+    <span class="badge" style="background:#EFF6FF; color:#1e40af; border-color:#93c5fd;">plan_ready</span>
+    <span class="badge badge-warning" style="border-color:#fcd34d;">extracting</span>
+    <span class="badge badge-orange">review_ready</span>
+    <span class="badge badge-success">approved</span>
+    <span class="badge" style="background:#EFF6FF; color:#1e40af; border-color:#93c5fd;">exporting</span>
+    <span class="badge badge-success">exported</span>
+    <span class="badge badge-danger">error</span>
+  </div>
+
+  <!-- ── VALIDATION SEVERITY BADGES ── -->
+  <p class="section-lbl">Rate Table Validation Flags</p>
+  <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-2xl);">
+    <span class="badge badge-danger">missing value</span>
+    <span class="badge badge-warning">outlier</span>
+    <span class="badge badge-warning">format mismatch</span>
+    <span class="badge badge-danger">duplicate key</span>
+    <span class="badge badge-slate">low confidence</span>
+  </div>
+
+  <!-- ── INTERRUPT / HITL MESSAGE VARIANTS ── -->
+  <p class="section-lbl">HITL Interrupt Messages</p>
+  <div style="display:flex; flex-direction:column; gap:var(--space-sm); margin-bottom:var(--space-2xl); max-width:600px;">
+    <!-- Plan clarification interrupt -->
+    <div class="message-bubble bubble-ai" style="max-width:100%;">
+      <strong>Clarification needed:</strong> I couldn't determine the rating class column for table T002. Options I found: "RTG_CLS", "RISK_CLASS", "CLASS_CODE". Which should I map to RATING_CLASS?
+      <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-sm);">
+        <button class="btn btn-sm btn-secondary">RTG_CLS</button>
+        <button class="btn btn-sm btn-secondary">RISK_CLASS</button>
+        <button class="btn btn-sm btn-secondary">CLASS_CODE</button>
+      </div>
+    </div>
+    <!-- Plan confirmation interrupt -->
+    <div class="message-bubble bubble-ai" style="max-width:100%;">
+      <strong>Plan ready for confirmation.</strong> I'll extract 2 tables using the mappings above. Confirm to proceed or edit the plan.
+      <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-sm);">
+        <button class="btn btn-sm btn-danger" style="font-size:0.8rem;">Edit plan</button>
+        <button class="btn btn-sm btn-primary" style="font-size:0.8rem;">Confirm →</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

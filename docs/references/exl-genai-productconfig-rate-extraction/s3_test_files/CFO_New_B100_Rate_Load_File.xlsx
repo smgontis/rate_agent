@@ -1,0 +1,4 @@
+This is a placeholder file. You need to copy the actual Excel file from:
+c:\Users\sm_deepaks\Documents\poc_data_transform\New_Rate_Data\input\CFO_New B100 Rate Load File.xlsx
+
+To test the lambda properly, upload this raw Excel file to your S3 bucket, not the processed CSV files.

@@ -1,0 +1,3 @@
+13:23:07.362  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+13:23:07.362  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+13:23:21.495  INFO      src.agent.nodes.ingest                         Uploaded Excel cache to S3: analysis-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json

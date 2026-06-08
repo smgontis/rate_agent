@@ -1,0 +1,1379 @@
+[     403ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     478ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     540ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:0
+[     666ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     751ms] [LOG] [Fast Refresh] done in 187ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   40068ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   41228ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/sessions:0
+[   41233ms] [LOG] [Fast Refresh] done in 1270ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   41341ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   41395ms] [LOG] [Fast Refresh] done in 155ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  302834ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  302932ms] [LOG] [Fast Refresh] done in 213ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  303035ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  303064ms] [LOG] [Fast Refresh] done in 131ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  312003ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  312047ms] [LOG] [Fast Refresh] done in 154ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  312239ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  312368ms] [LOG] [Fast Refresh] done in 234ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  430777ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  430781ms] [LOG] [Fast Refresh] done in 121ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  642706ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  642722ms] [LOG] [Fast Refresh] done in 119ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  819688ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  819712ms] [LOG] [Fast Refresh] done in 140ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  821833ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  821835ms] [LOG] [Fast Refresh] done in 106ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  879789ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  879808ms] [LOG] [Fast Refresh] done in 122ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  913070ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  913072ms] [LOG] [Fast Refresh] done in 104ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  913435ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  913440ms] [LOG] [Fast Refresh] done in 116ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2689500ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2689551ms] [LOG] [Fast Refresh] done in 158ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2690161ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2690163ms] [LOG] [Fast Refresh] done in 113ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2710581ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2710875ms] [LOG] [Fast Refresh] done in 398ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2794268ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2794287ms] [LOG] [Fast Refresh] done in 121ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3000271ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3000352ms] [LOG] [Fast Refresh] done in 185ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3398511ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3398629ms] [LOG] [Fast Refresh] done in 227ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3399106ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3399114ms] [LOG] [Fast Refresh] done in 120ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3399240ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3399245ms] [LOG] [Fast Refresh] done in 109ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3507109ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3507186ms] [LOG] [Fast Refresh] done in 179ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3507678ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3507701ms] [LOG] [Fast Refresh] done in 132ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3639851ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3639905ms] [LOG] [Fast Refresh] done in 156ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4469366ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4469844ms] [LOG] [Fast Refresh] done in 581ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4470860ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4470939ms] [LOG] [Fast Refresh] done in 180ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4471042ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4471050ms] [LOG] [Fast Refresh] done in 111ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4477609ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4477772ms] [LOG] [Fast Refresh] done in 274ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5189845ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5190087ms] [LOG] [Fast Refresh] done in 350ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5190970ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 5190975ms] [LOG] [Fast Refresh] done in 113ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6141240ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6141446ms] [LOG] [Fast Refresh] done in 314ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6142050ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6142062ms] [LOG] [Fast Refresh] done in 116ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6202836ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6202880ms] [LOG] [Fast Refresh] done in 145ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6369145ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6373866ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 6374023ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6375988ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 6376101ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6378612ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 6378632ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6?_rsc=17ygt:0
+[ 6378737ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 6378828ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 6378828ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6?_rsc=17ygt:0
+[ 6378839ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6378969ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 6379017ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6?_rsc=17ygt:0
+[ 6379020ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 6379055ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6:0
+[ 6379278ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 6379438ms] Error: ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/hooks/useRateSession.tsx:23:9)
+    at Object.getCompilationErrors (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\base-server.js:1745:26)
+[ 6379412ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6379417ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6379429ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6379585ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6379646ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6384420ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6384530ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6384929ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6385055ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6385123ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6385213ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6385222ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6:0
+[ 6385305ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 6385328ms] Error: ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/hooks/useRateSession.tsx:23:9)
+    at Object.getCompilationErrors (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\base-server.js:1745:26)
+[ 6385333ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6385369ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6385417ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6385910ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6385954ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6393000ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6393094ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6393182ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6393232ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6:0
+[ 6393293ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 6393302ms] Error: ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/hooks/useRateSession.tsx:23:9)
+    at Object.getCompilationErrors (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\base-server.js:1745:26)
+[ 6393309ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6393315ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6393366ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6393417ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6393501ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6393534ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6400886ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6400945ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6401012ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6401052ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6:0
+[ 6401117ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 6401124ms] Error: ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/hooks/useRateSession.tsx:23:9)
+    at Object.getCompilationErrors (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\base-server.js:1745:26)
+[ 6401147ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6401160ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6401196ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6401257ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6401336ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6401395ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6408041ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6408115ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6408188ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6408224ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/session/c74a32b6-af74-4b8a-83de-0502fd8135c6:0
+[ 6408264ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 6408268ms] Error: ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/hooks/useRateSession.tsx:23:9)
+    at Object.getCompilationErrors (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\frontend\node_modules\next\dist\server\base-server.js:1745:26)
+[ 6408273ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 6408283ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6408320ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6408398ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 6408459ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[17040005ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[17040175ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[17040258ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[17040260ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[17040606ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[17040666ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[25878909ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0pe1dg-._.js:2342
+[65794321ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65795015ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65795124ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65871561ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65919863ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65919867ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65920361ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65920434ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65920546ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65921281ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65922613ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65923422ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65926909ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65926970ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65927059ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65927174ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65927477ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65928735ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[65928737ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65928769ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[65928853ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66121490ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[66121593ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66121616ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[66121857ms] [ERROR] ./src/hooks/useRateSession.tsx:23:9
+the name `threadId` is defined multiple times
+  21 |   const state = agent?.state as AgentState | undefined;
+  22 |   const running = agent?.isRunning ?? false;
+> 23 |   const threadId = agent?.threadId ?? undefined;
+     |         ^^^^^^^^
+  24 |
+  25 |   const phase = state?.phase ?? "idle";
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/hooks/useRateSession.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Client Component Browser]
+    ./src/app/session/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/hooks/useRateSession.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Client Component SSR]
+    ./src/app/session/[id]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[66121907ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66155239ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66157452ms] [LOG] [Fast Refresh] done in 2250ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66157752ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66159334ms] [LOG] [Fast Refresh] done in 1685ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66159558ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66161606ms] [LOG] [Fast Refresh] done in 2153ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[66164077ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66164525ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66165053ms] [ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `CopilotKitProvider`.  @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[66165246ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66165341ms] [LOG] [Fast Refresh] done in 268ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66167027ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66167114ms] [LOG] [Fast Refresh] done in 187ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66168683ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66168764ms] [LOG] [Fast Refresh] done in 188ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66179109ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66179148ms] [LOG] [Fast Refresh] done in 149ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66197431ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66197443ms] [LOG] [Fast Refresh] done in 123ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66298864ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66298937ms] [LOG] [Fast Refresh] done in 178ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66303915ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66304365ms] [LOG] [Fast Refresh] done in 552ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66307733ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66307747ms] [LOG] [Fast Refresh] done in 119ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66308090ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[66308090ms] [LOG] [Fast Refresh] done in 102ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

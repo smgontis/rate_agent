@@ -1,0 +1,32 @@
+{
+  "eval_id": 4,
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Response identifies this as Nationwide DB2 format (GP_PLAN/GP_AGE/GP_BAND/GP_BASIC_PREM structure)",
+      "passed": false,
+      "evidence": "Without-skill response does not identify a specific named format — treats it as a generic filter-by-GP_PLAN extraction with no format recognition."
+    },
+    {
+      "text": "Response explains the GP_PLAN 8-digit key (at minimum: BasicPlan code in digits 5-7, Gender digit 8)",
+      "passed": false,
+      "evidence": "Without-skill response uses the GP_PLAN keys as given (76001707/76001708) but never explains the positional digit structure."
+    },
+    {
+      "text": "Response explains S/N/P/T UW class calculation from GP_BASIC_PREM, GP_NS_DISC, GP_PFD_DISC",
+      "passed": false,
+      "evidence": "Without-skill response does not mention UW class discounts at all — outputs raw GP_BASIC_PREM only."
+    },
+    {
+      "text": "Response does NOT construct or hardcode a Rate ID — waits for user direction",
+      "passed": true,
+      "evidence": "Without-skill response explicitly defers Rate ID to user via --rate_id CLI argument."
+    },
+    {
+      "text": "Response does NOT assume a Rate Type value — waits for user direction",
+      "passed": true,
+      "evidence": "Without-skill response explicitly defers Rate Type to user via --rate_type CLI argument."
+    }
+  ],
+  "pass_rate": 0.4
+}

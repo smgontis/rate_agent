@@ -1,0 +1,26 @@
+22:07:15.303  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+22:07:15.304  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+22:07:15.309  INFO      src.agent.nodes.ingest                         ingest_node entered
+22:07:20.753  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:07:23.826  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:07:33.242  INFO      src.agent.nodes.ingest                         Uploaded Excel cache to S3: analysis-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+22:07:33.251  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+22:07:33.252  INFO      src.agent.nodes.chat                           chat_node → END (last message is not HumanMessage — reconnect replay)
+22:07:33.262  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+22:07:33.263  INFO      src.agent.nodes.chat                           chat_node → plan_generation_node (user intent: Extract all rates)
+22:07:33.266  INFO      src.agent.nodes.plan                           plan_generation_node entered
+22:07:34.206  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:07:36.339  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:07:49.540  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:07:52.524  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:08:04.205  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:08:08.171  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:08:12.172  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:08:15.944  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:08:19.495  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:08:35.212  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:08:40.112  INFO      src.agent.nodes.plan                           plan_confirmation_hitl_node entered
+22:08:40.117  INFO      src.agent.nodes.extract                        extraction_node entered
+22:08:41.098  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:08:43.100  INFO      src.agent.nodes.export                         approval_hitl_node entered
+22:08:43.103  INFO      src.agent.nodes.export                         export_node entered

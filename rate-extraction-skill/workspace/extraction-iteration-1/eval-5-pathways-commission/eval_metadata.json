@@ -1,0 +1,12 @@
+{
+  "eval_id": 5,
+  "eval_name": "pathways-commission-flat-extract",
+  "prompt": "I have the Pathways BD Deal Code Roadmap Excel file — it has sheets BBDINC07, BBDINCM07, BBDINC10, BBDINCM10. Each sheet has agent codes across row 0 and four commission option blocks (A, B, C, D) with FYP and TY2P sub-sections. I need to extract all agent codes, all options, from all four sheets into a flat table. Can you walk me through the structure and write the extraction code? The output Rate ID for each row will be the Ratefile value from the cell, and Rate Type will be CM.",
+  "assertions": [
+    {"id": "a5_identifies_pathways", "text": "Response identifies this as Pathways Commission format based on sheet names (BBDINC07 etc.)"},
+    {"id": "a5_block_offsets", "text": "Response explains the fixed row block offsets for commission options (A/B/C/D with fyp_start and ty2p_start values)"},
+    {"id": "a5_agent_code_cleanup", "text": "Response mentions truncating agent codes at the first whitespace (e.g., 'B0830 (ZERO Rates)' -> 'B0830')"},
+    {"id": "a5_uses_cm_rate_type", "text": "Response uses Rate Type = CM as directed by user (not a different value)"},
+    {"id": "a5_flat_output", "text": "Response produces or describes a flat table output (not only a JSON hierarchy)"}
+  ]
+}

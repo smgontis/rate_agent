@@ -1,0 +1,10 @@
+{
+  "graphs": {
+    "rate_extraction_agent": "./src/agent/graph.py:graph"
+  },
+  "env": "./.env",
+  "source": {
+    "kind": "uv",
+    "root": "."
+  }
+}

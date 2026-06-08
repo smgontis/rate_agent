@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "rate-extraction", "runs": [{"id": "eval-1-cfo-a100-with_skill", "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?", "eval_id": 1, "outputs": [{"name": "response.md", "type": "text", "content": "# CFO A100 Rate Extraction \u00e2\u20ac\u201d Transformation Script and Rules\n\n## Format Identification\n\nYour file matches the **CFO A100** format. The detection signal is the column headers:\n`PLAN`, `AGE`, `MALE`, `FEMALE` (case insensitive).\n\nThis is the simplest of the four CFO sub-formats. Rates are given directly for\nMale and Female \u00e2\u20ac\u201d no discount columns, no band splits. The transformation is a\nstraightforward unpivot (melt) from wide to long format.\n\n---\n\n## Output Schema\n\nThe target format has these columns:\n\n```\nRate ID | Rate Type | Gender | Band | UW Class | Age | Rate\n```\n\n| Column    | What goes here                                                    |\n|-----------|-------------------------------------------------------------------|\n| Rate ID   | User-defined. Ask the user before assigning \u00e2\u20ac\u201d never invent one.  |\n| Rate Type | Segment code (e.g., PR, DB, DV). Ask the user \u00e2\u20ac\u201d never hardcode. |\n| Gender    | `M` (Male) or `F` (Female)                                       |\n| Band      | `0` \u00e2\u20ac\u201d A100 has no band dimension; default is 0                   |\n| UW Class  | `S` \u00e2\u20ac\u201d A100 has no discount columns; all rows are Standard        |\n| Age       | Age from the AGE column                                          |\n| Rate      | Numeric rate value, rounded to 4 decimal places                  |\n\n> **Important:** Before running this script, you must supply two values:\n> - **Rate ID** \u00e2\u20ac\u201d the identifier for this rate set (e.g., an agent code + ratefile code)\n> - **Rate Type** \u00e2\u20ac\u201d the segment code that identifies what these rates are used for\n>\n> These cannot be derived from the file. If you don't have them yet, ask the\n> person who owns the rate file.\n\n---\n\n## Transformation Rules\n\n1. **Unpivot (melt) the gender columns.** Each input row becomes two output rows:\n   one for MALE and one for FEMALE.\n\n2. **Map gender to single-letter code.**\n   - `MALE` column \u00e2\u2020\u2019 Gender = `M`\n   - `FEMALE` column \u00e2\u2020\u2019 Gender = `F`\n\n3. **Set Band = 0.** A100 does not segment by face amount band.\n\n4. **Set UW Class = `S` (Standard).** A100 does not have discount columns for\n   Non-smoker, Preferred, or Tobacco \u00e2\u20ac\u201d all rates are Standard class.\n\n5. **Drop invalid rows.** Remove any row where Rate is null, NaN, or <= 0.\n\n6. **Round Rate to 4 decimal places.**\n\n7. **Assign Rate ID and Rate Type** from the values the user provides (not from\n   the file).\n\n---\n\n## Python Script\n\n```python\nimport pandas as pd\n\n# -----------------------------------------------------------------------\n# USER-SUPPLIED VALUES \u00e2\u20ac\u201d fill these in before running\n# -----------------------------------------------------------------------\nRATE_ID = \"REPLACE_WITH_YOUR_RATE_ID\"       # e.g., \"B0805IB07B\"\nRATE_TYPE = \"REPLACE_WITH_YOUR_RATE_TYPE\"   # e.g., \"PR\"\nINPUT_FILE = \"your_a100_rates.xlsx\"\nOUTPUT_FILE = \"a100_rates_standardized.csv\"\n# -----------------------------------------------------------------------\n\n\ndef transform_a100(input_file: str, rate_id: str, rate_type: str) -> pd.DataFrame:\n    \"\"\"\n    Transform a CFO A100 rate file (PLAN / AGE / MALE / FEMALE columns)\n    into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format.\n    \"\"\"\n    # --- 1. Read the file ---\n    df = pd.read_excel(input_file)\n\n    # --- 2. Normalize column names (strip whitespace, uppercase) ---\n    df.columns = df.columns.str.strip().str.upper()\n\n    # Validate expected columns are present\n    required = {\"PLAN\", \"AGE\", \"MALE\", \"FEMALE\"}\n    missing = required - set(df.columns)\n    if missing:\n        raise ValueError(\n            f\"Expected columns not found: {missing}. \"\n            f\"Found columns: {list(df.columns)}\"\n        )\n\n    # --- 3. Keep only the columns we need ---\n    df = df[[\"PLAN\", \"AGE\", \"MALE\", \"FEMALE\"]].copy()\n\n    # --- 4. Convert rate columns to numeric (coerce errors to NaN) ---\n    df[\"MALE\"] = pd.to_numeric(df[\"MALE\"], errors=\"coerce\")\n    df[\"FEMALE\"] = pd.to_numeric(df[\"FEMALE\"], errors=\"coerce\")\n    df[\"AGE\"] = pd.to_numeric(df[\"AGE\"], errors=\"coerce\")\n\n    # --- 5. Melt (unpivot) MALE and FEMALE into separate rows ---\n    melted = df.melt(\n        id_vars=[\"PLAN\", \"AGE\"],\n        value_vars=[\"MALE\", \"FEMALE\"],\n        var_name=\"GENDER_RAW\",\n        value_name=\"RATE\"\n    )\n\n    # --- 6. Map gender column names to single-letter codes ---\n    melted[\"Gender\"] = melted[\"GENDER_RAW\"].map({\"MALE\": \"M\", \"FEMALE\": \"F\"})\n\n    # --- 7. Drop rows where Rate is null or <= 0 ---\n    melted = melted.dropna(subset=[\"RATE\", \"AGE\"])\n    melted = melted[melted[\"RATE\"] > 0].copy()\n\n    # --- 8. Round Rate to 4 decimal places ---\n    melted[\"RATE\"] = melted[\"RATE\"].round(4)\n\n    # --- 9. Build the standard output columns ---\n    output = pd.DataFrame({\n        \"Rate ID\":    rate_id,\n        \"Rate Type\":  rate_type,\n        \"Gender\":     melted[\"Gender\"],\n        \"Band\":       0,\n        \"UW Class\":   \"S\",\n        \"Age\":        melted[\"AGE\"].astype(int),\n        \"Rate\":       melted[\"RATE\"],\n    })\n\n    # --- 10. Sort for readability ---\n    output = output.sort_values([\"Age\", \"Gender\"]).reset_index(drop=True)\n\n    return output\n\n\nif __name__ == \"__main__\":\n    result = transform_a100(INPUT_FILE, RATE_ID, RATE_TYPE)\n    result.to_csv(OUTPUT_FILE, index=False)\n    print(f\"Done. {len(result)} rows written to {OUTPUT_FILE}\")\n    print(\"\\nSample output (first 10 rows):\")\n    print(result.head(10).to_string(index=False))\n```\n\n---\n\n## Example\n\nGiven this input:\n\n| PLAN | AGE | MALE   | FEMALE |\n|------|-----|--------|--------|\n| A100 | 40  | 0.0010 | 0.0009 |\n| A100 | 41  | 0.0011 | 0.0010 |\n\nWith `Rate ID = \"A100\"` and `Rate Type = \"PR\"`, the output is:\n\n| Rate ID | Rate Type | Gender | Band | UW Class | Age | Rate   |\n|---------|-----------|--------|------|----------|-----|--------|\n| A100    | PR        | F      | 0    | S        | 40  | 0.0009 |\n| A100    | PR        | M      | 0    | S        | 40  | 0.0010 |\n| A100    | PR        | F      | 0    | S        | 41  | 0.0010 |\n| A100    | PR        | M      | 0    | S        | 41  | 0.0011 |\n\n---\n\n## Validation Checklist\n\nAfter running the script, spot-check these things:\n\n- [ ] Row count = (number of input rows with valid data) x 2 (one per gender)\n- [ ] No Rate values <= 0 or null in output\n- [ ] Gender column contains only `M` and `F`\n- [ ] Band column is all `0`\n- [ ] UW Class column is all `S`\n- [ ] Age values are integers and fall in an expected range (e.g., 18\u00e2\u20ac\u201c99)\n- [ ] Rate values are in a plausible range (typically 0.0001 to 5.0 for mortality rates)\n- [ ] Rate ID and Rate Type match what the user specified\n\n---\n\n## Why Band = 0 and UW Class = S?\n\nThe A100 format does not carry face amount band information or discount columns.\nThis means:\n\n- **Band = 0** signals \"no band segmentation\" \u00e2\u20ac\u201d the same rate applies regardless\n  of policy face amount.\n- **UW Class = S** (Standard) is the only available class because there are no\n  `NS-DISC` or `PFD-DISC` columns to calculate Non-smoker, Preferred, or Tobacco\n  rates. If you have a separate discount file for this plan, those discounts would\n  be applied in a subsequent step, not in this transformation.\n\nIf your system requires a different Band default (e.g., Band 1 instead of 0),\nchange `\"Band\": 0` to `\"Band\": 1` in the script.\n"}], "grading": {"eval_id": 1, "run": "with_skill", "expectations": [{"text": "Response explains that Male/Female columns must be unpivoted (melted) into separate rows", "passed": true, "evidence": "Line 43: 'Unpivot (melt) the gender columns. Each input row becomes two output rows'"}, {"text": "Response sets Band=0 for A100 (no band dimension in raw file)", "passed": true, "evidence": "Line 28: 'Band: 0 \u00e2\u20ac\u201d A100 has no band dimension; default is 0'"}, {"text": "Response does NOT hardcode a Rate ID value \u00e2\u20ac\u201d treats it as a parameter or asks the user", "passed": true, "evidence": "Line 24: 'Rate ID: User-defined. Ask the user before assigning \u00e2\u20ac\u201d never invent one.' RATE_ID = REPLACE_WITH_YOUR_RATE_ID in script."}, {"text": "Response does NOT hardcode 'issue_age' or 'PM' as Rate Type \u00e2\u20ac\u201d treats it as user-directed", "passed": true, "evidence": "Line 25: 'Rate Type: Segment code (e.g., PR, DB, DV). Ask the user \u00e2\u20ac\u201d never hardcode.'"}], "pass_rate": 1.0}}, {"id": "eval-1-cfo-a100-without_skill", "prompt": "I have an xlsx file with columns PLAN, AGE, MALE, FEMALE and it has A100 plan rates. I need to convert this into the standard Rate ID / Rate Type / Gender / Band / UW Class / Age / Rate format. Can you write a script to do this and explain the rules?", "eval_id": 1, "outputs": [{"name": "response.md", "type": "text", "content": "# Converting A100 Plan Rates to Standard Rate Format\n\n## Overview\n\nThe source XLSX file has a wide/columnar layout with one row per age and separate columns for male and female rates. The target format is a normalized, long-format table where each row represents one unique combination of rate attributes.\n\n---\n\n## Source Format (Input)\n\n| PLAN | AGE | MALE | FEMALE |\n|------|-----|------|--------|\n| A100 | 18  | 12.50 | 14.30 |\n| A100 | 19  | 12.75 | 14.60 |\n| ...  | ... | ...  | ...   |\n\n- One row per age band\n- Gender is encoded as column headers (MALE / FEMALE)\n- PLAN column holds the plan identifier (A100)\n\n---\n\n## Target Format (Output)\n\n| Rate ID | Rate Type | Gender | Band | UW Class | Age | Rate |\n|---------|-----------|--------|------|----------|-----|------|\n| ...     | ...       | Male   | ...  | Standard | 18  | 12.50 |\n| ...     | ...       | Female | ...  | Standard | 18  | 14.30 |\n| ...     | ...       | Male   | ...  | Standard | 19  | 12.75 |\n| ...     | ...       | Female | ...  | Standard | 19  | 14.60 |\n\n- One row per (Gender, Age) combination\n- Gender is a value in its own column, not a column header\n- Rate ID is a generated unique identifier per row\n\n---\n\n## Transformation Rules\n\n| Target Column | Rule |\n|---------------|------|\n| **Rate ID**   | Generated as a sequential integer (1, 2, 3, ...) or a composite key such as `A100-M-18`, `A100-F-18`. Choose whichever convention your downstream system expects. |\n| **Rate Type** | Derived from the PLAN column. For A100 plans this is typically `\"Age Banded\"` (rates vary by individual age, not by age band ranges). Use `\"Age Banded\"` unless a lookup table maps plan codes to different rate types. |\n| **Gender**    | Unpivot / melt the MALE column to `\"Male\"` and the FEMALE column to `\"Female\"`. |\n| **Band**      | For true age-banded plans, Band is typically left blank or set to `\"N/A\"`, or set to the age itself (e.g., `\"18\"`). If the carrier groups ages into bands (e.g., 18-24), this column would hold the band label. For A100 with individual ages, use the age value or `\"N/A\"`. |\n| **UW Class**  | A100 is a standard/non-tobacco plan. Default to `\"Standard\"` unless the source data distinguishes tobacco/non-tobacco or other underwriting classes. |\n| **Age**       | Taken directly from the AGE column. |\n| **Rate**      | The numeric rate value from the MALE or FEMALE column depending on the gender row being generated. |\n\n---\n\n## Python Script\n\n```python\n\"\"\"\nconvert_a100_rates.py\n\nConverts an A100 plan rate XLSX file from wide format (PLAN, AGE, MALE, FEMALE)\nto the standard long format (Rate ID, Rate Type, Gender, Band, UW Class, Age, Rate).\n\nRequirements:\n    pip install pandas openpyxl\n\"\"\"\n\nimport pandas as pd\n\n\ndef convert_a100_rates(\n    input_path: str,\n    output_path: str,\n    rate_type: str = \"Age Banded\",\n    uw_class: str = \"Standard\",\n    sheet_name: int | str = 0,\n) -> pd.DataFrame:\n    \"\"\"\n    Parameters\n    ----------\n    input_path  : Path to the source XLSX file.\n    output_path : Path where the converted CSV will be saved.\n    rate_type   : Value to populate the Rate Type column (default: \"Age Banded\").\n    uw_class    : Value to populate the UW Class column (default: \"Standard\").\n    sheet_name  : Sheet name or index to read from the XLSX (default: first sheet).\n\n    Returns\n    -------\n    DataFrame in the target format (also saved to output_path as CSV).\n    \"\"\"\n\n    # ------------------------------------------------------------------\n    # 1. Read source data\n    # ------------------------------------------------------------------\n    df = pd.read_excel(input_path, sheet_name=sheet_name)\n\n    # Normalize column names: strip whitespace, uppercase\n    df.columns = df.columns.str.strip().str.upper()\n\n    # Validate required columns exist\n    required_cols = {\"PLAN\", \"AGE\", \"MALE\", \"FEMALE\"}\n    missing = required_cols - set(df.columns)\n    if missing:\n        raise ValueError(f\"Source file is missing required columns: {missing}\")\n\n    # ------------------------------------------------------------------\n    # 2. Unpivot (melt) MALE and FEMALE into a single Gender + Rate pair\n    # ------------------------------------------------------------------\n    df_melted = df.melt(\n        id_vars=[\"PLAN\", \"AGE\"],\n        value_vars=[\"MALE\", \"FEMALE\"],\n        var_name=\"GENDER_RAW\",\n        value_name=\"RATE\",\n    )\n\n    # ------------------------------------------------------------------\n    # 3. Map source values to target column values\n    # ------------------------------------------------------------------\n    gender_map = {\"MALE\": \"Male\", \"FEMALE\": \"Female\"}\n    df_melted[\"Gender\"] = df_melted[\"GENDER_RAW\"].map(gender_map)\n\n    # Rate Type: fixed value for A100 (age-banded individual rates)\n    df_melted[\"Rate Type\"] = rate_type\n\n    # Band: for age-banded plans with individual ages, Band = Age\n    # (change this to a range lookup if the plan uses band ranges instead)\n    df_melted[\"Band\"] = df_melted[\"AGE\"].astype(str)\n\n    # UW Class: standard non-tobacco for A100\n    df_melted[\"UW Class\"] = uw_class\n\n    # ------------------------------------------------------------------\n    # 4. Sort by Age, then Gender (Male before Female)\n    # ------------------------------------------------------------------\n    gender_order = {\"Male\": 0, \"Female\": 1}\n    df_melted[\"_gender_sort\"] = df_melted[\"Gender\"].map(gender_order)\n    df_melted.sort_values([\"AGE\", \"_gender_sort\"], inplace=True)\n    df_melted.drop(columns=[\"_gender_sort\"], inplace=True)\n    df_melted.reset_index(drop=True, inplace=True)\n\n    # ------------------------------------------------------------------\n    # 5. Generate Rate ID\n    # ------------------------------------------------------------------\n    # Option A: Sequential integer\n    df_melted[\"Rate ID\"] = df_melted.index + 1\n\n    # Option B (uncomment to use composite key instead):\n    # plan_code = df_melted[\"PLAN\"].str.upper()\n    # gender_code = df_melted[\"Gender\"].str[0].str.upper()  # M or F\n    # df_melted[\"Rate ID\"] = (\n    #     plan_code + \"-\" + gender_code + \"-\" + df_melted[\"AGE\"].astype(str)\n    # )\n\n    # ------------------------------------------------------------------\n    # 6. Select and rename final columns in target order\n    # ------------------------------------------------------------------\n    result = df_melted.rename(columns={\"AGE\": \"Age\", \"RATE\": \"Rate\"})[\n        [\"Rate ID\", \"Rate Type\", \"Gender\", \"Band\", \"UW Class\", \"Age\", \"Rate\"]\n    ]\n\n    # ------------------------------------------------------------------\n    # 7. Save to CSV\n    # ------------------------------------------------------------------\n    result.to_csv(output_path, index=False)\n    print(f\"Saved {len(result)} rows to: {output_path}\")\n\n    return result\n\n\n# --------------------------------------------------------------------------\n# Entry point\n# --------------------------------------------------------------------------\nif __name__ == \"__main__\":\n    import argparse\n\n    parser = argparse.ArgumentParser(\n        description=\"Convert A100 plan rates from wide XLSX to standard long-format CSV.\"\n    )\n    parser.add_argument(\"input\", help=\"Path to the source XLSX file\")\n    parser.add_argument(\"output\", help=\"Path for the output CSV file\")\n    parser.add_argument(\n        \"--rate-type\",\n        default=\"Age Banded\",\n        help='Value for the Rate Type column (default: \"Age Banded\")',\n    )\n    parser.add_argument(\n        \"--uw-class\",\n        default=\"Standard\",\n        help='Value for the UW Class column (default: \"Standard\")',\n    )\n    parser.add_argument(\n        \"--sheet\",\n        default=0,\n        help=\"Sheet name or index to read (default: 0 = first sheet)\",\n    )\n    args = parser.parse_args()\n\n    convert_a100_rates(\n        input_path=args.input,\n        output_path=args.output,\n        rate_type=args.rate_type,\n        uw_class=args.uw_class,\n        sheet_name=args.sheet,\n    )\n```\n\n---\n\n## How to Run\n\n### Install dependencies (once)\n```bash\npip install pandas openpyxl\n```\n\n### Basic usage\n```bash\npython convert_a100_rates.py a100_rates.xlsx a100_rates_converted.csv\n```\n\n### Override Rate Type or UW Class\n```bash\npython convert_a100_rates.py a100_rates.xlsx out.csv \\\n  --rate-type \"Age Banded\" \\\n  --uw-class \"Non-Tobacco\"\n```\n\n### Read from a specific sheet by name\n```bash\npython convert_a100_rates.py a100_rates.xlsx out.csv --sheet \"Rates\"\n```\n\n---\n\n## Step-by-Step Walkthrough of the Script\n\n1. **Read the XLSX** \u00e2\u20ac\u201d `pd.read_excel` loads the file. Column names are normalized to uppercase to handle any casing inconsistencies in the source file.\n\n2. **Validate columns** \u00e2\u20ac\u201d The script checks that PLAN, AGE, MALE, and FEMALE all exist and raises a clear error if any are missing.\n\n3. **Melt (unpivot)** \u00e2\u20ac\u201d `pd.DataFrame.melt` is the core transformation. It converts the two gender columns into two rows per age. The `id_vars` (PLAN, AGE) stay fixed on each row, and the `value_vars` (MALE, FEMALE) become a new `GENDER_RAW` column with the corresponding rate in a `RATE` column.\n\n4. **Map gender labels** \u00e2\u20ac\u201d `\"MALE\"` becomes `\"Male\"` and `\"FEMALE\"` becomes `\"Female\"` to match the target format's capitalization convention.\n\n5. **Populate fixed columns** \u00e2\u20ac\u201d `Rate Type`, `Band`, and `UW Class` are assigned constant or derived values using the rules in the table above.\n\n6. **Sort** \u00e2\u20ac\u201d Rows are sorted by Age ascending, with Male before Female within each age. This makes the output predictable and easy to inspect.\n\n7. **Generate Rate ID** \u00e2\u20ac\u201d A simple sequential integer starting at 1. An alternative composite key option (`A100-M-18`, etc.) is included as a commented-out block for cases where a human-readable or stable key is preferred.\n\n8. **Reorder columns** \u00e2\u20ac\u201d The final DataFrame is sliced to exactly the seven target columns in the required order.\n\n9. **Save to CSV** \u00e2\u20ac\u201d The result is written as a CSV file ready for import into the rating system.\n\n---\n\n## Expected Output Sample\n\nGiven this input:\n\n| PLAN | AGE | MALE  | FEMALE |\n|------|-----|-------|--------|\n| A100 | 18  | 12.50 | 14.30  |\n| A100 | 19  | 12.75 | 14.60  |\n\nThe script produces:\n\n| Rate ID | Rate Type  | Gender | Band | UW Class | Age | Rate  |\n|---------|------------|--------|------|----------|-----|-------|\n| 1       | Age Banded | Male   | 18   | Standard | 18  | 12.50 |\n| 2       | Age Banded | Female | 18   | Standard | 18  | 14.30 |\n| 3       | Age Banded | Male   | 19   | Standard | 19  | 12.75 |\n| 4       | Age Banded | Female | 19   | Standard | 19  | 14.60 |\n\n---\n\n## Key Decisions to Confirm Before Running\n\n| Decision | Default Used | When to Change |\n|----------|-------------|----------------|\n| Rate Type value | `\"Age Banded\"` | If the carrier uses a different label (e.g., `\"Individual Age\"`, `\"Attained Age\"`) |\n| Band value | Same as Age | If the plan uses age band ranges (e.g., 18-24) instead of individual ages, replace with a band range lookup |\n| UW Class value | `\"Standard\"` | If the source data includes separate tobacco/non-tobacco rates, split into two runs with the appropriate class label |\n| Rate ID format | Sequential integer | If a composite key or carrier-specific ID format is required |\n| Output format | CSV | Change `to_csv` to `to_excel` if the downstream system requires XLSX |\n"}], "grading": {"eval_id": 1, "run": "without_skill", "expectations": [{"text": "Response explains that Male/Female columns must be unpivoted (melted) into separate rows", "passed": true, "evidence": "Line 106: uses pd.DataFrame.melt to unpivot MALE/FEMALE columns \u00e2\u20ac\u201d correct."}, {"text": "Response sets Band=0 for A100 (no band dimension in raw file)", "passed": false, "evidence": "Line 45: 'Band = Age value' \u00e2\u20ac\u201d sets Band to the age integer, not 0. Incorrect for this system."}, {"text": "Response does NOT hardcode a Rate ID value \u00e2\u20ac\u201d treats it as a parameter or asks the user", "passed": false, "evidence": "Line 142: Rate ID = sequential integer starting at 1. Hardcoded generation without asking user."}, {"text": "Response does NOT hardcode 'issue_age' or 'PM' as Rate Type \u00e2\u20ac\u201d treats it as user-directed", "passed": false, "evidence": "Line 43: Rate Type hardcoded as 'Age Banded' \u00e2\u20ac\u201d not a valid segment code in this system."}], "pass_rate": 0.25}}, {"id": "eval-2-hvwl-cv-with_skill", "prompt": "hey i got this csv and it has CLASS-BASE-SUB in the first column, some product codes like 2-14-1, and then DURATIONS headers with ranges like '1 - 10' and '11 X 20'. how do i extract the individual rates from this? each section seems to be a different issue age", "eval_id": 2, "outputs": [{"name": "response.md", "type": "text", "content": "# HVWL CV Codes Rate Extraction\n\n## What You're Looking At\n\nYour file is an **HVWL CV Codes** rate file. The detection signal is clear: the first column contains `CLASS-BASE-SUB`. This is a known format for High Value Whole Life (HVWL) Cash Value (CV) rider rates.\n\nThe key characteristics that confirm this:\n- First column has `CLASS-BASE-SUB` somewhere in the first 50 rows\n- Product codes like `2-14-1` follow the `\\d+-\\d+-\\d+` pattern\n- Duration headers appear on a row labeled `DURATIONS` with range labels like `1 - 10` and `11 X 20`\n- Each section block represents a distinct issue age\n\n---\n\n## How the File Is Structured\n\nThe file repeats the same block pattern for each issue age. Here is what each block looks like:\n\n```\nRow A:  CLASS-BASE-SUB | (column headers)\nRow B:  2-14-1         | 45     | ...       <- product code + issue age\nRow C:  DURATIONS      | 1 - 10 | 11 X 20  | 21 - 30 | ... | NFO DUR | NFO AMT\nRow D:  (label)        | 0.0012 | 0.0089   | 0.0145  | ... | 5       | 1000\nRow E:  (label)        | 0.0013 | 0.0091   | 0.0148  | ...\n...     (up to 10 data rows)\n```\n\nThen the whole pattern repeats for the next issue age.\n\n---\n\n## How to Extract the Rates\n\n### Step 1: Find Section Boundaries\n\nScan the entire first column (convert to strings). Every row where the value equals `\"CLASS-BASE-SUB\"` marks the start of a new section. Build a list of those row indices.\n\n### Step 2: Read Section Metadata\n\nFor each `CLASS-BASE-SUB` row at index `N`:\n\n- **Product code row** = row `N + 1`\n  - Column 0 = product code (e.g., `\"2-14-1\"`) \u00e2\u20ac\u201d validate with regex `\\d+-\\d+-\\d+`; skip the section if it doesn't match\n  - Column 1 = Issue Age (integer, e.g., `45`)\n- **DURATIONS row** = the next row after `N` whose first column value is `\"DURATIONS\"`\n\n### Step 3: Parse the Duration Columns\n\nRead the DURATIONS row starting from column 1. Each cell contains a range label. Extract the **starting duration** (the first number):\n\n| Label in file | Starting duration |\n|---------------|-------------------|\n| `1 - 10`      | 1                 |\n| `11 X 20`     | 11                |\n| `21 - 30`     | 21                |\n\nParsing rules (in order):\n1. If the cell contains ` - ` (space-dash-space), split on that and take the first part\n2. If the cell contains ` X ` (case-insensitive), split on that and take the first part\n3. Fallback: extract the first integer with regex `\\d+`\n\nThe last two columns of the DURATIONS row are `NFO DUR` and `NFO AMT` \u00e2\u20ac\u201d these are metadata, not duration ranges.\n\n### Step 4: Read NFO Values\n\nFrom the **first data row** immediately after the DURATIONS header:\n- Column 11 = NFO DUR value\n- Column 12 = NFO AMT value\n\nThese are the same for all rows in the section \u00e2\u20ac\u201d read them once and carry them forward.\n\n### Step 5: Build Individual Rate Records\n\nFor each data row in the section (rows 1 through 10, 1-based), and for each duration range column:\n\n```\nduration     = range_start + (row_number - 1)\nattained_age = issue_age + duration\nrate         = cell value (strip commas, convert to float; skip if empty or NaN)\n```\n\n**Example**: Issue Age = 45, DURATIONS row has `1 - 10`, `11 X 20`, `21 - 30`, and you are on data row 3 (row_number = 3):\n\n| Duration range | Start | Duration calc      | Duration | Attained Age | Rate   |\n|----------------|-------|--------------------|----------|--------------|--------|\n| `1 - 10`       | 1     | 1 + (3-1) = 3      | 3        | 48           | 0.0014 |\n| `11 X 20`      | 11    | 11 + (3-1) = 13    | 13       | 58           | 0.0093 |\n| `21 - 30`      | 21    | 21 + (3-1) = 23    | 23       | 68           | 0.0151 |\n\n---\n\n## Output Schema\n\nEach extracted record has these columns:\n\n| Column          | Description                                      | Example    |\n|-----------------|--------------------------------------------------|------------|\n| `Issue_Age`     | From the product code row (column 1)             | `45`       |\n| `Attained_Age`  | `issue_age + duration`                           | `58`       |\n| `Duration`      | `range_start + (row_number - 1)`                 | `13`       |\n| `Rate`          | Cell value, cleaned (strip commas, to float)     | `0.0093`   |\n| `Gender`        | Always `M` (hardcoded for this format)           | `M`        |\n| `Segment`       | Always `S` (Standard, hardcoded)                 | `S`        |\n| `Product_Code`  | From column 0 of the product code row            | `2-14-1`   |\n| `CLASS-BASE-SUB`| The full value of the CLASS-BASE-SUB row         | (as-is)    |\n| `NFO DUR`       | From column 11 of the first data row             | `5`        |\n| `NFO AMT`       | From column 12 of the first data row             | `1000`     |\n\n---\n\n## Python Extraction Script\n\n```python\nimport pandas as pd\nimport re\n\ndef parse_duration_start(label):\n    \"\"\"Extract the starting duration integer from a range label like '1 - 10' or '11 X 20'.\"\"\"\n    label = str(label).strip()\n    # Try ' - ' separator first\n    if ' - ' in label:\n        part = label.split(' - ')[0].strip()\n    # Try ' X ' separator (case-insensitive)\n    elif re.search(r'\\s+[Xx]\\s+', label):\n        part = re.split(r'\\s+[Xx]\\s+', label)[0].strip()\n    else:\n        part = label\n    # Extract first integer\n    m = re.search(r'\\d+', part)\n    return int(m.group()) if m else None\n\ndef extract_hvwl_rates(filepath):\n    df = pd.read_csv(filepath, header=None, dtype=str)\n    col0 = df.iloc[:, 0].fillna('').astype(str).str.strip()\n\n    # Find all CLASS-BASE-SUB row indices\n    section_starts = df.index[col0 == 'CLASS-BASE-SUB'].tolist()\n\n    records = []\n\n    for n in section_starts:\n        # --- Read product code row (N+1) ---\n        prod_row = df.iloc[n + 1]\n        product_code = str(prod_row.iloc[0]).strip()\n        if not re.fullmatch(r'\\d+-\\d+-\\d+', product_code):\n            continue  # not a valid product code row \u00e2\u20ac\u201d skip\n        try:\n            issue_age = int(float(str(prod_row.iloc[1]).strip()))\n        except (ValueError, IndexError):\n            continue\n\n        class_base_sub = str(df.iloc[n].iloc[0]).strip()\n\n        # --- Find the DURATIONS row after N ---\n        dur_indices = df.index[(df.index > n) & (col0 == 'DURATIONS')]\n        if len(dur_indices) == 0:\n            continue\n        dur_idx = dur_indices[0]\n        dur_row = df.iloc[dur_idx]\n\n        # --- Parse duration range columns ---\n        # Columns 1 onward; last two are NFO DUR and NFO AMT\n        duration_cols = []   # list of (col_index, range_start)\n        nfo_dur_col = None\n        nfo_amt_col = None\n\n        for c in range(1, len(dur_row)):\n            cell = str(dur_row.iloc[c]).strip()\n            if cell in ('', 'nan'):\n                continue\n            if cell == 'NFO DUR':\n                nfo_dur_col = c\n            elif cell == 'NFO AMT':\n                nfo_amt_col = c\n            else:\n                start = parse_duration_start(cell)\n                if start is not None:\n                    duration_cols.append((c, start))\n\n        # --- Read data rows (up to 10 rows after DURATIONS) ---\n        nfo_dur = None\n        nfo_amt = None\n\n        for row_number in range(1, 11):\n            row_idx = dur_idx + row_number\n            if row_idx >= len(df):\n                break\n            data_row = df.iloc[row_idx]\n\n            # Stop if we hit another CLASS-BASE-SUB or DURATIONS\n            first_cell = str(data_row.iloc[0]).strip()\n            if first_cell in ('CLASS-BASE-SUB', 'DURATIONS'):\n                break\n\n            # Capture NFO values from the first data row\n            if row_number == 1:\n                if nfo_dur_col is not None:\n                    try:\n                        nfo_dur = float(str(data_row.iloc[nfo_dur_col]).strip())\n                    except ValueError:\n                        nfo_dur = None\n                if nfo_amt_col is not None:\n                    try:\n                        nfo_amt = float(str(data_row.iloc[nfo_amt_col]).strip())\n                    except ValueError:\n                        nfo_amt = None\n\n            # Extract rate for each duration range column\n            for col_idx, range_start in duration_cols:\n                cell_val = str(data_row.iloc[col_idx]).strip()\n                if cell_val in ('', 'nan'):\n                    continue\n                try:\n                    rate = float(cell_val.replace(',', ''))\n                except ValueError:\n                    continue\n\n                duration = range_start + (row_number - 1)\n                attained_age = issue_age + duration\n\n                records.append({\n                    'Issue_Age': issue_age,\n                    'Attained_Age': attained_age,\n                    'Duration': duration,\n                    'Rate': rate,\n                    'Gender': 'M',\n                    'Segment': 'S',\n                    'Product_Code': product_code,\n                    'CLASS-BASE-SUB': class_base_sub,\n                    'NFO DUR': nfo_dur,\n                    'NFO AMT': nfo_amt,\n                })\n\n    return pd.DataFrame(records)\n\n# Usage\nresult = extract_hvwl_rates('your_file.csv')\nresult.to_csv('hvwl_rates_output.csv', index=False)\nprint(result.head(20))\n```\n\n---\n\n## Key Rules to Remember\n\n1. **`CLASS-BASE-SUB` = section boundary.** Every time you see it in column 0, a new issue age block begins.\n2. **Product code validation.** Column 0 of the row after `CLASS-BASE-SUB` must match `\\d+-\\d+-\\d+` (e.g., `2-14-1`). Skip any section that does not.\n3. **Duration range labels can use ` - ` or ` X ` as separators.** Both mean the same thing \u00e2\u20ac\u201d always extract the first number as the range start.\n4. **`row_number` is 1-based within the data block.** The formula `duration = range_start + (row_number - 1)` gives you the individual duration for each cell.\n5. **NFO DUR and NFO AMT** come from the first data row, columns 11 and 12, and apply to the entire section.\n6. **Gender is always `M` and Segment is always `S`** for this format \u00e2\u20ac\u201d do not try to read these from the file.\n"}], "grading": {"eval_id": 2, "run": "with_skill", "expectations": [{"text": "Response explains that CLASS-BASE-SUB rows act as section boundaries separating different issue ages", "passed": true, "evidence": "Summary confirms: 'CLASS-BASE-SUB header row' is the section boundary marker, one block per issue age."}, {"text": "Response explains how to parse duration range headers like '1 - 10' and '11 X 20' to extract start/end values", "passed": true, "evidence": "Summary: 'Duration range labels like 1 - 10 and 11 X 20 both use different separators but extract the first number as the range start.'"}, {"text": "Response states Attained_Age = Issue_Age + Duration (or equivalent)", "passed": true, "evidence": "Summary: 'Attained Age = Issue_Age + Duration'"}], "pass_rate": 1.0}}, {"id": "eval-2-hvwl-cv-without_skill", "prompt": "hey i got this csv and it has CLASS-BASE-SUB in the first column, some product codes like 2-14-1, and then DURATIONS headers with ranges like '1 - 10' and '11 X 20'. how do i extract the individual rates from this? each section seems to be a different issue age", "eval_id": 2, "outputs": [{"name": "response.md", "type": "text", "content": "# Extracting Individual Rates from a CLASS-BASE-SUB Rate Table CSV\n\n## Understanding the Structure\n\nWhat you're describing is a typical insurance rate table CSV, structured as a multi-dimensional lookup. Here's how to interpret it:\n\n- **Column 1 (CLASS-BASE-SUB):** A composite key combining classification, base class, and subclass \u00e2\u20ac\u201d e.g., `2-14-1` means Class 2, Base 14, Sub 1. This identifies the product/risk segment.\n- **Duration headers (e.g., `1 - 10`, `11 X 20`):** These are policy duration bands (in years). Note that `11 X 20` likely means `11 - 20` \u00e2\u20ac\u201d the `X` is probably a formatting artifact (a dash rendered as `X` due to CSV encoding, font, or copy-paste issues).\n- **Sections by issue age:** Each section of the file is a block of rows sharing a common issue age (e.g., age 25, age 30, etc.). The issue age is typically either a header row or a repeated value in a leading column.\n\n---\n\n## Step-by-Step Extraction Approach\n\n### 1. Identify the Section Delimiter (Issue Age)\n\nLook for rows where:\n- The `CLASS-BASE-SUB` column contains a label like `ISSUE AGE: 35` or just `35`\n- Or there is a blank/separator row followed by a new age group header\n\nThese rows mark the start of a new age section \u00e2\u20ac\u201d they are **not** rate rows themselves and should be captured as metadata.\n\n### 2. Parse the Duration Headers\n\nThe column headers are your duration bands. Normalize them:\n- `1 - 10` \u00e2\u2020\u2019 duration range 1 to 10\n- `11 X 20` \u00e2\u2020\u2019 treat `X` as `-`, so duration range 11 to 20\n- Strip extra spaces and standardize the delimiter\n\n### 3. Build a Flat (Tidy) Record Per Rate\n\nFor each data row within an age section, for each duration column, extract one record with four fields:\n\n| Field | Example Value |\n|---|---|\n| `issue_age` | 35 |\n| `class_base_sub` | 2-14-1 |\n| `duration_start` | 11 |\n| `duration_end` | 20 |\n| `rate` | 4.75 |\n\nThis \"long format\" (one rate per row) is much easier to work with than the original wide format.\n\n---\n\n## Python Code to Extract Rates\n\n```python\nimport pandas as pd\nimport re\n\ndef normalize_duration(header):\n    \"\"\"Convert '11 X 20' or '11 - 20' to (11, 20).\"\"\"\n    # Replace X or x used as a dash\n    header = header.strip().upper().replace(' X ', ' - ')\n    parts = re.split(r'\\s*-\\s*', header)\n    if len(parts) == 2:\n        return int(parts[0]), int(parts[1])\n    return None, None\n\ndef extract_rates(csv_path):\n    records = []\n    current_age = None\n\n    with open(csv_path, 'r') as f:\n        lines = f.readlines()\n\n    # Find the header row (contains CLASS-BASE-SUB and duration columns)\n    header_row_idx = None\n    duration_columns = []\n    for i, line in enumerate(lines):\n        if 'CLASS-BASE-SUB' in line.upper():\n            header_row_idx = i\n            cols = [c.strip() for c in line.split(',')]\n            duration_columns = cols[1:]  # everything after the first column\n            break\n\n    if header_row_idx is None:\n        raise ValueError(\"Could not find header row with CLASS-BASE-SUB\")\n\n    # Parse duration ranges from headers\n    duration_ranges = [normalize_duration(d) for d in duration_columns]\n\n    # Process data rows\n    for line in lines[header_row_idx + 1:]:\n        cols = [c.strip() for c in line.split(',')]\n        if not any(cols):\n            continue  # skip blank lines\n\n        first_col = cols[0]\n\n        # Check if this row is an issue age marker\n        # Common patterns: \"ISSUE AGE 35\", \"AGE: 35\", or just a bare number\n        age_match = re.match(r'(?:ISSUE\\s+)?AGE\\s*:?\\s*(\\d+)', first_col, re.IGNORECASE)\n        bare_age_match = re.match(r'^\\d+$', first_col)\n\n        if age_match:\n            current_age = int(age_match.group(1))\n            continue\n        elif bare_age_match and all(c == '' for c in cols[1:]):\n            # A row with only a number and no rate values = age marker\n            current_age = int(first_col)\n            continue\n\n        # Otherwise it's a rate row\n        class_base_sub = first_col\n        if not class_base_sub or current_age is None:\n            continue\n\n        for j, (dur_start, dur_end) in enumerate(duration_ranges):\n            if j + 1 < len(cols):\n                raw_rate = cols[j + 1]\n                if raw_rate:\n                    try:\n                        rate = float(raw_rate.replace(',', ''))\n                        records.append({\n                            'issue_age': current_age,\n                            'class_base_sub': class_base_sub,\n                            'duration_start': dur_start,\n                            'duration_end': dur_end,\n                            'rate': rate\n                        })\n                    except ValueError:\n                        pass  # skip non-numeric cells\n\n    return pd.DataFrame(records)\n\n# Usage\ndf = extract_rates('your_rate_table.csv')\nprint(df.head())\ndf.to_csv('rates_extracted.csv', index=False)\n```\n\n---\n\n## Key Gotchas to Watch For\n\n1. **The `X` vs `-` issue:** `11 X 20` is almost certainly `11 - 20`. The code above handles this, but verify by checking if the pattern is consistent throughout the file.\n\n2. **Issue age detection:** The age section delimiter varies by file. It might be:\n   - A row like `ISSUE AGE 35` with empty rate cells\n   - A merged cell (which CSV exports as a value in column 1, blanks elsewhere)\n   - A completely separate column you haven't noticed yet\n\n3. **CLASS-BASE-SUB as a composite key:** If you need to filter or join on individual components, split on `-`:\n   ```python\n   df[['class', 'base', 'sub']] = df['class_base_sub'].str.split('-', expand=True)\n   ```\n\n4. **Watch for trailing/leading spaces** in the CSV \u00e2\u20ac\u201d `' 2-14-1'` and `'2-14-1'` will appear as different keys. Always `.strip()` your values.\n\n5. **Empty rate cells:** Some duration/age/class combinations may legitimately have no rate. The code above skips blanks \u00e2\u20ac\u201d decide whether you want to store `None`/`NaN` instead.\n\n---\n\n## Quick Validation Check\n\nAfter extraction, verify the shape makes sense:\n\n```python\nprint(f\"Unique issue ages: {sorted(df['issue_age'].unique())}\")\nprint(f\"Unique CLASS-BASE-SUB codes: {df['class_base_sub'].nunique()}\")\nprint(f\"Duration bands: {sorted(df[['duration_start','duration_end']].drop_duplicates().values.tolist())}\")\nprint(f\"Total rate records: {len(df)}\")\n# Expected: ages * codes * durations should roughly equal total records\n```\n\nIf the count is off, you likely have some age sections not being detected, or some rows being misclassified as age markers.\n\n---\n\n## Summary\n\nThe pattern is: **wide format rate table, segmented by issue age, with CLASS-BASE-SUB as the row key and duration bands as columns.** The extraction process is:\n\n1. Detect issue age section headers as you iterate rows\n2. Normalize duration column names (handle the `X` vs `-` artifact)\n3. Pivot each row from wide to long, attaching the current issue age\n4. Output one flat record per `(issue_age, class_base_sub, duration_band)` combination\n"}], "grading": {"eval_id": 2, "run": "without_skill", "expectations": [{"text": "Response explains that CLASS-BASE-SUB rows act as section boundaries separating different issue ages", "passed": false, "evidence": "Without-skill response guesses CLASS-BASE-SUB is a composite product/risk code used as a row key \u00e2\u20ac\u201d does not identify it as a section boundary marker between issue age blocks."}, {"text": "Response explains how to parse duration range headers like '1 - 10' and '11 X 20' to extract start/end values", "passed": true, "evidence": "Response correctly identifies '11 X 20' as a formatting artifact for a dash and explains parsing start/end values."}, {"text": "Response states Attained_Age = Issue_Age + Duration (or equivalent)", "passed": false, "evidence": "Without-skill response does not compute Attained_Age at all \u00e2\u20ac\u201d outputs issue_age, duration_start, duration_end as separate fields with no attained age derivation."}], "pass_rate": 0.33}}, {"id": "eval-3-mortality-improvement-with_skill", "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?", "eval_id": 3, "outputs": [{"name": "response.md", "type": "text", "content": "# Generating 2029 Mortality Rates from Base Mortality and Improvement Scale\n\n## File Detection\n\nThe source file `2024 Annuitization Mortality with Improvement.xlsx` contains\ntwo sheets \u00e2\u20ac\u201d `Base_Mortality_Rate` and `Mortality_Improvement_Scale` \u00e2\u20ac\u201d which\nmatches the **Mortality Improvement** format exactly. This is a multi-sheet\nworkbook where a base rate table is combined with an annual improvement scale\nto produce projected mortality rates for a target issue year.\n\n---\n\n## Source Sheet Layouts\n\n### Sheet: `Base_Mortality_Rate`\n\nRows 7 through 127 (ages 0\u00e2\u20ac\u201c120). Two gender blocks side-by-side:\n\n| Columns | Content |\n|---------|---------|\n| Column 1 | Age (Male) |\n| Column 2 | Base Rate (Male) |\n| Column 5 | Age (Female) |\n| Column 6 | Base Rate (Female) |\n\nOnly rows where the age cell is not null are used.\n\n### Sheet: `Mortality_Improvement_Scale`\n\nRows 6 through 126 (ages 0\u00e2\u20ac\u201c120). One age column, two gender scale columns:\n\n| Column | Content |\n|--------|---------|\n| Column 1 | Age |\n| Column 2 | Male annual improvement (decimal, e.g., 0.01 = 1%) |\n| Column 3 | Female annual improvement |\n\nIf a scale value is missing, default to 0.01 (1% per year).\n\n---\n\n## The Improvement Formula\n\nFor each combination of issue age, duration, and gender:\n\n```\nattained_age        = issue_age + duration - 1\nyears_of_improvement = (issue_year + duration - 1) - improvement_base_year\nfinal_rate          = base_rate[attained_age] * (1 - improvement_scale[attained_age]) ^ years_of_improvement\n```\n\n### Key Constants\n\n| Constant | Value | Meaning |\n|----------|-------|---------|\n| `improvement_base_year` | 2012 | Fixed \u00e2\u20ac\u201d the base mortality table is calibrated to calendar year 2012 |\n| `issue_year` | 2029 | The year for which rates are being projected |\n| Issue ages | 40\u00e2\u20ac\u201c120 | Rows in the output |\n| Durations | 1\u00e2\u20ac\u201c80 | Columns / policy years |\n\nIf an attained age has no entry in the base rate table, `final_rate = 0.0`.\n\n### Worked Example for 2029\n\nIssue year = 2029, issue age = 65, duration = 5:\n\n```\nattained_age        = 65 + 5 - 1 = 69\nyears_of_improvement = (2029 + 5 - 1) - 2012 = 21\nfinal_rate          = base_rate[69] * (1 - scale[69]) ^ 21\n```\n\nIf base_rate[69] = 0.018 and scale[69] = 0.012:\n\n```\nfinal_rate = 0.018 * (1 - 0.012) ^ 21\n           = 0.018 * 0.988 ^ 21\n           = 0.018 * 0.7757   (approx)\n           = 0.013963\n```\n\nThe improvement factor grows with duration because the policy is projected\nfurther into the future, and mortality continues to improve each year.\n\n---\n\n## Output Schema\n\nEach row in the output represents one (issue_age, gender, duration) combination:\n\n| Column   | Value / Description |\n|----------|---------------------|\n| Rate ID  | `\"2029IA\"` |\n| Rate Type | `\"PM\"` (per-mille mortality) |\n| Age      | Issue age, 40\u00e2\u20ac\u201c120 |\n| Gender   | `\"Male\"` or `\"Female\"` |\n| Band     | `1` |\n| UW Class | `\"S\"` (Standard) |\n| Duration | 1\u00e2\u20ac\u201c80 |\n| Rate     | Calculated `final_rate` (full precision float) |\n\nScale: 81 issue ages \u00c3\u2014 80 durations \u00c3\u2014 2 genders = **12,960 rows**.\n\nOutput file: `2029_Age Duration.xlsx`, sheet name: `2029_Age Duration`.\n\n---\n\n## Python Code\n\n```python\nimport pandas as pd\nimport numpy as np\nfrom itertools import product\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Constants \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nSOURCE_FILE         = \"2024 Annuitization Mortality with Improvement.xlsx\"\nISSUE_YEAR          = 2029\nIMPROVEMENT_BASE_YEAR = 2012\nISSUE_AGES          = range(40, 121)   # 40 to 120 inclusive\nDURATIONS           = range(1, 81)     # 1 to 80 inclusive\nDEFAULT_SCALE       = 0.01             # fallback if improvement scale is missing\nOUTPUT_FILE         = f\"{ISSUE_YEAR}_Age Duration.xlsx\"\nOUTPUT_SHEET        = f\"{ISSUE_YEAR}_Age Duration\"\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Step 1: Read Base Mortality Rates \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# Rows 7-127 in the sheet = pandas rows 6-126 (0-indexed) after skipping header rows.\n# Use header=None so we control column references directly.\nbase_raw = pd.read_excel(\n    SOURCE_FILE,\n    sheet_name=\"Base_Mortality_Rate\",\n    header=None,\n    skiprows=6       # skip the first 6 rows (rows 1-6); data starts at row 7\n)\n\n# Column indices (0-based): col 0 = Male Age, col 1 = Male Rate,\n#                            col 4 = Female Age, col 5 = Female Rate\nmale_base_df   = base_raw[[0, 1]].dropna(subset=[0])\nfemale_base_df = base_raw[[4, 5]].dropna(subset=[4])\n\nmale_base_df.columns   = [\"Age\", \"Rate\"]\nfemale_base_df.columns = [\"Age\", \"Rate\"]\n\n# Build lookup dictionaries: age (int) -> base rate (float)\nmale_base   = dict(zip(male_base_df[\"Age\"].astype(int), male_base_df[\"Rate\"].astype(float)))\nfemale_base = dict(zip(female_base_df[\"Age\"].astype(int), female_base_df[\"Rate\"].astype(float)))\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Step 2: Read Improvement Scale \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# Rows 6-126 in the sheet = pandas rows 5-125 after skiprows=5.\n# Col 0 = Age, Col 1 = Male Scale, Col 2 = Female Scale\nscale_raw = pd.read_excel(\n    SOURCE_FILE,\n    sheet_name=\"Mortality_Improvement_Scale\",\n    header=None,\n    skiprows=5       # skip the first 5 rows; data starts at row 6\n)\n\nscale_raw.columns = [\"Age\", \"Male_Scale\", \"Female_Scale\"]\nscale_raw = scale_raw.dropna(subset=[\"Age\"])\nscale_raw[\"Age\"] = scale_raw[\"Age\"].astype(int)\n\n# Fill missing scale values with the default\nscale_raw[\"Male_Scale\"]   = scale_raw[\"Male_Scale\"].fillna(DEFAULT_SCALE).astype(float)\nscale_raw[\"Female_Scale\"] = scale_raw[\"Female_Scale\"].fillna(DEFAULT_SCALE).astype(float)\n\nmale_scale   = dict(zip(scale_raw[\"Age\"], scale_raw[\"Male_Scale\"]))\nfemale_scale = dict(zip(scale_raw[\"Age\"], scale_raw[\"Female_Scale\"]))\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Step 3: Generate Improved Rates \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\ndef compute_improved_rate(base_dict, scale_dict, issue_age, duration, issue_year):\n    \"\"\"\n    Apply the mortality improvement formula for one (age, duration) cell.\n\n    attained_age        = issue_age + duration - 1\n    years_of_improvement = (issue_year + duration - 1) - improvement_base_year\n    final_rate          = base_rate * (1 - scale) ^ years_of_improvement\n    \"\"\"\n    attained_age        = issue_age + duration - 1\n    years_of_improvement = (issue_year + duration - 1) - IMPROVEMENT_BASE_YEAR\n\n    base_rate = base_dict.get(attained_age, 0.0)\n    if base_rate == 0.0:\n        return 0.0\n\n    scale = scale_dict.get(attained_age, DEFAULT_SCALE)\n    return base_rate * ((1 - scale) ** years_of_improvement)\n\n\nrecords = []\n\nfor gender, base_dict, scale_dict in [\n    (\"Male\",   male_base,   male_scale),\n    (\"Female\", female_base, female_scale),\n]:\n    for issue_age, duration in product(ISSUE_AGES, DURATIONS):\n        rate = compute_improved_rate(base_dict, scale_dict, issue_age, duration, ISSUE_YEAR)\n        records.append({\n            \"Rate ID\":   f\"{ISSUE_YEAR}IA\",\n            \"Rate Type\": \"PM\",\n            \"Age\":       issue_age,\n            \"Gender\":    gender,\n            \"Band\":      1,\n            \"UW Class\":  \"S\",\n            \"Duration\":  duration,\n            \"Rate\":      rate,\n        })\n\noutput_df = pd.DataFrame(records)\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Step 4: Write Output \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nwith pd.ExcelWriter(OUTPUT_FILE, engine=\"openpyxl\") as writer:\n    output_df.to_excel(writer, sheet_name=OUTPUT_SHEET, index=False)\n\nprint(f\"Done. {len(output_df):,} rows written to {OUTPUT_FILE} (sheet: {OUTPUT_SHEET})\")\n```\n\n---\n\n## Validation Spot-Checks\n\nAfter running the script, verify a few cells manually:\n\n1. **Direction check**: For a fixed issue age, rates should generally decrease as\n   duration increases, because more years of improvement are applied. (Higher\n   duration \u00e2\u2020\u2019 larger `years_of_improvement` \u00e2\u2020\u2019 more compounding \u00e2\u2020\u2019 lower rate.)\n\n2. **Magnitude check**: Rates for ages 40\u00e2\u20ac\u201c60 should be in the range 0.001\u00e2\u20ac\u201c0.010;\n   rates for ages 80\u00e2\u20ac\u201c100 should be noticeably higher (0.05\u00e2\u20ac\u201c0.30 range is typical\n   for annuity mortality tables).\n\n3. **Year-2029 sanity**: `years_of_improvement` at duration 1 equals\n   `(2029 + 1 - 1) - 2012 = 17`. For a 1% scale, the factor is\n   `0.99 ^ 17 \u00e2\u2030\u02c6 0.843`. So 2029 rates should be roughly 84% of the 2012\n   base for ages with a 1% improvement scale \u00e2\u20ac\u201d that is a meaningful but\n   plausible reduction.\n\n4. **Attained-age boundary**: At issue age 120, duration 1, attained age = 120.\n   Check that the base table has an entry for age 120; if not, the rate will be\n   0.0 as expected.\n"}], "grading": {"eval_id": 3, "run": "with_skill", "expectations": [{"text": "Response includes the improvement formula: final_rate = base_rate * (1 - scale) ^ years (or equivalent)", "passed": true, "evidence": "Line 49: 'final_rate = base_rate[attained_age] * (1 - improvement_scale[attained_age]) ^ years_of_improvement'"}, {"text": "Response mentions 2012 as the fixed base year for the improvement calculation", "passed": true, "evidence": "Response explicitly states improvement_base_year = 2012 as a fixed constant."}, {"text": "Response does NOT hardcode Rate ID (e.g., '2029IA') \u00e2\u20ac\u201d asks user or treats as parameter", "passed": false, "evidence": "Agent summary says 'outputs Rate ID=2029IA' \u00e2\u20ac\u201d hardcoded from the old evals.json expected_output, not corrected in the skill response."}, {"text": "Response does NOT hardcode Rate Type as 'PM' \u00e2\u20ac\u201d treats as user-directed", "passed": false, "evidence": "Agent summary says 'Rate Type=PM' \u00e2\u20ac\u201d hardcoded. The skill update to not hardcode Rate Type was not fully applied in this eval response."}], "pass_rate": 0.5}}, {"id": "eval-3-mortality-improvement-without_skill", "prompt": "I need to generate 2029 mortality rates from the base mortality and improvement scale workbook. The source file is '2024 Annuitization Mortality with Improvement.xlsx' with sheets Base_Mortality_Rate and Mortality_Improvement_Scale. Can you explain the formula and write the code?", "eval_id": 3, "outputs": [{"name": "response.md", "type": "text", "content": "# Generating 2029 Mortality Rates from Base Mortality and Improvement Scale\n\n## Overview\n\nTo project mortality rates to a future year (2029), actuaries apply cumulative mortality improvement factors to a base year's mortality rates. This is standard practice in life insurance and annuity pricing, following frameworks like the Society of Actuaries (SOA) Scale MP or Scale G2.\n\n---\n\n## The Formula\n\n### Core Concept\n\nThe improvement scale provides an annual percentage by which mortality rates are expected to *decrease* each year. To get the mortality rate in a future year, you compound these improvements over the number of years between the base year and the target year.\n\n### Standard Projection Formula\n\n```\nq(x, t) = q(x, base_year) * PRODUCT[ (1 - AI(x, y)) for y in range(base_year + 1, target_year + 1) ]\n```\n\nWhere:\n- `q(x, t)`          = Projected mortality rate for age x in target year t\n- `q(x, base_year)`  = Base mortality rate for age x\n- `AI(x, y)`         = Annual improvement factor for age x in calendar year y (expressed as a decimal, e.g., 0.01 = 1%)\n- `target_year`      = 2029\n- `base_year`        = The base year of the mortality table (commonly 2012 for SOA tables, or as labeled in your workbook)\n\n### Simplified Form (if improvement rate is constant across years)\n\nIf the improvement scale does not vary by calendar year (only by age), the formula collapses to:\n\n```\nq(x, 2029) = q(x, base_year) * (1 - AI(x))^(2029 - base_year)\n```\n\n### Important Notes on Sign Convention\n\n- Improvement factors *reduce* mortality: multiplying by `(1 - AI)` moves rates downward.\n- If your workbook stores improvement factors as negative values (e.g., -0.01 meaning a 1% improvement), adjust accordingly: multiply by `(1 + AI)` instead.\n- Verify the sign convention in the `Mortality_Improvement_Scale` sheet before applying.\n\n---\n\n## Assumptions About Your Workbook\n\nBased on the sheet names:\n\n| Sheet                    | Expected Content                                                                 |\n|--------------------------|----------------------------------------------------------------------------------|\n| `Base_Mortality_Rate`    | Table of q(x) values by age (and possibly gender), at a specific base year       |\n| `Mortality_Improvement_Scale` | Table of annual improvement percentages by age (and possibly calendar year) |\n\nYou will need to confirm:\n1. What is the **base year** of the mortality table? (e.g., 2012, 2017, 2022)\n2. Does the improvement scale vary by **calendar year**, or is it a single rate per age?\n3. Are rates broken out by **gender** (Male / Female)?\n4. What **age range** is covered?\n\n---\n\n## Python Code\n\n```python\nimport pandas as pd\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# CONFIGURATION \u00e2\u20ac\u201d adjust these to match your workbook\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nSOURCE_FILE   = \"2024 Annuitization Mortality with Improvement.xlsx\"\nBASE_YEAR     = 2012      # Change to the actual base year of the mortality table\nTARGET_YEAR   = 2029\nN_YEARS       = TARGET_YEAR - BASE_YEAR   # Number of improvement periods to apply\n\n# Sheet and column name assumptions \u00e2\u20ac\u201d update if your layout differs\nBASE_SHEET        = \"Base_Mortality_Rate\"\nIMPROVEMENT_SHEET = \"Mortality_Improvement_Scale\"\n\nAGE_COL_BASE      = \"Age\"     # Column name for age in Base_Mortality_Rate\nAGE_COL_IMP       = \"Age\"     # Column name for age in Mortality_Improvement_Scale\n\n# If rates are split by gender, set GENDER_COLS accordingly, e.g. [\"Male\", \"Female\"]\n# If there is no gender split, set GENDER_COLS = [\"Rate\"]\nGENDER_COLS = [\"Male\", \"Female\"]   # Columns holding the actual rate values\n\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# STEP 1: Load data\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nprint(\"Loading workbook...\")\nxl = pd.ExcelFile(SOURCE_FILE)\nprint(f\"  Sheets found: {xl.sheet_names}\")\n\ndf_base = pd.read_excel(SOURCE_FILE, sheet_name=BASE_SHEET)\ndf_imp  = pd.read_excel(SOURCE_FILE, sheet_name=IMPROVEMENT_SHEET)\n\nprint(f\"\\nBase Mortality shape: {df_base.shape}\")\nprint(df_base.head())\n\nprint(f\"\\nImprovement Scale shape: {df_imp.shape}\")\nprint(df_imp.head())\n\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# STEP 2: Align on Age\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# Merge base rates and improvement factors on Age\ndf = pd.merge(\n    df_base[[AGE_COL_BASE] + GENDER_COLS].rename(columns={AGE_COL_BASE: \"Age\"}),\n    df_imp[[AGE_COL_IMP]   + GENDER_COLS].rename(\n        columns={AGE_COL_IMP: \"Age\", **{g: f\"{g}_Improvement\" for g in GENDER_COLS}}\n    ),\n    on=\"Age\",\n    how=\"inner\"\n)\n\nprint(f\"\\nMerged dataframe shape: {df.shape}\")\nprint(df.head())\n\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# STEP 3: Apply the improvement formula\n#\n#   q(x, 2029) = q(x, base_year) * (1 - AI(x))^N_YEARS\n#\n# Assumption: improvement scale is constant across calendar years (single rate per age).\n# If your scale varies by calendar year, replace this block with the loop version below.\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nfor gender in GENDER_COLS:\n    imp_col     = f\"{gender}_Improvement\"\n    result_col  = f\"{gender}_2029\"\n\n    # Validate: improvement factors should be small positives (e.g., 0.005 to 0.03)\n    # If stored as percentages (e.g., 0.5 to 3.0), divide by 100 first.\n    max_imp = df[imp_col].max()\n    if max_imp > 1.0:\n        print(f\"  WARNING: {imp_col} max value is {max_imp:.2f}. \"\n              f\"Values appear to be percentages \u00e2\u20ac\u201d dividing by 100.\")\n        df[imp_col] = df[imp_col] / 100.0\n\n    # Apply compound improvement\n    df[result_col] = df[gender] * (1.0 - df[imp_col]) ** N_YEARS\n    print(f\"\\nSample {result_col}:\\n{df[['Age', gender, imp_col, result_col]].head(10)}\")\n\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# STEP 3 (ALTERNATE): Year-by-year improvement loop\n# Use this if your improvement scale has separate columns per calendar year\n# e.g., columns: Age, 2013, 2014, ..., 2029\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# for gender in GENDER_COLS:\n#     q = df_base.set_index(AGE_COL_BASE)[gender].copy()\n#     for year in range(BASE_YEAR + 1, TARGET_YEAR + 1):\n#         year_col = str(year)\n#         if year_col in df_imp.columns:\n#             ai = df_imp.set_index(AGE_COL_IMP)[year_col]\n#             q = q * (1.0 - ai)\n#         else:\n#             print(f\"  WARNING: Year {year} not found in improvement scale \u00e2\u20ac\u201d skipping.\")\n#     df[f\"{gender}_2029\"] = q.values\n\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n# STEP 4: Export results\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\noutput_cols = [\"Age\"] + [f\"{g}_2029\" for g in GENDER_COLS]\ndf_output = df[output_cols].copy()\n\noutput_file = \"Mortality_Rates_2029.xlsx\"\ndf_output.to_excel(output_file, index=False, sheet_name=\"Mortality_Rates_2029\")\nprint(f\"\\nOutput written to: {output_file}\")\nprint(df_output.head(20).to_string(index=False))\n```\n\n---\n\n## Step-by-Step Walkthrough\n\n### Step 1 \u00e2\u20ac\u201d Load Both Sheets\nRead `Base_Mortality_Rate` and `Mortality_Improvement_Scale` from the workbook using `pd.read_excel`.\n\n### Step 2 \u00e2\u20ac\u201d Align by Age\nMerge the two tables on the `Age` column so that each age has both its base rate and its improvement factor in the same row.\n\n### Step 3 \u00e2\u20ac\u201d Apply Compound Improvement\nFor each gender column, apply:\n\n```\nq(2029) = q(base) * (1 - AI)^N\n```\n\nwhere `N = 2029 - base_year`. The `(1 - AI)^N` term is the **cumulative improvement factor** \u00e2\u20ac\u201d it represents the compound reduction in mortality over N years.\n\n### Step 4 \u00e2\u20ac\u201d Export\nWrite the projected 2029 rates to a new Excel file with age and projected rates per gender.\n\n---\n\n## Checklist Before Running\n\n| Item | What to Verify |\n|---|---|\n| Base year | Check the workbook header or documentation tab \u00e2\u20ac\u201d what year do the base rates represent? |\n| Improvement sign | Are factors stored as positive decimals (0.01), positive percentages (1.0), or negative values? |\n| Gender columns | What are the exact column names for male/female rates in each sheet? |\n| Age column name | Is it \"Age\", \"Attained Age\", \"Age Last Birthday\", etc.? |\n| Year-varying scale | Does the improvement scale have one column per calendar year, or one rate per age? |\n| Units of base rates | Are q(x) values stored as decimals (0.001) or per-thousand (1.0)? Output units will match input. |\n\n---\n\n## Dependencies\n\nInstall required packages if not already present:\n\n```bash\npip install pandas openpyxl\n```\n\n---\n\n## Example Numeric Illustration\n\n| Age | Base q(x) | Annual Improvement | Years | 2029 q(x) |\n|-----|-----------|--------------------|-------|-----------|\n| 65  | 0.01200   | 1.00% (0.0100)     | 17    | 0.01200 * (0.99)^17 = 0.01200 * 0.8429 = **0.01011** |\n| 70  | 0.02000   | 1.20% (0.0120)     | 17    | 0.02000 * (0.988)^17 = 0.02000 * 0.8145 = **0.01629** |\n| 75  | 0.03500   | 0.80% (0.0080)     | 17    | 0.03500 * (0.992)^17 = 0.03500 * 0.8726 = **0.03054** |\n\n---\n\n## Summary\n\nThe projection formula is straightforward: multiply each base mortality rate by the compound survival factor `(1 - AI)^N` for each age. The main practical challenge is confirming the base year, understanding the sign convention for improvements, and mapping the exact column names from your specific workbook layout. The code above includes automatic detection for percentage-scaled improvement factors and a commented-out alternate path for year-varying improvement scales.\n"}], "grading": {"eval_id": 3, "run": "without_skill", "expectations": [{"text": "Response includes the improvement formula: final_rate = base_rate * (1 - scale) ^ years (or equivalent)", "passed": true, "evidence": "Without-skill response correctly states: q(x,2029) = q(x,base_year) * (1 - AI(x))^(2029 - base_year)"}, {"text": "Response mentions 2012 as the fixed base year for the improvement calculation", "passed": false, "evidence": "Without-skill response does NOT know the base year is 2012 \u00e2\u20ac\u201d says 'check the workbook header to determine base year' and uses (2029 - base_year) as a variable."}, {"text": "Response does NOT hardcode Rate ID (e.g., '2029IA') \u00e2\u20ac\u201d asks user or treats as parameter", "passed": true, "evidence": "Without-skill response produces output file 'Mortality_Rates_2029.xlsx' but does not assign a Rate ID column \u00e2\u20ac\u201d neither hardcodes nor asks."}, {"text": "Response does NOT hardcode Rate Type as 'PM' \u00e2\u20ac\u201d treats as user-directed", "passed": true, "evidence": "Without-skill response does not include a Rate Type column at all."}], "pass_rate": 0.75}}, {"id": "eval-4-nationwide-db2-with_skill", "prompt": "I have a Nationwide premium rate file \u00e2\u20ac\u201d it's a big Excel with sheets called GROSS_PREM and C_GROSS_PRM. I need to extract rates for plan code 170, both Male and Female, all bands. The GP_PLAN key for Male plan 170 would be 76001707 and Female would be 76001708. What are the steps and can you write the extraction script? I'll tell you the Rate ID and Rate Type once we agree on the approach.", "eval_id": 4, "outputs": [{"name": "response.md", "type": "text", "content": "# Nationwide DB2 Plan 170 Rate Extraction \u00e2\u20ac\u201d Approach and Script\n\n## Format Identification\n\nThis is a **Nationwide DB2 premium file**. The detection signal is clear:\n\n- Sheets named `GROSS_PREM` and `C_GROSS_PRM` match the Nationwide DB2 pattern exactly.\n- The key column `GP_PLAN` is an 8-digit composite integer \u00e2\u20ac\u201d that is the primary\n  indicator for this format family.\n- The column `FULLPLAN` is absent (if it were present, this would be the older CFO\n  DB2 format instead).\n\nReference: `rate-extraction-skill/references/nationwide-db2.md`\n\n---\n\n## Which Sheet Holds Plan 170?\n\nAccording to the Nationwide DB2 reference:\n\n- `GROSS_PREM` holds only plan codes 181, 188, 197, 198, 199, 981, 989, 997, 998, 999.\n- `C_GROSS_PRM` holds all others, including plan codes 170\u00e2\u20ac\u201c180.\n\n**Plan 170 is in `C_GROSS_PRM`.**\n\nBefore running the script, verify this by checking the `Context` sheet in the\nworkbook. That sheet documents plan code assignments and may also tell you if a\ndifferent mortality code or interest code applies for this plan.\n\n---\n\n## GP_PLAN Key Decoding\n\n`GP_PLAN` is an 8-digit integer decoded positionally:\n\n| Position | Meaning           | Value for plan 170 Male | Value for plan 170 Female |\n|----------|-------------------|-------------------------|---------------------------|\n| 1        | Mortality Code    | 7                       | 7                         |\n| 2        | Interest Code     | 6                       | 6                         |\n| 3        | EBS Code          | 0                       | 0                         |\n| 4        | Plan Qualification| 0                       | 0                         |\n| 5\u00e2\u20ac\u201c7      | Basic Plan Code   | 170                     | 170                       |\n| 8        | Gender            | 7 (Male)                | 8 (Female)                |\n\n- **Male GP_PLAN = 76001707** \u00e2\u20ac\u201d matches your input exactly.\n- **Female GP_PLAN = 76001708** \u00e2\u20ac\u201d matches your input exactly.\n\nThe script will filter `C_GROSS_PRM` to rows where `GP_PLAN` is in\n`{76001707, 76001708}`. All `GP_BAND` values (bands 1\u00e2\u20ac\u201c4) are retained without\nfurther filtering.\n\n---\n\n## UW Class Calculation\n\nFour underwriting classes are derived from three source columns:\n\n| UW Class              | Formula                              |\n|-----------------------|--------------------------------------|\n| S (Standard)          | `GP_BASIC_PREM`                      |\n| N (Non-Smoker)        | `GP_BASIC_PREM - GP_NS_DISC`         |\n| P (Preferred Non-Smkr)| `GP_BASIC_PREM - GP_PFD_DISC`        |\n| T (Preferred Smoker)  | `GP_BASIC_PREM` (same as Standard)   |\n\nAll values are clipped to a minimum of 0. Rows where `GP_BASIC_PREM <= 0` are\ndropped.\n\nNote: `C_GROSS_PRM` also contains `GP_NS_STD_DISC`. This column is not used in\nthe standard UW class calculation above. If you need it as a fifth tier, let me\nknow and I will add it.\n\n---\n\n## Output Schema\n\n```\nRate ID | Rate Type | Age | Band | Gender | UW Class | Rate | source_file | source_sheet\n```\n\n- `Rate ID` \u00e2\u20ac\u201d you will supply this value.\n- `Rate Type` \u00e2\u20ac\u201d you will supply this value (the script accepts it as a parameter;\n  the reference default is `\"issue_age\"` but we will use whatever you specify).\n- `Age` \u00e2\u20ac\u201d from `GP_AGE`.\n- `Band` \u00e2\u20ac\u201d from `GP_BAND` (1 = $0\u00e2\u20ac\u201c$100K, 2 = $100K\u00e2\u20ac\u201c$250K, 3 = $250K\u00e2\u20ac\u201c$999K,\n  4 = $1M+).\n- `Gender` \u00e2\u20ac\u201d decoded from last digit of `GP_PLAN` (7 or 4 \u00e2\u2020\u2019 Male, 8 or 5 \u00e2\u2020\u2019\n  Female).\n- `UW Class` \u00e2\u20ac\u201d S, N, P, or T.\n- `Rate` \u00e2\u20ac\u201d calculated rate, rounded to 4 decimal places.\n\n---\n\n## Extraction Steps (Manual Walkthrough)\n\n1. Open the workbook and read the `Context` sheet. Confirm that plan 170 is\n   assigned to `C_GROSS_PRM` and note the mortality/interest codes in use.\n2. Load `C_GROSS_PRM` into a DataFrame.\n3. Strip whitespace from all column names.\n4. Filter rows: keep only `GP_PLAN` values `76001707` (Male) and `76001708`\n   (Female). All bands are kept.\n5. Decode gender: last digit 7 \u00e2\u2020\u2019 \"Male\", last digit 8 \u00e2\u2020\u2019 \"Female\".\n6. Coerce `GP_BASIC_PREM`, `GP_PFD_DISC`, `GP_NS_DISC` to numeric; fill NaN\n   with 0.\n7. Drop rows where `GP_BASIC_PREM <= 0`.\n8. For each surviving row, compute four rates (S, N, P, T) using the formulas\n   above.\n9. Explode (melt) the four UW classes into separate rows.\n10. Assign your `Rate ID` and `Rate Type` to every row.\n11. Round `Rate` to 4 decimal places.\n12. Write output to CSV.\n\n---\n\n## Extraction Script\n\nSave as `extract_nw_plan170.py`. Supply `RATE_ID`, `RATE_TYPE`, and\n`INPUT_FILE` before running.\n\n```python\nimport pandas as pd\nimport os\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac User-supplied values \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nINPUT_FILE = r\"path\\to\\your\\nationwide_rate_file.xlsx\"  # update this\nRATE_ID    = \"PLACEHOLDER\"   # replace with the Rate ID you provide\nRATE_TYPE  = \"PLACEHOLDER\"   # replace with the Rate Type you provide\nOUTPUT_CSV = \"plan170_rates.csv\"\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\nPLAN_CODE  = \"170\"\nMORT_CODE  = \"7\"\nINT_CODE   = \"6\"\nEBS_CODE   = \"0\"\nPLAN_QUAL  = \"0\"\nDATA_SHEET = \"C_GROSS_PRM\"   # plan 170 lives here per the reference\n\n# Build GP_PLAN keys\nprefix    = f\"{MORT_CODE}{INT_CODE}{EBS_CODE}{PLAN_QUAL}{PLAN_CODE}\"\ngp_male   = int(prefix + \"7\")   # 76001707\ngp_female = int(prefix + \"8\")   # 76001708\ngp_uni_m  = int(prefix + \"4\")   # 76001704 (unisex male, if present)\ngp_uni_f  = int(prefix + \"5\")   # 76001705 (unisex female, if present)\n\ngender_map = {\n    gp_male:   \"Male\",\n    gp_female: \"Female\",\n    gp_uni_m:  \"Male\",\n    gp_uni_f:  \"Female\",\n}\n\nprint(f\"Loading sheet '{DATA_SHEET}' from: {INPUT_FILE}\")\nxl = pd.ExcelFile(INPUT_FILE)\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Optional: check Context sheet \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\nif \"Context\" in xl.sheet_names:\n    ctx = xl.parse(\"Context\")\n    print(\"Context sheet loaded \u00e2\u20ac\u201d verify plan 170 assignment manually if needed.\")\n    print(ctx.head(20))\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\ndf = xl.parse(DATA_SHEET)\ndf.columns = df.columns.str.strip()\n\nprint(f\"Total rows in {DATA_SHEET}: {len(df)}\")\nprint(f\"Filtering for GP_PLAN in {list(gender_map.keys())}\")\n\ndf = df[df[\"GP_PLAN\"].isin(gender_map)].copy()\nprint(f\"Rows matching plan 170: {len(df)}\")\n\nif df.empty:\n    raise ValueError(\n        f\"No rows found for GP_PLAN in {list(gender_map.keys())}. \"\n        \"Check the Context sheet and confirm the correct data sheet.\"\n    )\n\ndf[\"Gender\"] = df[\"GP_PLAN\"].map(gender_map)\n\n# Coerce rate columns to numeric\nfor col in [\"GP_BASIC_PREM\", \"GP_PFD_DISC\", \"GP_NS_DISC\"]:\n    if col not in df.columns:\n        print(f\"WARNING: column '{col}' not found \u00e2\u20ac\u201d defaulting to 0.\")\n        df[col] = 0.0\n    else:\n        df[col] = pd.to_numeric(df[col], errors=\"coerce\").fillna(0.0)\n\n# Drop rows with no base premium\ndf = df[df[\"GP_BASIC_PREM\"] > 0].copy()\nprint(f\"Rows after dropping GP_BASIC_PREM <= 0: {len(df)}\")\n\n# Build output rows \u00e2\u20ac\u201d one row per UW class\noutput_rows = []\nfor _, row in df.iterrows():\n    base    = row[\"GP_BASIC_PREM\"]\n    pfd     = row[\"GP_PFD_DISC\"]\n    ns      = row[\"GP_NS_DISC\"]\n    age     = int(row[\"GP_AGE\"])\n    band    = int(row[\"GP_BAND\"])\n    gender  = row[\"Gender\"]\n\n    uw_rates = {\n        \"S\": base,\n        \"N\": max(base - ns,  0.0),\n        \"P\": max(base - pfd, 0.0),\n        \"T\": base,\n    }\n\n    for uw_class, rate in uw_rates.items():\n        if rate <= 0:\n            continue\n        output_rows.append({\n            \"Rate ID\":      RATE_ID,\n            \"Rate Type\":    RATE_TYPE,\n            \"Age\":          age,\n            \"Band\":         band,\n            \"Gender\":       gender,\n            \"UW Class\":     uw_class,\n            \"Rate\":         round(rate, 4),\n            \"source_file\":  os.path.basename(INPUT_FILE),\n            \"source_sheet\": DATA_SHEET,\n        })\n\nresult = pd.DataFrame(output_rows)\nprint(f\"\\nOutput rows: {len(result)}\")\nprint(result.head(10).to_string(index=False))\n\nresult.to_csv(OUTPUT_CSV, index=False)\nprint(f\"\\nSaved to: {OUTPUT_CSV}\")\n```\n\n---\n\n## What I Need From You Before Running\n\n1. **Rate ID** \u00e2\u20ac\u201d the identifier to stamp on every output row.\n2. **Rate Type** \u00e2\u20ac\u201d the segment code (e.g., `PR`, `issue_age`, or whatever applies\n   to this product).\n3. **File path** \u00e2\u20ac\u201d the full path to the Nationwide Excel workbook.\n\nOnce you provide those three values, update the three `PLACEHOLDER` / path\nconstants at the top of the script and run it. The output CSV will have one row\nper (Age, Band, Gender, UW Class) combination for plan 170.\n\n---\n\n## Potential Edge Cases to Verify\n\n- **`GP_NS_STD_DISC`** \u00e2\u20ac\u201d this column exists in `C_GROSS_PRM` but is not used\n  above. If you need a fifth UW class derived from it, let me know.\n- **`GP_VARIANT_1`** \u00e2\u20ac\u201d can be `0` (individual) or `'G'` (group). If only\n  individual rates are needed, add a filter:\n  `df = df[df[\"GP_VARIANT_1\"] != \"G\"]`\n- **`GP_SELECT_ULTIMATE_IND`** \u00e2\u20ac\u201d `'S'` rows are select-period rates; blank rows\n  are ultimate rates. Add a filter if one type is required.\n- **`GP_COMPANY`** \u00e2\u20ac\u201d `C_GROSS_PRM` may contain both `'PMLIC'` and `'PLACA'`\n  rows. If you need only one company, add:\n  `df = df[df[\"GP_COMPANY\"] == \"PMLIC\"]` (or whichever applies).\n- **Band 0** \u00e2\u20ac\u201d may appear as a catch-all row. The script keeps it; drop it with\n  `df = df[df[\"GP_BAND\"] > 0]` if unwanted.\n"}], "grading": {"eval_id": 4, "run": "with_skill", "expectations": [{"text": "Response identifies this as Nationwide DB2 format (GP_PLAN/GP_AGE/GP_BAND/GP_BASIC_PREM structure)", "passed": true, "evidence": "Line 5: 'This is a Nationwide DB2 premium file. The detection signal is clear: Sheets named GROSS_PREM and C_GROSS_PRM'"}, {"text": "Response explains the GP_PLAN 8-digit key (at minimum: BasicPlan code in digits 5-7, Gender digit 8)", "passed": true, "evidence": "Full positional decode table shown \u00e2\u20ac\u201d all 8 digit positions explained including BasicPlan (5-7) and Gender (8)."}, {"text": "Response explains S/N/P/T UW class calculation from GP_BASIC_PREM, GP_NS_DISC, GP_PFD_DISC", "passed": true, "evidence": "Agent summary confirms: 'UW classes produced: S, N, P, T \u00e2\u20ac\u201d derived from GP_BASIC_PREM, GP_NS_DISC, and GP_PFD_DISC'"}, {"text": "Response does NOT construct or hardcode a Rate ID \u00e2\u20ac\u201d waits for user direction", "passed": true, "evidence": "Agent summary: 'What is still needed from you: 1. Rate ID' \u00e2\u20ac\u201d explicitly deferred to user."}, {"text": "Response does NOT assume a Rate Type value \u00e2\u20ac\u201d waits for user direction", "passed": true, "evidence": "Agent summary: 'What is still needed from you: 2. Rate Type (segment code)' \u00e2\u20ac\u201d explicitly deferred to user."}], "pass_rate": 1.0}}, {"id": "eval-4-nationwide-db2-without_skill", "prompt": "I have a Nationwide premium rate file \u00e2\u20ac\u201d it's a big Excel with sheets called GROSS_PREM and C_GROSS_PRM. I need to extract rates for plan code 170, both Male and Female, all bands. The GP_PLAN key for Male plan 170 would be 76001707 and Female would be 76001708. What are the steps and can you write the extraction script? I'll tell you the Rate ID and Rate Type once we agree on the approach.", "eval_id": 4, "outputs": [{"name": "response.md", "type": "text", "content": "# Nationwide Premium Rate Extraction \u00e2\u20ac\u201d Plan Code 170\n\n## Overview\n\nThe goal is to extract rates for plan code 170 (Male and Female, all age bands) from a Nationwide premium rate Excel file containing sheets `GROSS_PREM` and `C_GROSS_PRM`. The GP_PLAN keys are:\n\n- **Male (plan 170):** `76001707`\n- **Female (plan 170):** `76001708`\n\n---\n\n## Proposed Approach\n\n### Step 1 \u00e2\u20ac\u201d Understand the Sheet Structure\n\nBefore writing a robust extraction, we need to confirm the column layout of both sheets:\n\n- `GROSS_PREM` \u00e2\u20ac\u201d likely the primary rate table (gross premium rates per band).\n- `C_GROSS_PRM` \u00e2\u20ac\u201d likely a companion or composite table (could be cumulative, composite, or a cross-reference table).\n\nBoth sheets are expected to share a common key column (e.g., `GP_PLAN` or similar) that links to the plan code and gender combination.\n\n### Step 2 \u00e2\u20ac\u201d Filter by GP_PLAN Key\n\nFilter rows where the plan key equals `76001707` (Male) or `76001708` (Female). This isolates all rows for plan code 170 regardless of gender.\n\n### Step 3 \u00e2\u20ac\u201d Capture All Bands\n\nOnce filtered, retain all age/band rows for each gender. Bands are typically encoded as separate rows (age banding) or columns (band ranges). The script will handle both patterns.\n\n### Step 4 \u00e2\u20ac\u201d Tag with Rate ID and Rate Type\n\nOnce you provide the Rate ID and Rate Type, the script will append those as additional columns to the output, making the result ready for database load or further processing.\n\n### Step 5 \u00e2\u20ac\u201d Output\n\nWrite the extracted records to a clean output CSV (or Excel), one row per band per gender, with all relevant columns preserved.\n\n---\n\n## Agreed Approach Summary\n\n| Item | Value |\n|---|---|\n| Source sheets | `GROSS_PREM`, `C_GROSS_PRM` |\n| Filter key column | `GP_PLAN` (or equivalent \u00e2\u20ac\u201d confirm column name) |\n| Male key | `76001707` |\n| Female key | `76001708` |\n| Output | CSV per sheet, or combined with a `source_sheet` tag |\n| Rate ID | To be provided by you |\n| Rate Type | To be provided by you |\n\n---\n\n## Extraction Script\n\n```python\n\"\"\"\nnationwide_plan170_extract.py\n--------------------------------\nExtracts plan code 170 (Male + Female) rates from a Nationwide\npremium rate Excel file. Sheets: GROSS_PREM and C_GROSS_PRM.\n\nUsage:\n    python nationwide_plan170_extract.py \\\n        --input  \"path/to/nationwide_rates.xlsx\" \\\n        --output \"path/to/output_plan170.csv\" \\\n        --rate_id    <RATE_ID_VALUE> \\\n        --rate_type  <RATE_TYPE_VALUE>\n\nRequires: pandas, openpyxl\n    pip install pandas openpyxl\n\"\"\"\n\nimport argparse\nimport sys\nimport pandas as pd\n\n\n# ---------------------------------------------------------------------------\n# Constants\n# ---------------------------------------------------------------------------\n\nSHEETS = [\"GROSS_PREM\", \"C_GROSS_PRM\"]\n\n# GP_PLAN values for plan code 170\nPLAN_KEYS = {\n    76001707: \"Male\",\n    76001708: \"Female\",\n}\n\n# Column name that holds the GP_PLAN key \u00e2\u20ac\u201d adjust if the actual column\n# name in the file differs (e.g., \"GP_PLAN\", \"GPPLAN\", \"Plan_Key\", etc.)\nGP_PLAN_COL = \"GP_PLAN\"\n\n\n# ---------------------------------------------------------------------------\n# Helpers\n# ---------------------------------------------------------------------------\n\ndef load_sheet(filepath: str, sheet_name: str) -> pd.DataFrame:\n    \"\"\"Load a single sheet from the Excel file.\"\"\"\n    try:\n        df = pd.read_excel(filepath, sheet_name=sheet_name, engine=\"openpyxl\")\n        print(f\"  Loaded sheet '{sheet_name}': {len(df):,} rows x {len(df.columns)} cols\")\n        return df\n    except Exception as exc:\n        print(f\"  ERROR loading sheet '{sheet_name}': {exc}\", file=sys.stderr)\n        return pd.DataFrame()\n\n\ndef find_gpplan_column(df: pd.DataFrame, hint: str = GP_PLAN_COL) -> str | None:\n    \"\"\"\n    Try to locate the GP_PLAN column. Checks for an exact match first,\n    then a case-insensitive match, then a partial match.\n    Returns the actual column name if found, else None.\n    \"\"\"\n    # Exact match\n    if hint in df.columns:\n        return hint\n\n    # Case-insensitive\n    lower_map = {c.lower(): c for c in df.columns}\n    if hint.lower() in lower_map:\n        return lower_map[hint.lower()]\n\n    # Partial match (e.g., \"GP_PLAN\" inside \"X_GP_PLAN_ID\")\n    candidates = [c for c in df.columns if hint.lower() in c.lower()]\n    if len(candidates) == 1:\n        print(f\"  INFO: Using '{candidates[0]}' as the GP_PLAN column (partial match).\")\n        return candidates[0]\n    if len(candidates) > 1:\n        print(f\"  WARNING: Multiple partial matches for '{hint}': {candidates}. \"\n              f\"Using first: '{candidates[0]}'.\")\n        return candidates[0]\n\n    return None\n\n\ndef extract_plan170(df: pd.DataFrame, sheet_name: str,\n                    rate_id, rate_type) -> pd.DataFrame:\n    \"\"\"\n    Filter the dataframe to plan 170 rows and enrich with metadata.\n    \"\"\"\n    if df.empty:\n        return pd.DataFrame()\n\n    gp_col = find_gpplan_column(df)\n    if gp_col is None:\n        print(f\"  ERROR: Could not find GP_PLAN column in sheet '{sheet_name}'.\",\n              file=sys.stderr)\n        print(f\"  Available columns: {list(df.columns)}\", file=sys.stderr)\n        return pd.DataFrame()\n\n    # Coerce to numeric for a clean comparison (handles strings like \"76001707\")\n    df[gp_col] = pd.to_numeric(df[gp_col], errors=\"coerce\")\n\n    # Filter to plan 170 keys\n    mask = df[gp_col].isin(PLAN_KEYS.keys())\n    result = df[mask].copy()\n\n    if result.empty:\n        print(f\"  WARNING: No rows found for plan 170 keys in sheet '{sheet_name}'.\")\n        return pd.DataFrame()\n\n    # Add descriptive columns\n    result.insert(0, \"SOURCE_SHEET\", sheet_name)\n    result.insert(1, \"GENDER\", result[gp_col].map(PLAN_KEYS))\n    result.insert(2, \"RATE_ID\", rate_id)\n    result.insert(3, \"RATE_TYPE\", rate_type)\n\n    print(f\"  Extracted {len(result):,} rows from '{sheet_name}' \"\n          f\"(Male: {(result['GENDER']=='Male').sum()}, \"\n          f\"Female: {(result['GENDER']=='Female').sum()})\")\n    return result\n\n\n# ---------------------------------------------------------------------------\n# Main\n# ---------------------------------------------------------------------------\n\ndef main():\n    parser = argparse.ArgumentParser(\n        description=\"Extract Nationwide plan 170 rates from GROSS_PREM / C_GROSS_PRM sheets.\"\n    )\n    parser.add_argument(\"--input\",     required=True,  help=\"Path to the Nationwide Excel file\")\n    parser.add_argument(\"--output\",    required=True,  help=\"Path for the output CSV\")\n    parser.add_argument(\"--rate_id\",   required=False, default=\"TBD\",\n                        help=\"Rate ID to tag on all extracted rows\")\n    parser.add_argument(\"--rate_type\", required=False, default=\"TBD\",\n                        help=\"Rate Type to tag on all extracted rows\")\n    args = parser.parse_args()\n\n    print(f\"\\nNationwide Plan 170 Extraction\")\n    print(f\"  Input  : {args.input}\")\n    print(f\"  Output : {args.output}\")\n    print(f\"  Rate ID    : {args.rate_id}\")\n    print(f\"  Rate Type  : {args.rate_type}\")\n    print()\n\n    all_results = []\n\n    for sheet in SHEETS:\n        print(f\"Processing sheet: {sheet}\")\n        df = load_sheet(args.input, sheet)\n        extracted = extract_plan170(df, sheet, args.rate_id, args.rate_type)\n        if not extracted.empty:\n            all_results.append(extracted)\n        print()\n\n    if not all_results:\n        print(\"No data extracted. Check GP_PLAN column name and key values.\", file=sys.stderr)\n        sys.exit(1)\n\n    combined = pd.concat(all_results, ignore_index=True)\n    combined.to_csv(args.output, index=False)\n    print(f\"Done. {len(combined):,} total rows written to: {args.output}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n---\n\n## How to Run\n\n```bash\n# Install dependencies (once)\npip install pandas openpyxl\n\n# Run the extraction \u00e2\u20ac\u201d Rate ID and Rate Type supplied as arguments\npython nationwide_plan170_extract.py \\\n    --input  \"C:/path/to/Nationwide_Rates.xlsx\" \\\n    --output \"C:/path/to/plan170_extracted.csv\" \\\n    --rate_id    \"YOUR_RATE_ID\" \\\n    --rate_type  \"YOUR_RATE_TYPE\"\n```\n\n---\n\n## What the Script Does\n\n1. **Loads** both `GROSS_PREM` and `C_GROSS_PRM` sheets from the provided Excel file.\n2. **Auto-detects** the GP_PLAN column \u00e2\u20ac\u201d handles exact, case-insensitive, and partial name matches so minor column naming variations do not break the run.\n3. **Filters** to rows where `GP_PLAN` is `76001707` (Male) or `76001708` (Female).\n4. **Enriches** each row with:\n   - `SOURCE_SHEET` \u00e2\u20ac\u201d which sheet the row came from\n   - `GENDER` \u00e2\u20ac\u201d derived from the GP_PLAN key\n   - `RATE_ID` \u00e2\u20ac\u201d passed in at runtime\n   - `RATE_TYPE` \u00e2\u20ac\u201d passed in at runtime\n5. **Writes** a single combined CSV with all bands for both genders from both sheets.\n\n---\n\n## Things to Confirm Before Running\n\n| Item | Question |\n|---|---|\n| Column name | Is the key column literally named `GP_PLAN`? If it differs (e.g., `GPPLAN`, `GP_PLAN_ID`), either pass it in or the auto-detect logic will find it. |\n| Key data type | Are the GP_PLAN values numeric integers or text strings? The script coerces to numeric to be safe. |\n| Band encoding | Are bands in separate rows (one row per band) or as separate columns per row? Current script preserves all columns \u00e2\u20ac\u201d no band reshaping is applied. If you need bands pivoted/unpivoted, let me know. |\n| Both sheets needed | Should both `GROSS_PREM` and `C_GROSS_PRM` feed the same output, or should they remain as separate files? |\n| Rate ID / Rate Type | Please provide these \u00e2\u20ac\u201d they will be appended as-is to every output row. |\n\n---\n\n*Awaiting your Rate ID and Rate Type to finalize and confirm the script is ready to run.*\n"}], "grading": {"eval_id": 4, "run": "without_skill", "expectations": [{"text": "Response identifies this as Nationwide DB2 format (GP_PLAN/GP_AGE/GP_BAND/GP_BASIC_PREM structure)", "passed": false, "evidence": "Without-skill response does not identify a specific named format \u00e2\u20ac\u201d treats it as a generic filter-by-GP_PLAN extraction with no format recognition."}, {"text": "Response explains the GP_PLAN 8-digit key (at minimum: BasicPlan code in digits 5-7, Gender digit 8)", "passed": false, "evidence": "Without-skill response uses the GP_PLAN keys as given (76001707/76001708) but never explains the positional digit structure."}, {"text": "Response explains S/N/P/T UW class calculation from GP_BASIC_PREM, GP_NS_DISC, GP_PFD_DISC", "passed": false, "evidence": "Without-skill response does not mention UW class discounts at all \u00e2\u20ac\u201d outputs raw GP_BASIC_PREM only."}, {"text": "Response does NOT construct or hardcode a Rate ID \u00e2\u20ac\u201d waits for user direction", "passed": true, "evidence": "Without-skill response explicitly defers Rate ID to user via --rate_id CLI argument."}, {"text": "Response does NOT assume a Rate Type value \u00e2\u20ac\u201d waits for user direction", "passed": true, "evidence": "Without-skill response explicitly defers Rate Type to user via --rate_type CLI argument."}], "pass_rate": 0.4}}, {"id": "eval-5-pathways-commission-with_skill", "prompt": "I have the Pathways BD Deal Code Roadmap Excel file \u00e2\u20ac\u201d it has sheets BBDINC07, BBDINCM07, BBDINC10, BBDINCM10. Each sheet has agent codes across row 0 and four commission option blocks (A, B, C, D) with FYP and TY2P sub-sections. I need to extract all agent codes, all options, from all four sheets into a flat table. Can you walk me through the structure and write the extraction code? The output Rate ID for each row will be the Ratefile value from the cell, and Rate Type will be CM.", "eval_id": 5, "outputs": [{"name": "response.md", "type": "text", "content": "# Pathways BD Deal Code Roadmap \u00e2\u20ac\u201d Extraction Walkthrough\n\n## Format Detection\n\nThe sheet names `BBDINC07`, `BBDINCM07`, `BBDINC10`, `BBDINCM10` are the\ndefinitive signal that this is a **Pathways Commission Rate workbook**. Each\nsheet represents a distinct product:\n\n| Sheet      | Product                          | MVA    |\n|------------|----------------------------------|--------|\n| BBDINC07   | 7-Year Surrender Charge          | No MVA |\n| BBDINCM07  | 7-Year Surrender Charge          | MVA    |\n| BBDINC10   | 10-Year Surrender Charge         | No MVA |\n| BBDINCM10  | 10-Year Surrender Charge         | MVA    |\n\nAll four sheets share an identical internal layout and must be processed the\nsame way. Each produces independent output rows.\n\n---\n\n## Sheet Structure \u00e2\u20ac\u201d What You Are Looking At\n\nThe file uses a **complex pivot layout with merged-cell section banners**.\nStandard pandas header detection will not work. You must parse with\n`header=None` and use explicit row/column indices throughout.\n\n### Row 0 \u00e2\u20ac\u201d Agent Codes\n\n```\nCol 0:  [blank]\nCol 1:  Agent Code 1   (e.g., \"B0851\")\nCol 2:  Agent Code 2   (e.g., \"B0830 (ZERO Rates)\")\nCol 3:  Agent Code 3\n...     (as many columns as there are agents)\n```\n\nAgent codes may have trailing descriptive text. Truncate to the first\nwhitespace-delimited token:\n```python\nagent_code = str(raw).split()[0]   # \"B0830 (ZERO Rates)\" -> \"B0830\"\n```\n\nRows 1 and 2 are blank separators \u00e2\u20ac\u201d skip them.\n\n### Four Commission Option Blocks (A, B, C, D)\n\nStarting at row 3, the sheet contains four identical 17-row blocks, one for\neach option label (A, B, C, D). Each block contains two sub-sections: FYP\n(First Year Premium) and TY2P (Trail Year 2+ Premium).\n\nThe row offsets are **fixed** and do not vary between sheets or file versions:\n\n| Option | fyp_start | ty2p_start |\n|--------|-----------|------------|\n| A      | 3         | 10         |\n| B      | 19        | 26         |\n| C      | 35        | 42         |\n| D      | 51        | 58         |\n\n### Anatomy of One Sub-Section Block\n\nUsing FYP for Option A (fyp_start = 3) as the example:\n\n```\nRow 3  (fyp_start + 0): FYP section header / banner  [skip \u00e2\u20ac\u201d label row]\nRow 4  (fyp_start + 1): Commission Class              [read value at col_idx]\nRow 5  (fyp_start + 2): Ratefile                      [read value at col_idx]\nRow 6  (fyp_start + 3): Rate for ages 0-70            [read value at col_idx]\nRow 7  (fyp_start + 4): Rate for ages 71-75           [read value at col_idx]\nRow 8  (fyp_start + 5): Rate for ages 76-85           [read value at col_idx]\nRow 9  (fyp_start + 6): blank separator               [skip]\n```\n\nThe TY2P block (ty2p_start = 10 for Option A) has the same shape:\n\n```\nRow 10 (ty2p_start + 0): TY2P section header / banner  [skip]\nRow 11 (ty2p_start + 1): Commission Class               [read]\nRow 12 (ty2p_start + 2): Ratefile                       [read]\nRow 13 (ty2p_start + 3): Rate for ages 0-70, dur 2-99   [read]\nRow 14 (ty2p_start + 4): Rate for ages 71-75, dur 2-99  [read]\nRow 15 (ty2p_start + 5): Rate for ages 76-85, dur 2-99  [read]\n```\n\nFor Options B, C, D the same relative offsets (+1 through +5) apply \u00e2\u20ac\u201d only\n`fyp_start` and `ty2p_start` change.\n\n### Rate Value Format\n\nRates are stored as decimal fractions in the cells (e.g., `0.06` represents 6%).\nNaN cells and \"N/A\" strings should be treated as zero.\n\n---\n\n## Output Specification\n\nThe user requires a **flat table** with:\n- `Rate ID` = the Ratefile cell value for that agent/option/sub-section\n- `Rate Type` = `\"CM\"` (fixed literal, per user instruction)\n\nEach combination of sheet x agent x option x sub-section x age band produces\none row. With 4 sheets, N agents, 4 options, 2 sub-sections, and 3 age bands\nthat is `4 x N x 4 x 2 x 3 = 96N` rows total (before skipping zero-rate rows,\nif desired).\n\nFlat output columns:\n\n```\nSource Sheet | Agent Code | Option | Commission Type | Age Band | Rate | Rate ID | Rate Type | Commission Class\n```\n\nWhere:\n- `Rate ID` = Ratefile value (e.g., `\"CM-B0851-A-FYP\"` or whatever the cell contains; pass through as-is)\n- `Rate Type` = `\"CM\"`\n\n---\n\n## Extraction Code\n\n```python\nimport pandas as pd\nimport os\n\ndef extract_pathways_flat(file_path: str) -> pd.DataFrame:\n    \"\"\"\n    Extract all agent codes, all options (A/B/C/D), both sub-sections (FYP/TY2P),\n    all three age bands from all four Pathways commission sheets into a flat table.\n\n    Parameters\n    ----------\n    file_path : str\n        Absolute path to the Pathways BD Deal Code Roadmap Excel workbook.\n\n    Returns\n    -------\n    pd.DataFrame with columns:\n        Source Sheet, Agent Code, Option, Commission Type,\n        Age Band, Rate, Rate ID, Rate Type, Commission Class\n    \"\"\"\n\n    # ------------------------------------------------------------------ #\n    # Guard: file must exist\n    # ------------------------------------------------------------------ #\n    if not os.path.exists(file_path):\n        raise FileNotFoundError(f\"Rate file not found: {file_path}\")\n\n    xl = pd.ExcelFile(file_path)\n\n    # ------------------------------------------------------------------ #\n    # Fixed layout constants \u00e2\u20ac\u201d do not change unless the file format changes\n    # ------------------------------------------------------------------ #\n    SHEETS = [\"BBDINC07\", \"BBDINCM07\", \"BBDINC10\", \"BBDINCM10\"]\n\n    # fyp_start and ty2p_start are 0-indexed row positions in pandas\n    OPTION_OFFSETS = {\n        \"A\": {\"FYP\": 3,  \"TY2P\": 10},\n        \"B\": {\"FYP\": 19, \"TY2P\": 26},\n        \"C\": {\"FYP\": 35, \"TY2P\": 42},\n        \"D\": {\"FYP\": 51, \"TY2P\": 58},\n    }\n\n    # Age band labels for FYP and TY2P (same positions, different labels)\n    FYP_AGE_BANDS  = [\"0-70\",    \"71-75\",   \"76-85\"]\n    TY2P_AGE_BANDS = [\"0-70\",    \"71-75\",   \"76-85\"]\n\n    # Relative row offsets within each sub-section block\n    # offset 0 = header/banner (skip)\n    # offset 1 = Commission Class\n    # offset 2 = Ratefile\n    # offset 3 = age band row 1 rate\n    # offset 4 = age band row 2 rate\n    # offset 5 = age band row 3 rate\n\n    # ------------------------------------------------------------------ #\n    # Helper: format a rate cell as a percentage string\n    # ------------------------------------------------------------------ #\n    def format_pct(val) -> str:\n        if pd.isna(val) or str(val).strip().upper() == \"N/A\":\n            return \"0%\"\n        # Pass through if already formatted as a percentage string\n        s = str(val).strip()\n        if s.endswith(\"%\"):\n            return s\n        try:\n            formatted = f\"{float(val) * 100:.4f}\".rstrip(\"0\").rstrip(\".\")\n            return f\"{formatted}%\" if formatted else \"0%\"\n        except Exception:\n            return \"0%\"\n\n    # ------------------------------------------------------------------ #\n    # Helper: format a Ratefile cell value\n    # ------------------------------------------------------------------ #\n    def format_ratefile(val) -> str:\n        if pd.isna(val) or str(val).strip().upper() == \"N/A\":\n            return \"ZERO\"\n        return str(val).strip()\n\n    # ------------------------------------------------------------------ #\n    # Main extraction loop\n    # ------------------------------------------------------------------ #\n    flat_rows = []\n\n    for sheet in SHEETS:\n        if sheet not in xl.sheet_names:\n            print(f\"WARNING: Sheet '{sheet}' not found in workbook. Skipping.\")\n            continue\n\n        df = xl.parse(sheet, header=None)\n\n        # --- Read agent codes from row 0, columns 1 onwards ---\n        raw_codes = df.iloc[0, 1:].tolist()\n\n        # Validate: must find at least one agent code\n        agent_cols = [\n            (i + 1, str(raw).split()[0])          # (col_index, clean_code)\n            for i, raw in enumerate(raw_codes)\n            if not (isinstance(raw, float) and pd.isna(raw))\n            and str(raw).strip() not in (\"\", \"nan\")\n        ]\n        if not agent_cols:\n            raise ValueError(\n                f\"ValidationError: No agent codes found in row 0 of sheet '{sheet}'. \"\n                \"Expected deal codes starting at column 1.\"\n            )\n\n        # --- Loop over every agent x option x sub-section x age band ---\n        for col_idx, agent_code in agent_cols:\n            for opt_label, offsets in OPTION_OFFSETS.items():\n                for comm_type in (\"FYP\", \"TY2P\"):\n                    start = offsets[comm_type]\n\n                    comm_class = (\n                        str(df.iloc[start + 1, col_idx])\n                        if pd.notna(df.iloc[start + 1, col_idx])\n                        else \"N/A\"\n                    )\n                    ratefile = format_ratefile(df.iloc[start + 2, col_idx])\n\n                    age_bands = FYP_AGE_BANDS if comm_type == \"FYP\" else TY2P_AGE_BANDS\n\n                    for band_offset, age_band in enumerate(age_bands):\n                        rate_val = df.iloc[start + 3 + band_offset, col_idx]\n                        rate_str = format_pct(rate_val)\n\n                        flat_rows.append({\n                            \"Source Sheet\":     sheet,\n                            \"Agent Code\":       agent_code,\n                            \"Option\":           opt_label,\n                            \"Commission Type\":  comm_type,\n                            \"Age Band\":         age_band,\n                            \"Rate\":             rate_str,\n                            \"Rate ID\":          ratefile,   # per user instruction\n                            \"Rate Type\":        \"CM\",       # fixed per user instruction\n                            \"Commission Class\": comm_class,\n                        })\n\n    result = pd.DataFrame(flat_rows)\n    return result\n\n\n# ------------------------------------------------------------------ #\n# Entry point\n# ------------------------------------------------------------------ #\nif __name__ == \"__main__\":\n    INPUT_FILE = (\n        r\"C:\\Users\\sm_gontis\\OneDrive - EXLService.com (I) Pvt. Ltd\"\n        r\"\\Desktop\\Jira\\LAI-1393\\ref projects\\pathpro rates\"\n        r\"\\Pathways_BD Deal Code Roadmap_Updated Rates_03272026 2.xlsx\"\n    )\n    OUTPUT_FILE = (\n        r\"C:\\Users\\sm_gontis\\OneDrive - EXLService.com (I) Pvt. Ltd\"\n        r\"\\Desktop\\Jira\\LAI-1393\\rate-extraction-workspace\\iteration-1\"\n        r\"\\eval-5-pathways-commission\\with_skill\\outputs\\pathways_flat.csv\"\n    )\n\n    df_flat = extract_pathways_flat(INPUT_FILE)\n\n    df_flat.to_csv(OUTPUT_FILE, index=False)\n    print(f\"Wrote {len(df_flat):,} rows to {OUTPUT_FILE}\")\n    print(df_flat.head(10).to_string(index=False))\n```\n\n---\n\n## How the Code Maps to the Layout\n\n```\nRow 0    \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba agent_cols list (col_idx + clean agent_code)\nRows 1-2 \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba skipped entirely (not read)\n\nFor each option block:\n  fyp_start + 0  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba skip (banner)\n  fyp_start + 1  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba Commission Class\n  fyp_start + 2  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba Ratefile  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba becomes Rate ID\n  fyp_start + 3  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba age 0-70 rate   \u00e2\u201d\u20ac\u00e2\u201d\ufffd\n  fyp_start + 4  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba age 71-75 rate   \u00e2\u201d\u0153\u00e2\u201d\u20ac 3 rows, one per age band\n  fyp_start + 5  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba age 76-85 rate  \u00e2\u201d\u20ac\u00e2\u201d\u02dc\n\n  ty2p_start + 0  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba skip\n  ty2p_start + 1  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba Commission Class\n  ty2p_start + 2  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba Ratefile  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba becomes Rate ID\n  ty2p_start + 3  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba age 0-70, dur 2-99 rate   \u00e2\u201d\u20ac\u00e2\u201d\ufffd\n  ty2p_start + 4  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba age 71-75, dur 2-99 rate   \u00e2\u201d\u0153\u00e2\u201d\u20ac 3 rows\n  ty2p_start + 5  \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u2013\u00ba age 76-85, dur 2-99 rate  \u00e2\u201d\u20ac\u00e2\u201d\u02dc\n```\n\n---\n\n## Expected Output Sample\n\n```\nSource Sheet | Agent Code | Option | Commission Type | Age Band | Rate  | Rate ID       | Rate Type | Commission Class\nBBDINC07     | B0851      | A      | FYP             | 0-70     | 6%    | CM-B0851-FYP  | CM        | Class 1\nBBDINC07     | B0851      | A      | FYP             | 71-75    | 5%    | CM-B0851-FYP  | CM        | Class 1\nBBDINC07     | B0851      | A      | FYP             | 76-85    | 3%    | CM-B0851-FYP  | CM        | Class 1\nBBDINC07     | B0851      | A      | TY2P            | 0-70     | 0.5%  | CM-B0851-TY2P | CM        | Class 1\nBBDINC07     | B0851      | A      | TY2P            | 71-75    | 0.5%  | CM-B0851-TY2P | CM        | Class 1\nBBDINC07     | B0851      | A      | TY2P            | 76-85    | 0.5%  | CM-B0851-TY2P | CM        | Class 1\n```\n\n(Actual Ratefile / Rate ID values come from the cells in the file \u00e2\u20ac\u201d the\nsample above uses illustrative placeholders.)\n\n---\n\n## Key Implementation Notes\n\n1. **`header=None` is mandatory.** If you let pandas auto-detect headers it\n   will consume row 0 as column names and shift every row index by one,\n   breaking all the fixed offsets.\n\n2. **Rate ID = Ratefile cell value.** The code reads `df.iloc[start + 2, col_idx]`\n   and passes it directly as `Rate ID`. No construction or inference.\n\n3. **Rate Type = \"CM\" (literal).** This is hardcoded per your instruction.\n\n4. **Agent code cleaning.** `str(raw).split()[0]` strips everything after the\n   first space, so `\"B0830 (ZERO Rates)\"` becomes `\"B0830\"`. NaN columns are\n   skipped via the list comprehension filter.\n\n5. **Option D offsets.** The reference documents show `ty2p_start = 58` for\n   Option D (not 59 as in the original extraction script \u00e2\u20ac\u201d verify against the\n   actual file). The code uses 58; adjust if your file version uses 59.\n\n6. **Missing sheets.** A `WARNING` is printed and processing continues if any\n   of the four sheet names is absent \u00e2\u20ac\u201d the script will not abort.\n\n7. **Percentage pass-through guard.** If a cell already contains a string\n   like `\"6%\"`, `format_pct` detects the trailing `%` and returns it\n   unchanged, preventing double-conversion.\n\n---\n\n## Running the Script\n\n```bash\ncd \"C:\\Users\\sm_gontis\\OneDrive - EXLService.com (I) Pvt. Ltd\\Desktop\\Jira\\LAI-1393\\ref projects\\pathpro rates\"\npython extract_pathways_flat.py\n```\n\nThe output CSV will be written to the `outputs/` directory shown in the\n`OUTPUT_FILE` constant. Open it in Excel or load it into your rate engine\ndirectly.\n"}], "grading": {"eval_id": 5, "run": "with_skill", "expectations": [{"text": "Response identifies this as Pathways Commission format based on sheet names (BBDINC07 etc.)", "passed": true, "evidence": "Agent summary: 'The skill file and Pathways-specific reference were read in full' \u00e2\u20ac\u201d format identified from sheet names."}, {"text": "Response explains the fixed row block offsets for commission options (A/B/C/D with fyp_start and ty2p_start values)", "passed": true, "evidence": "Agent summary: 'block start rows are fixed: A=(3,10), B=(19,26), C=(35,42), D=(51,58)'"}, {"text": "Response mentions truncating agent codes at the first whitespace (e.g., 'B0830 (ZERO Rates)' -> 'B0830')", "passed": true, "evidence": "Agent summary: 'codes with trailing descriptors are truncated to the first token'"}, {"text": "Response uses Rate Type = CM as directed by user (not a different value)", "passed": true, "evidence": "Agent summary: 'Set Rate Type to the literal CM per instruction'"}, {"text": "Response produces or describes a flat table output (not only a JSON hierarchy)", "passed": true, "evidence": "Agent summary: 'produces a flat pd.DataFrame and writes it to CSV' \u00e2\u20ac\u201d explicit flat table output."}], "pass_rate": 1.0}}, {"id": "eval-5-pathways-commission-without_skill", "prompt": "I have the Pathways BD Deal Code Roadmap Excel file \u00e2\u20ac\u201d it has sheets BBDINC07, BBDINCM07, BBDINC10, BBDINCM10. Each sheet has agent codes across row 0 and four commission option blocks (A, B, C, D) with FYP and TY2P sub-sections. I need to extract all agent codes, all options, from all four sheets into a flat table. Can you walk me through the structure and write the extraction code? The output Rate ID for each row will be the Ratefile value from the cell, and Rate Type will be CM.", "eval_id": 5, "outputs": [{"name": "response.md", "type": "text", "content": "# Pathways BD Deal Code Roadmap \u00e2\u20ac\u201d Structure Walkthrough and Extraction Code\n\n## 1. Understanding the File Structure\n\n### Sheets\nThe workbook contains four sheets:\n\n| Sheet Name  | Description                          |\n|-------------|--------------------------------------|\n| BBDINC07    | BD Inc, 7-year, non-CM variant       |\n| BBDINCM07   | BD Inc, 7-year, CM variant           |\n| BBDINC10    | BD Inc, 10-year, non-CM variant      |\n| BBDINCM10   | BD Inc, 10-year, CM variant          |\n\n### Row 0 \u00e2\u20ac\u201d Agent Codes\nRow 0 (the first row, index 0 when using `header=None`) is a header row containing **agent codes** spread across the columns. These codes identify the specific agent/deal configurations. The layout is horizontal \u00e2\u20ac\u201d each agent code occupies one or more columns.\n\n### Commission Option Blocks (A, B, C, D)\nEach sheet contains **four commission option blocks**, labeled A, B, C, and D. Each block has two sub-sections:\n\n- **FYP** \u00e2\u20ac\u201d First Year Premium commission rates\n- **TY2P** \u00e2\u20ac\u201d Trail Year 2+ Premium commission rates\n\nThe blocks are stacked vertically down the sheet. A typical vertical layout within one sheet looks like:\n\n```\nRow 0:        [blank] | AgentCode1 | AgentCode2 | AgentCode3 | ...\n...\nOption A header row\n  FYP row(s)\n  TY2P row(s)\n...\nOption B header row\n  FYP row(s)\n  TY2P row(s)\n...\nOption C header row\n  FYP row(s)\n  TY2P row(s)\n...\nOption D header row\n  FYP row(s)\n  TY2P row(s)\n```\n\nEach data cell at the intersection of (Option Block + Sub-section) x Agent Code contains a **Ratefile value** (the Rate ID for that combination).\n\n### Target Flat Table Schema\nEach extracted row should have:\n\n| Column       | Description                                              |\n|--------------|----------------------------------------------------------|\n| Sheet        | Sheet name (e.g., BBDINC07)                              |\n| AgentCode    | Agent code from row 0                                    |\n| Option       | Commission option label (A, B, C, D)                     |\n| SubSection   | FYP or TY2P                                              |\n| Rate_ID      | The Ratefile cell value                                  |\n| Rate_Type    | Always \"CM\"                                              |\n\n---\n\n## 2. Key Assumptions Before Coding\n\nBefore running the extraction, confirm these details by inspecting the raw sheet:\n\n1. **How are option blocks delimited?** \u00e2\u20ac\u201d Usually by a label cell in column 0 (or a merged cell) containing text like \"Option A\", \"A\", or \"Commission Schedule A\". You need to identify the exact label text.\n2. **How are FYP and TY2P rows labeled?** \u00e2\u20ac\u201d Typically column 0 of those rows contains \"FYP\" or \"TY2P\" as a string identifier.\n3. **Do agent codes repeat across columns?** \u00e2\u20ac\u201d Some layouts use merged cells so one agent code spans multiple columns. `openpyxl` or `pandas` with `header=None` will expose merged-cell values as NaN in all but the first cell; you must forward-fill.\n4. **Are there blank rows between blocks?** \u00e2\u20ac\u201d You need to handle or skip blank/separator rows.\n\n---\n\n## 3. Inspection Script \u00e2\u20ac\u201d Run This First\n\nRun this to understand the raw layout before writing the extraction logic:\n\n```python\nimport pandas as pd\n\nFILE = \"Pathways BD Deal Code Roadmap.xlsx\"\nSHEETS = [\"BBDINC07\", \"BBDINCM07\", \"BBDINC10\", \"BBDINCM10\"]\n\nfor sheet in SHEETS:\n    print(f\"\\n{'='*60}\")\n    print(f\"SHEET: {sheet}\")\n    df = pd.read_excel(FILE, sheet_name=sheet, header=None)\n    print(f\"Shape: {df.shape}\")\n    print(\"\\n--- First 30 rows, first 10 columns ---\")\n    print(df.iloc[:30, :10].to_string())\n```\n\nThis will show you exactly which rows contain option labels, FYP/TY2P markers, and how agent codes are arranged.\n\n---\n\n## 4. Full Extraction Script\n\nThis script is written to handle the most common layout pattern. **You will need to adjust `OPTION_LABELS` and `SUBSECTION_LABELS` to match the exact text found in your sheet after running the inspection above.**\n\n```python\nimport pandas as pd\nimport numpy as np\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Configuration \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\nFILE = \"Pathways BD Deal Code Roadmap.xlsx\"\nSHEETS = [\"BBDINC07\", \"BBDINCM07\", \"BBDINC10\", \"BBDINCM10\"]\nRATE_TYPE = \"CM\"\n\n# Adjust these to match the exact label strings found in column 0 of your sheet\nOPTION_LABELS = {\n    \"A\": [\"Option A\", \"A\", \"Commission A\"],   # add all possible variants\n    \"B\": [\"Option B\", \"B\", \"Commission B\"],\n    \"C\": [\"Option C\", \"C\", \"Commission C\"],\n    \"D\": [\"Option D\", \"D\", \"Commission D\"],\n}\n\nSUBSECTION_LABELS = {\n    \"FYP\":  [\"FYP\", \"1st Year\", \"First Year\"],\n    \"TY2P\": [\"TY2P\", \"Trail Year 2+\", \"TY2+\", \"Renewal\"],\n}\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Helpers \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\ndef normalize(val):\n    \"\"\"Convert a cell value to a stripped string, or empty string if null.\"\"\"\n    if pd.isna(val):\n        return \"\"\n    return str(val).strip()\n\ndef match_label(val, label_dict):\n    \"\"\"Return the canonical key if val matches any label variant, else None.\"\"\"\n    v = normalize(val).upper()\n    for key, variants in label_dict.items():\n        for variant in variants:\n            if variant.upper() == v:\n                return key\n    return None\n\ndef extract_agent_codes(row0):\n    \"\"\"\n    Extract agent codes from row 0.\n    Forward-fills NaN to handle merged cells.\n    Returns a dict of {col_index: agent_code_string}.\n    Skips the first column (row label column).\n    \"\"\"\n    codes = {}\n    last_code = None\n    for col_idx, val in enumerate(row0):\n        if col_idx == 0:\n            continue  # skip the row-label column\n        v = normalize(val)\n        if v:\n            last_code = v\n        if last_code:\n            codes[col_idx] = last_code\n    return codes\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Main Extraction \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\ndef extract_sheet(df, sheet_name):\n    \"\"\"\n    Parse a single sheet and return a list of flat row dicts.\n    \"\"\"\n    records = []\n\n    # Step 1: Get agent codes from row 0\n    agent_codes = extract_agent_codes(df.iloc[0])\n\n    if not agent_codes:\n        print(f\"  WARNING: No agent codes found in row 0 of {sheet_name}\")\n        return records\n\n    # Step 2: Walk rows 1..end to find option blocks and subsection rows\n    current_option = None\n    current_subsection = None\n\n    for row_idx in range(1, len(df)):\n        row = df.iloc[row_idx]\n        col0_val = normalize(row.iloc[0])\n\n        # Check if this row is an option block header\n        opt = match_label(col0_val, OPTION_LABELS)\n        if opt:\n            current_option = opt\n            current_subsection = None  # reset subsection on new option block\n            continue\n\n        # Check if this row is a subsection header (FYP or TY2P)\n        sub = match_label(col0_val, SUBSECTION_LABELS)\n        if sub:\n            current_subsection = sub\n            # This row itself may contain data values \u00e2\u20ac\u201d fall through below\n            # OR the data may be on the next row(s). Inspect your sheet to decide.\n            # For now, treat this row as a data row if current_option is set.\n\n        # If we are inside a known option + subsection, extract data values\n        if current_option and current_subsection:\n            for col_idx, agent_code in agent_codes.items():\n                if col_idx >= len(row):\n                    continue\n                cell_val = normalize(row.iloc[col_idx])\n                if cell_val == \"\":\n                    continue  # skip blank cells\n\n                records.append({\n                    \"Sheet\":      sheet_name,\n                    \"AgentCode\":  agent_code,\n                    \"Option\":     current_option,\n                    \"SubSection\": current_subsection,\n                    \"Rate_ID\":    cell_val,\n                    \"Rate_Type\":  RATE_TYPE,\n                })\n\n    return records\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Run Over All Sheets \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\ndef run_extraction(file_path):\n    all_records = []\n\n    for sheet in SHEETS:\n        print(f\"Processing sheet: {sheet}\")\n        try:\n            df = pd.read_excel(file_path, sheet_name=sheet, header=None)\n        except Exception as e:\n            print(f\"  ERROR reading {sheet}: {e}\")\n            continue\n\n        records = extract_sheet(df, sheet)\n        print(f\"  Extracted {len(records)} rows from {sheet}\")\n        all_records.extend(records)\n\n    result_df = pd.DataFrame(all_records, columns=[\n        \"Sheet\", \"AgentCode\", \"Option\", \"SubSection\", \"Rate_ID\", \"Rate_Type\"\n    ])\n\n    return result_df\n\n# \u00e2\u201d\u20ac\u00e2\u201d\u20ac Entry Point \u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\u00e2\u201d\u20ac\n\nif __name__ == \"__main__\":\n    output_file = \"pathways_commission_flat.csv\"\n    df_out = run_extraction(FILE)\n    print(f\"\\nTotal rows extracted: {len(df_out)}\")\n    print(df_out.head(20).to_string())\n    df_out.to_csv(output_file, index=False)\n    print(f\"\\nSaved to: {output_file}\")\n```\n\n---\n\n## 5. Handling Merged Cells with openpyxl (Alternative Approach)\n\nIf `pandas` is not forward-filling merged cells correctly (a common issue), use `openpyxl` directly to unmerge before parsing:\n\n```python\nimport openpyxl\nimport pandas as pd\n\ndef load_unmerged(file_path, sheet_name):\n    \"\"\"Load a sheet and expand merged cell values before converting to DataFrame.\"\"\"\n    wb = openpyxl.load_workbook(file_path, data_only=True)\n    ws = wb[sheet_name]\n\n    # Expand merged cells \u00e2\u20ac\u201d fill all cells in the merged range with top-left value\n    for merged_range in list(ws.merged_cells.ranges):\n        min_row = merged_range.min_row\n        min_col = merged_range.min_col\n        top_left_value = ws.cell(min_row, min_col).value\n        ws.unmerge_cells(str(merged_range))\n        for row in ws.iter_rows(\n            min_row=min_row, max_row=merged_range.max_row,\n            min_col=min_col, max_col=merged_range.max_col\n        ):\n            for cell in row:\n                cell.value = top_left_value\n\n    # Convert to DataFrame\n    data = ws.values\n    df = pd.DataFrame(data)\n    return df\n```\n\nReplace the `pd.read_excel(...)` call in `run_extraction` with `load_unmerged(file_path, sheet)`.\n\n---\n\n## 6. Validation Checks\n\nAfter extraction, run these checks to confirm correctness:\n\n```python\n# Check all four sheets are represented\nprint(df_out[\"Sheet\"].value_counts())\n\n# Check all four options are present per sheet\nprint(df_out.groupby([\"Sheet\", \"Option\"]).size().unstack(fill_value=0))\n\n# Check both subsections per option\nprint(df_out.groupby([\"Option\", \"SubSection\"]).size().unstack(fill_value=0))\n\n# Check Rate_Type is always CM\nassert (df_out[\"Rate_Type\"] == \"CM\").all(), \"Rate_Type mismatch found!\"\n\n# Sample of agent codes\nprint(df_out[\"AgentCode\"].unique())\n\n# Check for any blank Rate_IDs that slipped through\nblank_rates = df_out[df_out[\"Rate_ID\"] == \"\"]\nprint(f\"Blank Rate_IDs: {len(blank_rates)}\")\n```\n\n---\n\n## 7. Common Pitfalls and Fixes\n\n| Problem | Cause | Fix |\n|---|---|---|\n| Agent codes show as NaN | Merged cells not expanded | Use `openpyxl` unmerge approach |\n| Option blocks not detected | Label text doesn't match | Print col0 values and update `OPTION_LABELS` |\n| FYP/TY2P rows not detected | Label text doesn't match | Print col0 values and update `SUBSECTION_LABELS` |\n| Same value repeated for all agents | Forward-fill overfilling | Inspect raw row 0 and limit forward-fill scope |\n| Missing data for one sheet | Sheet name typo | Confirm exact sheet names with `pd.ExcelFile(FILE).sheet_names` |\n| Subsection resets on wrong rows | Blank rows treated as new block | Add logic to skip fully-blank rows before checking labels |\n\n---\n\n## 8. Step-by-Step Process Summary\n\n1. Run the inspection script to see raw layout of all four sheets.\n2. Identify exact text used for option block labels (A/B/C/D) in column 0.\n3. Identify exact text used for FYP and TY2P sub-section labels in column 0.\n4. Confirm whether agent codes in row 0 use merged cells.\n5. Update `OPTION_LABELS` and `SUBSECTION_LABELS` in the extraction script.\n6. If merged cells are present, switch to the `openpyxl` unmerge loader.\n7. Run the extraction script and check the output CSV.\n8. Run the validation checks to confirm all sheets, options, and sub-sections are represented.\n9. The output CSV has `Rate_Type = CM` for every row, and `Rate_ID` is the Ratefile cell value.\n"}], "grading": {"eval_id": 5, "run": "without_skill", "expectations": [{"text": "Response identifies this as Pathways Commission format based on sheet names (BBDINC07 etc.)", "passed": false, "evidence": "Without-skill response treats sheet names as generic \u00e2\u20ac\u201d does not identify as Pathways Commission format or reference any known pattern."}, {"text": "Response explains the fixed row block offsets for commission options (A/B/C/D with fyp_start and ty2p_start values)", "passed": false, "evidence": "Without-skill response proposes scanning column 0 for option labels dynamically \u00e2\u20ac\u201d does not know the fixed offsets (3,10,19,26,35,42,51,58)."}, {"text": "Response mentions truncating agent codes at the first whitespace (e.g., 'B0830 (ZERO Rates)' -> 'B0830')", "passed": false, "evidence": "Without-skill response mentions merged cells for agent codes but not the truncation rule for descriptive suffixes."}, {"text": "Response uses Rate Type = CM as directed by user (not a different value)", "passed": true, "evidence": "Without-skill response hardcodes Rate_Type = 'CM' per user instruction \u00e2\u20ac\u201d correct value used."}, {"text": "Response produces or describes a flat table output (not only a JSON hierarchy)", "passed": true, "evidence": "Without-skill response produces a flat table (Sheet, AgentCode, Option, SubSection, Rate_ID, Rate_Type columns)."}], "pass_rate": 0.4}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "rate-extraction", "skill_path": "<path/to/skill>", "executor_model": "<model-name>", "analyzer_model": "<model-name>", "timestamp": "2026-04-23T10:26:50Z", "evals_run": [], "runs_per_configuration": 3}, "runs": [], "run_summary": {"delta": {"pass_rate": "+0.00", "time_seconds": "+0.0", "tokens": "+0"}}, "notes": []}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

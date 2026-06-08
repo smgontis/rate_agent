@@ -1,0 +1,69 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]:
+          - generic [ref=e9]: EXL Service
+          - generic [ref=e10]: Rate Extraction
+      - button "New session" [ref=e12]:
+        - img [ref=e13]
+        - text: New session
+      - navigation [ref=e15]:
+        - link "2024 Annuitization Mortality with Improvement Parsing…" [ref=e16] [cursor=pointer]:
+          - /url: /session/ef5d891a-b2ce-4ae6-abec-bf1f02978cdd
+          - generic [ref=e18]:
+            - paragraph [ref=e19]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e20]: Parsing…
+        - link "2024 Annuitization Mortality with Improvement Jun 8" [ref=e21] [cursor=pointer]:
+          - /url: /session/f57692d7-7c6b-4657-9335-28355c3a6bc2
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: 2024 Annuitization Mortality with Improvement
+            - paragraph [ref=e25]: Jun 8
+      - generic [ref=e26]:
+        - link "All sessions" [ref=e27] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e28]
+          - text: All sessions
+        - generic [ref=e30]:
+          - generic [ref=e31]: S
+          - generic [ref=e32]: sm_gontis
+          - button "Sign out" [ref=e33]:
+            - img [ref=e34]
+    - generic [ref=e36]:
+      - banner [ref=e37]:
+        - generic [ref=e38]:
+          - heading "2024 Annuitization Mortality with Improvement" [level=1] [ref=e40]
+          - generic [ref=e41]: · 2024 Annuitization Mortality with Improvement.xlsx
+        - generic [ref=e43]:
+          - generic [ref=e47]: Parse
+          - generic [ref=e52]: Plan
+          - generic [ref=e57]: Extract
+          - generic [ref=e62]: Review
+          - generic [ref=e67]: Export
+      - generic [ref=e70]:
+        - generic:
+          - generic:
+            - img
+          - generic:
+            - paragraph: Upload a rate card to get started
+            - paragraph:
+              - text: Click
+              - strong: +
+              - text: to attach a PDF or Excel file, or type a question below
+        - generic [ref=e78]:
+          - textbox "Ask me about the extraction, request changes, or click + to upload…" [ref=e80]
+          - generic [ref=e81]:
+            - generic [ref=e82]:
+              - button [ref=e83] [cursor=pointer]:
+                - img
+              - button "Select model" [ref=e85]:
+                - img [ref=e86]
+                - generic [ref=e89]: Haiku 4.5
+                - img [ref=e90]
+            - generic [ref=e92]:
+              - button [disabled]:
+                - img
+  - button "Open Next.js Dev Tools" [ref=e98] [cursor=pointer]:
+    - img [ref=e99]
+  - alert [ref=e102]

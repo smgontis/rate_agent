@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Skill Drafts — EXL Rate Extraction Agent</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    html, body { height: 100%; background: var(--surface-sunken); }
+    .admin-layout { height: 100vh; display: flex; flex-direction: column; }
+
+    /* admin nav */
+    .admin-nav {
+      background: var(--exl-midnight);
+      height: 56px; flex-shrink: 0;
+      display: flex; align-items: center;
+      padding: 0 var(--space-xl);
+      gap: var(--space-md);
+    }
+    .admin-nav a { color: rgba(255,255,255,0.6); font-size: 0.8rem; text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.12s; }
+    .admin-nav a:hover { color: var(--exl-orange); }
+    .admin-nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+    .admin-label { color: rgba(255,255,255,0.5); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .admin-tabs { display: flex; gap: 0; margin-left: var(--space-xl); }
+    .admin-tab-btn {
+      padding: 0 var(--space-md); height: 56px;
+      font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      color: rgba(255,255,255,0.5); background: none; border: none;
+      border-bottom: 2px solid transparent; cursor: pointer;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .admin-tab-btn:hover { color: rgba(255,255,255,0.9); }
+    .admin-tab-btn.active { color: #fff; border-bottom-color: var(--exl-orange); }
+
+    /* content */
+    .content { flex: 1; overflow-y: auto; padding: var(--space-xl) var(--space-2xl); }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-lg); }
+    .page-header h2 { font-size: 1.1rem; font-weight: 700; }
+
+    /* filter tabs */
+    .filter-tabs { display: flex; gap: 0; margin-bottom: var(--space-lg); border-bottom: 2px solid var(--surface-border); }
+    .ftab {
+      padding: 7px 16px; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500;
+      letter-spacing: var(--letter-spacing);
+      color: var(--ink-muted); background: none; border: none;
+      border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .ftab:hover { color: var(--ink); }
+    .ftab.active { color: var(--exl-midnight); border-bottom-color: var(--exl-midnight); font-weight: 600; }
+    .ftab .count-pip {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--exl-orange); color: #fff; font-size: 0.65rem; font-weight: 700;
+      margin-left: 5px;
+    }
+
+    /* draft card */
+    .draft-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+    }
+    .draft-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--surface-border);
+      gap: var(--space-md);
+      cursor: pointer;
+    }
+    .draft-header:hover { background: var(--surface-sunken); }
+    .draft-header-left { display: flex; align-items: center; gap: var(--space-md); flex: 1; min-width: 0; }
+    .draft-action-badge {
+      padding: 2px 8px; border-radius: var(--radius-full);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0;
+    }
+    .action-add    { background: #F0FDF4; color: #166534; border: 1px solid #86efac; }
+    .action-modify { background: #EFF6FF; color: #1e40af; border: 1px solid #93c5fd; }
+    .action-remove { background: #FEF2F2; color: #991b1b; border: 1px solid #fca5a5; }
+    .draft-title { font-weight: 600; font-size: 0.9rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .draft-meta { font-size: 0.78rem; color: var(--ink-muted); flex-shrink: 0; }
+
+    /* diff block */
+    .diff-block {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: #0F1117;
+      border-radius: 0;
+      overflow: auto;
+      max-height: 260px;
+    }
+    .diff-block pre { padding: var(--space-md); line-height: 1.6; }
+    .diff-add-line  { color: #4ade80; display: block; }
+    .diff-rem-line  { color: #f87171; display: block; }
+    .diff-ctx-line  { color: #9ca3af; display: block; }
+    .diff-hunk      { color: #60a5fa; display: block; margin: 4px 0; }
+
+    /* review pane */
+    .review-pane {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-sunken);
+      border-top: 1px solid var(--surface-border);
+    }
+    .review-pane label { margin-bottom: 5px; }
+    .review-actions { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-md); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ADMIN NAV -->
+  <nav class="admin-nav">
+    <a href="03-dashboard.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Dashboard
+    </a>
+    <div class="admin-nav-divider"></div>
+    <span class="admin-label">Admin</span>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active">Skill Drafts</button>
+      <button class="admin-tab-btn" onclick="window.location.href='08-admin-drift-alerts.html'">Drift Alerts</button>
+      <button class="admin-tab-btn" onclick="window.location.href='09-admin-experiences.html'">Experiences</button>
+      <button class="admin-tab-btn" onclick="window.location.href='10-admin-synthesis-log.html'">Synthesis Log</button>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <div class="page-header">
+      <div>
+        <h2>Skill Drafts</h2>
+        <p style="font-size:0.875rem; color:var(--ink-muted); margin-top:2px;">AI-proposed improvements to the rate extraction skill. Review and approve to update SKILL.md.</p>
+      </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      <button class="ftab active">Pending <span class="count-pip">3</span></button>
+      <button class="ftab">Approved</button>
+      <button class="ftab">Rejected</button>
+    </div>
+
+    <!-- DRAFT CARD 1 (expanded) -->
+    <div class="draft-card animate-fade-up">
+      <div class="draft-header">
+        <div class="draft-header-left">
+          <span class="draft-action-badge action-modify">MODIFY</span>
+          <span class="draft-title">Improve gender column detection heuristics</span>
+        </div>
+        <span class="draft-meta">Generated 2026-06-01 · Session sess_a1b2c3</span>
+      </div>
+
+      <!-- rationale -->
+      <div style="padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--surface-border);">
+        <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:var(--space-sm);">Rationale</p>
+        <p style="font-size:0.875rem; color:var(--ink-muted);">Current skill detects gender columns by exact string "GENDER". AIG uses "SEX" and "INSURED_SEX" — causing BUG-022 where gender filter is ignored. Adding synonym aliases will fix 3 known sessions.</p>
+      </div>
+
+      <!-- diff -->
+      <div class="diff-block">
+        <pre>
+<span class="diff-hunk">@@ -42,6 +42,8 @@ COLUMN_MAPPINGS:</span>
+<span class="diff-ctx-line">   INSURED_AGE: [age, insured_age, age_at_issue]</span>
+<span class="diff-rem-line">-  INSURED_SEX: [gender]</span>
+<span class="diff-add-line">+  INSURED_SEX: [gender, sex, insured_sex, m_f, male_female]</span>
+<span class="diff-ctx-line">   FACE_BAND: [face_amount, band, face_band, face]</span>
+<span class="diff-ctx-line">   SMOKER_STATUS: [smoker, tobacco, sm_ns, smk_stat]</span>
+        </pre>
+      </div>
+
+      <!-- review pane -->
+      <div class="review-pane">
+        <label>Reviewer notes (optional)</label>
+        <input class="input" type="text" placeholder="Add a note for the changelog…" style="height:36px; font-size:0.875rem;" />
+        <div class="review-actions">
+          <button class="btn btn-sm btn-danger">Reject</button>
+          <button class="btn btn-sm btn-primary">Approve</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAFT CARD 2 (collapsed) -->
+    <div class="draft-card animate-fade-up" style="animation-delay:0.08s;">
+      <div class="draft-header">
+        <div class="draft-header-left">
+          <span class="draft-action-badge action-add">ADD</span>
+          <span class="draft-title">Add confidence threshold for low-quality PDF scans</span>
+        </div>
+        <span class="draft-meta">Generated 2026-05-31 · Session sess_g7h8i9</span>
+      </div>
+      <!-- collapsed — rationale + diff hidden -->
+      <div style="padding: var(--space-md) var(--space-lg); display:flex; justify-content:flex-end; gap:var(--space-sm);">
+        <button class="btn btn-sm btn-ghost" style="font-size:0.78rem;">View diff</button>
+        <button class="btn btn-sm btn-danger">Reject</button>
+        <button class="btn btn-sm btn-primary">Approve</button>
+      </div>
+    </div>
+
+    <!-- DRAFT CARD 3 (collapsed) -->
+    <div class="draft-card animate-fade-up" style="animation-delay:0.16s;">
+      <div class="draft-header">
+        <div class="draft-header-left">
+          <span class="draft-action-badge action-remove">REMOVE</span>
+          <span class="draft-title">Remove outdated flat-extra detection rule for LNC format</span>
+        </div>
+        <span class="draft-meta">Generated 2026-05-29 · Session sess_j1k2l3</span>
+      </div>
+      <div style="padding: var(--space-md) var(--space-lg); display:flex; justify-content:flex-end; gap:var(--space-sm);">
+        <button class="btn btn-sm btn-ghost" style="font-size:0.78rem;">View diff</button>
+        <button class="btn btn-sm btn-danger">Reject</button>
+        <button class="btn btn-sm btn-primary">Approve</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

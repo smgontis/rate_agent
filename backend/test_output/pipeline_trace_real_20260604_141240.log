@@ -1,0 +1,53 @@
+
+========================================================================
+  REAL-DATA PIPELINE TRACE  20260604_141240
+========================================================================
+[14:12:40.964]  CONFIG  bucket=gen-ai-dev-team
+[14:12:40.965]  CONFIG  lambda_mcp_url=https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/
+[14:12:40.965]  CONFIG  bedrock_model=us.anthropic.claude-sonnet-4-6
+[14:12:40.966]  CONFIG  region=us-east-1
+[14:12:40.966]  CONFIG  excel_file=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\Test data\2024 Annuitization Mortality with Improvement.xlsx
+[14:12:40.968]  CONFIG  trace_log=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_real_20260604_141240.log
+[14:12:41.794]  UPLOAD  2024 Annuitization Mortality with Improvement.xlsx  1,121,509 bytes  -> s3://gen-ai-dev-team/e2e-real-test/2024 Annuitization Mortality with Improvement.xlsx
+[14:12:48.117]  UPLOAD  Done.
+
+========================================================================
+  PIPELINE STREAM START  (real Bedrock + real MCP)
+========================================================================
+19:42:48.211  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=0 phase=idle
+19:42:48.211  INFO      src.agent.nodes.chat                                chat_node → ingest_node (first upload, 1 files)
+
+------------------------------------------------------------------------
+[14:12:48.213]  NODE  chat_node                                   phase=?  (+0.0s)
+------------------------------------------------------------------------
+[14:12:48.214]  STATE  messages=[1 msg(s)]
+19:42:48.214  INFO      src.agent.nodes.ingest                              ingest_node entered
+[14:12:48.214]  emit_state  phase=parsing
+[14:12:48.214]  emit_state  phase=parsing
+19:42:54.521  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:42:55.454  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 202 Accepted"
+19:42:56.441  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:42:57.493  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:42:58.433  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 202 Accepted"
+19:43:00.519  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:43:01.495  INFO      httpx                                               HTTP Request: POST https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/ "HTTP/1.1 200 OK"
+19:43:03.891  INFO      src.agent.nodes.ingest                              Uploaded Excel cache to S3: real-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+[14:13:03.895]  emit_state  phase=parsing
+[14:13:03.895]  emit_state  phase=parsing
+[14:13:03.916]  emit_message  Parsed **2024 Annuitization Mortality with Improvement.xlsx** — 9 sheets found: "Input", "Qx Table", "Annuity_Due @1%", "Annuity", "PV@1%", "NPV@1", "Cumulative_Mort_Imp_Scale", "Base_Mortality_Rate",
+[14:13:03.917]  emit_state  phase=plan_ready
+[14:13:03.917]  emit_message  Documents are ready. What would you like to extract? For example: *'Get COI rates from Table 1'* or *'Extract all mortality rates'*.
+
+------------------------------------------------------------------------
+[14:13:03.920]  NODE  ingest_node                                 phase=plan_ready  (+15.7s)
+------------------------------------------------------------------------
+[14:13:03.920]  STATE  phase=plan_ready
+[14:13:03.920]  STATE  document  id=excel:2024 Annuitization Mortality with Improvement.xlsx  type=excel  sheets=['Input', 'Qx Table', 'Annuity_Due @1%', 'Annuity', 'PV@1%', 'NPV@1', 'Cumulative_Mort_Imp_Scale', 'Base_Mortality_Rate', 'Mortality_Improvement_Scale']
+[14:13:03.920]  STATE  agent_steps=[{'label': 'Parsing document', 'detail': '2024 Annuitization Mortality with Improvement.xlsx', 'status': 'done'}]
+[14:13:03.920]  STATE  render_summary_card={'doc_name': '2024 Annuitization Mortality with Improvement.xlsx', 'page_count': 0, 'table_count': 9, 'sheet_names': ['Input', 'Qx Table', 'Annuity_Due @1%', 'A
+19:43:03.921  INFO      src.agent.nodes.chat                                chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+19:43:03.922  INFO      src.agent.nodes.chat                                chat_node → END (last message is not HumanMessage — reconnect replay)
+
+------------------------------------------------------------------------
+[14:13:03.923]  NODE  chat_node                                   phase=plan_ready  (+15.7s)
+------------------------------------------------------------------------

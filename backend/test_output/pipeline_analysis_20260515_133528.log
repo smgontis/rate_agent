@@ -1,0 +1,45 @@
+19:05:34.457  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+19:05:34.458  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+19:05:44.153  INFO      src.agent.nodes.ingest                         Uploaded Excel cache to S3: analysis-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+19:05:47.255  ERROR     src.agent.nodes.plan                           plan_generation_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1475, in bind_tools
+    convert_to_openai_tool(tool, strict=strict)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\utils\function_calling.py", line 573, in convert_to_openai_tool
+    oai_function = convert_to_openai_function(tool, strict=strict)
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\utils\function_calling.py", line 467, in convert_to_openai_function
+    raise ValueError(msg)
+ValueError: Unsupported function
+
+<backend.tests.test_e2e_analysis._TracedTool object at 0x000001FF4E17F550>
+
+Functions must be passed in as Dict, pydantic.BaseModel, or Callable. If they're a dict they must either be in OpenAI function format or valid JSON schema with top-level 'title' key.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\plan.py", line 128, in plan_generation_node
+    extraction_plan, clarification_questions = await _run_plan_generation(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        documents, state, config, pending_answers=pending_answers
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\plan.py", line 414, in _run_plan_generation
+    llm_with_tools = llm.bind_tools(all_tools)
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1478, in bind_tools
+    formatted = _format_tools([tool])[0]
+                ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 2611, in _format_tools
+    spec = convert_to_openai_tool(tool)["function"]
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\utils\function_calling.py", line 573, in convert_to_openai_tool
+    oai_function = convert_to_openai_function(tool, strict=strict)
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\utils\function_calling.py", line 467, in convert_to_openai_function
+    raise ValueError(msg)
+ValueError: Unsupported function
+
+<backend.tests.test_e2e_analysis._TracedTool object at 0x000001FF4E17F550>
+
+Functions must be passed in as Dict, pydantic.BaseModel, or Callable. If they're a dict they must either be in OpenAI function format or valid JSON schema with top-level 'title' key.
