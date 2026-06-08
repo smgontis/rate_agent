@@ -239,7 +239,7 @@ function RateTableView({
     : <span className="badge bg-surface-sunken border-surface-border text-ink-faint text-[0.65rem]">Superseded</span>;
 
   return (
-    <div className={`rounded-lg border border-surface-border bg-white overflow-hidden max-w-full ${isFullscreen ? "" : "animate-fade-up"}`}>
+    <div className={`rounded-lg border border-surface-border bg-white overflow-hidden max-w-full flex flex-col ${isFullscreen ? "" : "animate-fade-up max-h-[480px]"}`}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-surface-border">
         <div className="flex items-center gap-3">
@@ -312,7 +312,7 @@ function RateTableView({
       )}
 
       {/* Table */}
-      <div className={`overflow-auto ${isFullscreen ? "max-h-[60vh]" : "max-h-[280px]"}`}>
+      <div className={`overflow-auto flex-1 ${isFullscreen ? "max-h-[60vh]" : ""}`}>
         <table className="w-full text-sm">
           <thead className="bg-surface-raised border-b border-surface-border">
             {table.getHeaderGroups().map((hg) => (

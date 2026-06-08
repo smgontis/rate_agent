@@ -117,8 +117,13 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
       } else if (options) {
         if (sel?.toLowerCase() === "other") {
           answers[question_id] = inputRefs.current[`${question_id}-other`]?.value.trim() || "other";
+        } else if (sel !== undefined && sel !== "") {
+          answers[question_id] = sel;
+        } else if (options.length > 0) {
+          // No explicit selection — use the first option as the implicit default
+          answers[question_id] = options[0];
         } else {
-          answers[question_id] = sel ?? "";
+          answers[question_id] = "";
         }
       } else {
         answers[question_id] = inputRefs.current[question_id]?.value.trim() || "";

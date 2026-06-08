@@ -326,7 +326,7 @@ def _build_user_message_context(messages_list: list, pending_correction: Optiona
 
 async def plan_generation_node(
     state: AgentState, config: RunnableConfig
-) -> Command[Literal["plan_clarification_hitl_node", "plan_confirmation_hitl_node", "start_over_node", "__end__"]]:
+) -> Command[Literal["plan_clarification_hitl_node", "plan_confirmation_hitl_node", "start_over_node"]]:
     """Build extraction plan by invoking the LLM with MCP + skill tools."""
     try:
         thread_id = config.get("configurable", {}).get("thread_id", "unknown")
@@ -388,21 +388,19 @@ async def plan_generation_node(
                 update["extraction_plan"] = draft_plan
             return Command(goto="plan_clarification_hitl_node", update=update)
 
-        # Guard: if the LLM produced an empty plan (0 tables), don't go to confirmation.
-        # Instead, emit a helpful message and park at chat_node so the user can retry.
+        # Guard: if the LLM produced an empty plan (0 tables), don't silently end.
+        # Route to start_over_node with a clear message so the session resets cleanly.
         tables = extraction_plan.get("tables", []) if isinstance(extraction_plan, dict) else []
         if not tables:
             node_log(logger, "node.exit", "plan_generation_node", thread_id, phase="plan_ready",
                      duration_ms=(_time.perf_counter() - _plan_start) * 1000,
-                     output_summary=["goto:END", "empty_plan"])
+                     output_summary=["goto:start_over_node", "empty_plan"])
             await copilotkit_emit_message(
                 config,
-                "I wasn't able to build an extraction plan from the documents. "
-                "Could you provide more detail? For example: *'Get rates from the Base_Mortality_Rate sheet'* "
-                "or *'Extract Qx Table columns Age and Rate'*.",
+                "I wasn't able to build an extraction plan. Let's start over.",
             )
             return Command(
-                goto=END,
+                goto="start_over_node",
                 update={
                     "phase": "plan_ready",
                     "extraction_plan": None,
@@ -610,6 +608,8 @@ async def plan_clarification_hitl_node(
         if isinstance(clarify_answer, dict) and "args" in clarify_answer:
             clarify_answer = clarify_answer.get("args", clarify_answer)
         answers_dict: dict[str, str] = clarify_answer.get("answers", clarify_answer) if isinstance(clarify_answer, dict) else {}
+        # Drop empty-string answers — they are un-answered fields, not meaningful empty values
+        answers_dict = {k: v for k, v in answers_dict.items() if v}
 
         # Emit a persistent summary so the user sees what they answered
         if answers_dict:
@@ -943,15 +943,11 @@ async def _run_plan_generation(
                 _round + 1, _consecutive_timeouts,
             )
             if _consecutive_timeouts >= 2:
-                await copilotkit_emit_message(
-                    runnable_config,
-                    f"Round {_round + 1} timed out twice — giving up.",
-                )
+                # Two consecutive timeouts — abort the loop; outer node will emit a chat message
                 break
-            await copilotkit_emit_message(
-                runnable_config,
-                f"Round {_round + 1} timed out — retrying…",
-            )
+            # Single timeout — update the progress indicator silently, don't pollute chat
+            _ui.update({"progress_message": f"Round {_round + 1} timed out — retrying…"})
+            await copilotkit_emit_state(runnable_config, _ui)
             continue
         _consecutive_timeouts = 0
         messages.append(response)
