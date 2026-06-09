@@ -1,0 +1,53 @@
+22:47:19.135  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=0 phase=idle
+22:47:19.136  INFO      src.agent.nodes.chat                           chat_node node.enter
+22:47:19.198  INFO      src.agent.nodes.chat                           chat_node → ingest_node (first upload, 1 files)
+22:47:19.199  INFO      src.agent.nodes.chat                           chat_node node.exit
+22:47:19.204  INFO      src.agent.nodes.ingest                         ingest_node entered
+22:47:19.205  INFO      src.agent.nodes.ingest                         ingest_node node.enter
+22:47:24.216  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:47:27.097  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:47:32.655  INFO      src.agent.nodes.ingest                         Uploaded Excel cache to S3: analysis-e2e-001/mcp-cache/excel:2024 Annuitization Mortality with Improvement.xlsx.json
+22:47:32.659  INFO      src.agent.nodes.ingest                         ingest_node agent.step parse_all_documents
+22:47:32.663  INFO      src.agent.nodes.ingest                         ingest_node node.exit
+22:47:32.674  INFO      src.agent.nodes.chat                           chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+22:47:32.675  INFO      src.agent.nodes.chat                           chat_node node.enter
+22:47:32.676  INFO      src.agent.nodes.chat                           chat_node → plan_generation_node (user intent: Extract all rates)
+22:47:32.676  INFO      src.agent.nodes.chat                           chat_node node.exit
+22:47:32.684  INFO      src.agent.nodes.plan                           plan_generation_node entered
+22:47:32.686  INFO      src.agent.nodes.plan                           plan_generation_node node.enter
+22:47:33.594  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:47:35.666  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:47:39.328  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_1
+22:47:40.264  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:47:43.171  INFO      src.agent.nodes.plan                           plan_generation_node agent.step get_workbook_metadata
+22:47:43.175  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:47:46.115  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_2
+22:47:47.084  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:47:50.576  INFO      src.agent.nodes.plan                           plan_generation_node agent.step read_data_from_excel
+22:47:50.582  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:47:54.321  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_3
+22:47:55.280  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:47:58.222  INFO      src.agent.nodes.plan                           plan_generation_node agent.step read_data_from_excel
+22:47:58.232  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:48:01.042  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_4
+22:48:02.019  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:48:04.951  INFO      src.agent.nodes.plan                           plan_generation_node agent.step read_data_from_excel
+22:48:04.958  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:48:07.635  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_5
+22:48:07.651  INFO      src.agent.nodes.plan                           plan_generation_node agent.step list_skills
+22:48:07.662  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:48:10.712  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_6
+22:48:10.727  INFO      src.agent.nodes.plan                           plan_generation_node agent.step load_skill
+22:48:10.738  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:48:14.085  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_7
+22:48:15.138  INFO      mcp.client.streamable_http                     Negotiated protocol version: 2025-06-18
+22:48:18.020  INFO      src.agent.nodes.plan                           plan_generation_node agent.step read_data_from_excel
+22:48:18.030  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:48:21.968  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_8
+22:48:21.981  INFO      langchain_aws.chat_models.bedrock_converse     Using Bedrock Converse API to generate response
+22:48:31.350  INFO      src.agent.nodes.plan                           plan_generation_node agent.step bedrock_round_9
+22:48:31.351  INFO      src.agent.nodes.plan                           plan_generation_node agent.step ask_clarifying_questions
+22:48:31.355  INFO      src.agent.nodes.plan                           plan_generation_node node.exit
+22:48:31.358  INFO      src.agent.nodes.plan                           plan_clarification_hitl_node entered
+22:48:31.359  INFO      src.agent.nodes.plan                           plan_clarification_hitl_node node.enter
+22:48:31.361  INFO      src.agent.nodes.plan                           plan_clarification_hitl_node agent.step clarification_interrupt

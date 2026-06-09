@@ -381,6 +381,9 @@ export default function SessionPage() {
   const [session, setSession] = useState<RateSession | null>(null);
   const [allSessions, setAllSessions] = useState<RateSession[]>([]);
   const [livePhase, setLivePhase] = useState<SessionPhase>("idle");
+  // BUG-V2-06: Track the highest-reached phase so dots never flicker back to grey
+  // when the backend emits a transient "idle" at the start of a new graph run.
+  const [highWaterPhase, setHighWaterPhase] = useState<SessionPhase>("idle");
 
   const handleNewSession = () => {
     if (!user) return;
@@ -402,7 +405,14 @@ export default function SessionPage() {
 
   if (!user || !session) return null;
 
-  const myPhase = ((livePhase && livePhase !== "idle" ? livePhase : null) ?? session.phase) as SessionPhase;
+  const myPhase = (() => {
+    // BUG-V2-06: Use the highest-water-mark phase to prevent dots flickering back to grey.
+    // Priority: livePhase (most up-to-date) → highWaterPhase (non-regressing) → session.phase (DB)
+    const candidate = (livePhase && livePhase !== "idle" ? livePhase : null)
+      ?? (highWaterPhase && highWaterPhase !== "idle" ? highWaterPhase : null)
+      ?? session.phase;
+    return candidate as SessionPhase;
+  })();
 
   return (
     <div className="flex h-screen bg-white overflow-hidden">
@@ -551,7 +561,17 @@ export default function SessionPage() {
         {/* Chat */}
         <ChatPanel
           session={session}
-          onPhaseChange={setLivePhase}
+          onPhaseChange={(p) => {
+            setLivePhase(p);
+            // BUG-V2-06: advance the high-water mark but never go backwards
+            const ORDER: SessionPhase[] = ["idle","uploading","processing","ready","parsing","plan_generating","plan_ready","extracting","review_ready","approved","exporting","exported"];
+            setHighWaterPhase((prev) => {
+              if (p === "error") return prev; // errors don't reset timeline
+              const prevIdx = ORDER.indexOf(prev);
+              const newIdx = ORDER.indexOf(p);
+              return newIdx > prevIdx ? p : prev;
+            });
+          }}
           onSessionRename={(name) => {
             setSession((prev) => prev ? { ...prev, name } : prev);
             setAllSessions((prev) => prev.map((s) => s.id === session.id ? { ...s, name } : s));

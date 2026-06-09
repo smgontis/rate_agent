@@ -148,8 +148,8 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
 
   return (
     <div
-      className="rounded-lg overflow-hidden mb-5 animate-fade-up"
-      style={{ background: "var(--surface)", border: "1.5px solid #FCD34D", maxWidth: "540px" }}
+      className="rounded-lg overflow-hidden mb-5 animate-fade-up flex flex-col"
+      style={{ background: "var(--surface)", border: "1.5px solid #FCD34D", maxWidth: "540px", maxHeight: "70vh" }}
     >
       {/* Header */}
       <div
@@ -183,9 +183,9 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
         )}
       </div>
 
-      {/* Questions */}
+      {/* Questions — scrollable so footer is always reachable */}
       {(!submitted || open) && (
-        <div style={{ pointerEvents: submitted ? "none" : "auto", opacity: submitted ? 0.75 : 1 }}>
+        <div className="flex-1 overflow-y-auto" style={{ pointerEvents: submitted ? "none" : "auto", opacity: submitted ? 0.75 : 1 }}>
           {questions.map((q, i) => (
             <div
               key={q.question_id}
@@ -309,10 +309,10 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
         <KVBlock entries={kvEntries} />
       )}
 
-      {/* Footer — hidden once submitted */}
+      {/* Footer — always pinned at bottom, hidden once submitted */}
       {!submitted && (
         <div
-          className="px-4 py-2.5 flex items-center justify-between gap-2"
+          className="px-4 py-2.5 flex items-center justify-between gap-2 shrink-0 border-t border-amber-200"
           style={{ background: "var(--surface-sunken)" }}
         >
           {/* F2: Skip disabled until mandatory filled */}

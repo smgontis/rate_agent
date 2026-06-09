@@ -1,0 +1,163 @@
+21:04:33.170  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=0 phase=idle
+21:04:33.170  INFO      src.agent.nodes.chat                      chat_node node.enter
+21:04:33.194  INFO      src.agent.nodes.chat                      chat_node → ingest_node (first upload, 1 files)
+21:04:33.194  INFO      src.agent.nodes.chat                      chat_node node.exit
+21:04:33.198  INFO      src.agent.nodes.ingest                    ingest_node entered
+21:04:33.200  INFO      src.agent.nodes.ingest                    ingest_node node.enter
+21:04:33.202  INFO      src.agent.nodes.ingest                    ingest_node agent.step parse_all_documents
+21:04:33.204  INFO      src.agent.nodes.ingest                    ingest_node node.exit
+21:04:33.209  INFO      src.agent.nodes.chat                      chat_node entered: s3_keys=1 documents=1 phase=plan_ready
+21:04:33.209  INFO      src.agent.nodes.chat                      chat_node node.enter
+21:04:33.210  INFO      src.agent.nodes.chat                      chat_node → plan_generation_node (user intent: Extract all rates)
+21:04:33.210  INFO      src.agent.nodes.chat                      chat_node node.exit
+21:04:33.212  INFO      src.agent.nodes.plan                      plan_generation_node entered
+21:04:33.214  INFO      src.agent.nodes.plan                      plan_generation_node node.enter
+21:04:35.308  INFO      mcp.client.streamable_http                Negotiated protocol version: 2025-06-18
+21:04:38.342  INFO      langchain_aws.chat_models.bedrock_converse  Using Bedrock Converse API to generate response
+21:04:38.347  ERROR     src.agent.nodes.plan                      plan_generation_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\plan.py", line 369, in plan_generation_node
+    extraction_plan, clarification_questions, draft_plan, tool_call_count = await _run_plan_generation(
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        documents, state, config, pending_answers=pending_answers, ui_state=ui_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\plan.py", line 931, in _run_plan_generation
+    response: AIMessage = await asyncio.wait_for(
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5894, in ainvoke
+    return await self.bound.ainvoke(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 497, in ainvoke
+    llm_result = await self.agenerate_prompt(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1834, in agenerate_prompt
+    return await self.agenerate(
+           ^^^^^^^^^^^^^^^^^^^^^
+        prompt_messages, stop=stop, callbacks=callbacks, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1792, in agenerate
+    raise exceptions[0]
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2127, in _agenerate_with_cache
+    result = await self._agenerate(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        messages, stop=stop, run_manager=run_manager, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2194, in _agenerate
+    return await run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 667, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 658, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1213, in _generate
+    _handle_bedrock_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1898, in _handle_bedrock_error
+    raise error
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\langchain_aws\chat_models\bedrock_converse.py", line 1209, in _generate
+    response = self.client.converse(
+        messages=bedrock_messages, system=system, **params
+    )
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\botocore\client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\botocore\context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\.venv\Lib\site-packages\botocore\client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (404) when calling the Converse operation: Not yet implemented
+21:04:38.373  ERROR     src.agent.nodes.plan                      plan_generation_node node.error
+21:04:38.375  INFO      src.agent.nodes.plan                      start_over_node node.enter
+21:04:38.376  INFO      src.agent.nodes.plan                      start_over_node node.exit
+21:04:38.391  INFO      src.agent.nodes.export                    approval_hitl_node entered
+21:04:38.393  INFO      src.agent.nodes.export                    approval_hitl_node node.enter
+21:04:38.393  INFO      src.agent.nodes.export                    approval_hitl_node agent.step approval_interrupt
+21:04:38.394  INFO      src.agent.nodes.export                    approval_hitl_node node.exit
+21:04:38.403  INFO      src.agent.nodes.export                    approval_hitl_node entered
+21:04:38.405  INFO      src.agent.nodes.export                    approval_hitl_node node.enter
+21:04:38.406  INFO      src.agent.nodes.export                    approval_hitl_node agent.step approval_interrupt
+21:04:38.407  INFO      src.agent.nodes.export                    approval_hitl_node node.exit
+21:04:38.417  INFO      src.agent.nodes.export                    approval_hitl_node entered
+21:04:38.418  INFO      src.agent.nodes.export                    approval_hitl_node node.enter
+21:04:38.419  INFO      src.agent.nodes.export                    approval_hitl_node agent.step approval_interrupt
+21:04:38.419  INFO      src.agent.nodes.export                    approval_hitl_node node.exit
+21:04:38.426  INFO      src.agent.nodes.export                    approval_hitl_node entered
+21:04:38.426  INFO      src.agent.nodes.export                    approval_hitl_node node.enter
+21:04:38.428  INFO      src.agent.nodes.export                    approval_hitl_node agent.step approval_interrupt
+21:04:38.428  ERROR     src.agent.nodes.export                    approval_hitl_node failed
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\nodes\export.py", line 90, in approval_hitl_node
+    answer, _msgs = copilotkit_interrupt(
+                    ~~~~~~~~~~~~~~~~~~~~^
+        action="approveAndExport",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args={"flagged_count": flagged_count, "total_rows": total_rows},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: unexpected
+21:04:38.431  ERROR     src.agent.nodes.export                    approval_hitl_node node.error
+21:04:38.524  WARNING   src.parser.pdf_parser                     parse_raw: expected 'kids' to be a list, got str — returning empty result
+21:04:38.603  ERROR     src.agent.reviewers.drift_detector        Drift detection failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 36, in run_drift_detection
+    await _detect_rising_corrections()
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\drift_detector.py", line 48, in _detect_rising_corrections
+    rows = await execute_query(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<35 lines>...
+    )
+    ^
+  File "C:\Users\sm_gontis\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 2321, in _execute_mock_call
+    raise effect
+RuntimeError: db unavailable
+21:04:38.613  INFO      src.agent.reviewers.memory_reviewer       Memory reviewer: CONTEXT.md updated (237 chars)
+21:04:38.624  INFO      src.agent.reviewers.memory_reviewer       Memory reviewer: CONTEXT.md updated (237 chars)
+21:04:38.632  INFO      src.agent.reviewers.synthesis             Synthesis: no correction clusters above threshold
+21:04:38.640  ERROR     src.agent.reviewers.synthesis             Synthesis check failed (non-fatal)
+Traceback (most recent call last):
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 35, in run_synthesis_check
+    clusters = await _find_correction_clusters()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\src\agent\reviewers\synthesis.py", line 100, in _find_correction_clusters
+    "format_name": row["format_name"],
+                   ~~~^^^^^^^^^^^^^^^
+KeyError: 'format_name'
+21:04:38.655  INFO      src.agent.reviewers.skill_reviewer        Skill reviewer: simple clean session (no corrections, <5 tool calls), skipping
+21:04:38.673  INFO      src.agent.reviewers.skill_reviewer        Skill reviewer finished: No skill updates needed.
+21:04:38.681  INFO      src.agent.reviewers.post_session          Firing background reviewers for thread=test-thread format=unknown corrections=0

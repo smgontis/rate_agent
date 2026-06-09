@@ -144,11 +144,30 @@ function getAttachmentNames(msg: Record<string, unknown>): string[] {
 
 // Per-thread anchor map: locks each card to the first assistant message where it appears in state.
 // Prevents cards from jumping to a newer message as the conversation grows.
-const _cardAnchors = new Map<string, { summary?: string; plan?: string; table?: string }>();
+// The anchor is keyed by (threadId + msgCount) — when the agent resets (messages emptied on a
+// new run or page reload) the old anchor is stale. We track the message-list length at the time
+// each anchor was set and clear it if the list shrinks (session reset / new run).
+const _cardAnchors = new Map<string, { summary?: string; plan?: string; table?: string; msgCount?: number }>();
 function _threadAnchors(threadId?: string) {
   const key = threadId ?? "__no_thread__";
   if (!_cardAnchors.has(key)) _cardAnchors.set(key, {});
   return _cardAnchors.get(key)!;
+}
+function _resetAnchorsIfStale(threadId: string | undefined, currentMsgCount: number) {
+  const key = threadId ?? "__no_thread__";
+  const existing = _cardAnchors.get(key);
+  if (existing && existing.msgCount !== undefined && currentMsgCount < existing.msgCount) {
+    // Message list shrank → new session run or page reload — invalidate all anchors
+    _cardAnchors.set(key, {});
+  }
+}
+
+// Returns true when message content looks like raw LLM JSON output (BUG-026).
+// We hide these transient messages to avoid exposing internal plan JSON to users.
+function _isRawJsonContent(content: unknown): boolean {
+  if (typeof content !== "string") return false;
+  const trimmed = content.trimStart();
+  return (trimmed.startsWith("{") || trimmed.startsWith("[")) && trimmed.includes("\"");
 }
 
 function MessageRenderer({
@@ -185,31 +204,56 @@ function MessageRenderer({
   }
 
   if (position === "before" && message.role === "assistant") {
+    const messages = agent?.messages ?? [];
+    const assistantMsgs = messages.filter((m: { role?: string }) => m.role === "assistant");
+    const msgCount = assistantMsgs.length;
+
+    // BUG-V2-00/V2-04: reset stale anchors if the message list shrank (new run / page reload)
+    _resetAnchorsIfStale(threadId, msgCount);
+
+    const anchors = _threadAnchors(threadId);
+    const msgId = message.id ?? "";
+
+    // Lock each card to the first assistant message where its state became available.
+    if (summaryCard && !anchors.summary) { anchors.summary = msgId; anchors.msgCount = msgCount; }
+    if (extractionPlan && !anchors.plan) { anchors.plan = msgId; anchors.msgCount = msgCount; }
+    if (rateTable && !anchors.table) { anchors.table = msgId; anchors.msgCount = msgCount; }
+
+    const showSummary = summaryCard && anchors.summary === msgId;
+
+    // BUG-026: suppress raw JSON content — hide the robot avatar on these transient messages
+    const rawContent = typeof message.content === "string" ? message.content : "";
+    if (_isRawJsonContent(rawContent)) return null;
+
     return (
-      /* Robot avatar — floats left beside the message bubble, zero-height so it doesn't push content */
-      <div className="relative h-0 overflow-visible">
-        <div className="absolute top-2 left-4 z-10">
-          <RobotAvatar />
+      <>
+        {/* Robot avatar — floats left beside the message bubble, zero-height so it doesn't push content */}
+        <div className="relative h-0 overflow-visible">
+          <div className="absolute top-2 left-4 z-10">
+            <RobotAvatar />
+          </div>
         </div>
-      </div>
+
+        {/* BUG-V2-08: Summary card rendered BEFORE (above) the assistant bubble text.
+            This ensures the parse result appears above the "I've received 1 file…" text. */}
+        {showSummary && <SummaryCard data={summaryCard as SummaryCardData} />}
+      </>
     );
   }
 
   if (position === "after" && message.role === "assistant") {
     const messages = agent?.messages ?? [];
-    const lastAssistantMsg = [...messages].reverse().find((m) => m.role === "assistant");
+    const lastAssistantMsg = [...messages].reverse().find((m: { role?: string }) => m.role === "assistant");
     const isLastAssistant = message.id === lastAssistantMsg?.id;
 
-    // Anchor each card to the first assistant message where it becomes available.
-    // This prevents cards from re-rendering on later assistant messages.
+    // BUG-026: suppress the after-slot rendering entirely on raw JSON messages too
+    const rawContent = typeof message.content === "string" ? message.content : "";
+    if (_isRawJsonContent(rawContent)) return null;
+
+    // Re-read anchors (set in before slot above)
     const anchors = _threadAnchors(threadId);
     const msgId = message.id ?? "";
 
-    if (summaryCard && !anchors.summary) anchors.summary = msgId;
-    if (extractionPlan && !anchors.plan) anchors.plan = msgId;
-    if (rateTable && !anchors.table) anchors.table = msgId;
-
-    const showSummary = summaryCard && anchors.summary === msgId;
     const showPlan = extractionPlan && anchors.plan === msgId;
     const showTable = rateTable && anchors.table === msgId;
 
@@ -219,13 +263,27 @@ function MessageRenderer({
 
     return (
       <>
-        {/* Agent steps — only on last assistant message while running */}
+        {/* Agent steps — only on last assistant message while running,
+            AND only after the session has started (not on the idle intro message) */}
         {isLastAssistant && running && agentSteps.length > 0 && (
-          <AgentStepsPanel steps={agentSteps} running={running} className="mx-4 mt-2 mb-1" />
+          (() => {
+            // Suppress steps on the intro message when it's the only assistant message.
+            // Once the user has sent at least one message, the intro message is no longer last,
+            // so steps will correctly appear on the next assistant response.
+            const assistantMsgs = messages.filter((m: { role?: string }) => m.role === "assistant");
+            const userMsgs = messages.filter((m: { role?: string }) => m.role === "user");
+            // Only show if there's at least one user message (file upload counts as user msg)
+            if (userMsgs.length === 0) return null;
+            // Don't show if this is still the very first assistant msg with no response yet after user input
+            if (assistantMsgs.length === 1 && userMsgs.length > 0) {
+              // The last message in the full list is from user — agent hasn't replied yet
+              const allMsgs = messages as Array<{ role?: string }>;
+              const lastMsg = allMsgs[allMsgs.length - 1];
+              if (lastMsg?.role === "user") return null;
+            }
+            return <AgentStepsPanel steps={agentSteps} running={running} className="mx-4 mt-2 mb-1" />;
+          })()
         )}
-
-        {/* Summary card — locked to the message it first appeared on */}
-        {showSummary && <SummaryCard data={summaryCard as SummaryCardData} />}
 
         {/* Extraction plan card — locked to the message it first appeared on */}
         {showPlan && (

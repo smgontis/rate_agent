@@ -1,0 +1,11 @@
+
+========================================================================
+  REAL-DATA PIPELINE TRACE  20260609_035340
+========================================================================
+[03:53:40.567]  CONFIG  bucket=gen-ai-dev-team
+[03:53:40.567]  CONFIG  lambda_mcp_url=https://nhaxzsj21e.execute-api.us-east-1.amazonaws.com/mcp/
+[03:53:40.567]  CONFIG  bedrock_model=us.anthropic.claude-sonnet-4-20250514-v1:0
+[03:53:40.567]  CONFIG  region=us-east-1
+[03:53:40.567]  CONFIG  excel_file=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\Test data\2024 Annuitization Mortality with Improvement.xlsx
+[03:53:40.568]  CONFIG  trace_log=C:\Users\sm_gontis\OneDrive - EXLService.com (I) Pvt. Ltd\Desktop\Jira\LAI-1393\backend\test_output\pipeline_trace_real_20260609_035340.log
+[03:53:40.593]  UPLOAD  2024 Annuitization Mortality with Improvement.xlsx  1,121,509 bytes  -> s3://gen-ai-dev-team/e2e-real-test/2024 Annuitization Mortality with Improvement.xlsx
