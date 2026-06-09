@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAgent, useCopilotChatConfiguration, CopilotKitProvider, useRenderTool } from "@copilotkit/react-core/v2";
 import { z } from "zod";
 import { InterruptBridgeProvider } from "@/contexts/InterruptBridgeContext";
@@ -170,6 +170,31 @@ function _isRawJsonContent(content: unknown): boolean {
   return (trimmed.startsWith("{") || trimmed.startsWith("[")) && trimmed.includes("\"");
 }
 
+// BUG-04 FIX: Scroll-to-bottom sentinel.
+// Rendered after every last-assistant-message slot update. scrollIntoView fires
+// whenever running/rateTable/extractionPlan/agentSteps change so new cards and
+// HITL interrupts are always brought into view automatically.
+function ChatScrollAnchor({
+  running,
+  rateTable,
+  extractionPlan,
+  agentSteps,
+}: {
+  running: boolean;
+  rateTable: unknown;
+  extractionPlan: unknown;
+  agentSteps: unknown[];
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, rateTable, extractionPlan, agentSteps.length]);
+  return <div ref={ref} style={{ height: 1 }} aria-hidden />;
+}
+
 function MessageRenderer({
   message,
   position,
@@ -314,6 +339,16 @@ function MessageRenderer({
             currentRateType={(activeInterrupt?.args as { current_rate_type?: string } | undefined)?.current_rate_type ?? ""}
             onApply={(rateId, rateType) => activeInterrupt?.resolve({ rate_id: rateId, rate_type: rateType })}
             onCancel={() => activeInterrupt?.resolve({ action: "cancelled" })}
+          />
+        )}
+
+        {/* BUG-04 FIX: scroll anchor — brings new cards/messages into view */}
+        {isLastAssistant && (
+          <ChatScrollAnchor
+            running={running}
+            rateTable={rateTable}
+            extractionPlan={extractionPlan}
+            agentSteps={agentSteps}
           />
         )}
       </>

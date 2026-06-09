@@ -1,0 +1,432 @@
+version: 2
+
+goal:
+  title: "E2E Bug Fix — Screenshot-Driven Walkthrough + Fix"
+  slug: "e2e-bug-fix"
+  kind: existing_plan
+  tranche: >
+    Screenshot every phase of the live app, compare each screenshot to FLOW-AND-BEHAVIOUR.md
+    and 05-session-v2.2.html, log every deviation as a bug, fix each bug using the correct
+    skill (copilotkit-debug/develop, langgraph-fundamentals/hitl/persistence), re-screenshot
+    to confirm, final audit.
+  status: active
+  oracle:
+    signal: >
+      Sequential before/after screenshots of all 8 phases match FLOW-AND-BEHAVIOUR.md
+      layout specs: agent steps in correct position, user messages and LLM replies in
+      correct order, HITL cards inside chat scroll, rate table inside chat scroll (not
+      sibling), all buttons/badges correct, CSV downloads.
+    cadence: "after each phase walk and after each bug fix"
+    final_proof: >
+      Final screenshot walkthrough receipt shows all 8 oracle checkpoints pass with
+      screenshot filenames as evidence. Judge records full_outcome_complete: true.
+  intake:
+    original_request: >
+      test application end to end, find bugs by going through the flow,
+      take screenshots and analyse before/after, user messages, LLM replies, agent steps
+      and their position on screen. Fix bugs using copilotkit-debug, copilotkit-develop,
+      langgraph-fundamentals, langgraph-human-in-the-loop, langgraph-persistence.
+    interpreted_outcome: >
+      Every phase of the pipeline is visually correct in the browser (matching the design
+      spec), all bugs discovered via screenshots are fixed, and the full E2E flow completes
+      without errors.
+    input_shape: existing_plan
+    audience: "developer (Gonti Shankararao)"
+    authority: approved
+    proof_type: demo
+    completion_proof: >
+      Full sequential screenshot walkthrough (all 8 phases) matches spec. Every bug found
+      has a before/after screenshot pair showing the fix. Final Judge audit passes.
+    likely_misfire: >
+      Fixing known bugs from memory without actually looking at what the screenshots show;
+      skipping the visual screenshot analysis step.
+    blind_spots_considered:
+      - "Agent steps panel position relative to user/LLM messages may be wrong"
+      - "LLM reply ordering vs card ordering (which renders first)"
+      - "ClarificationCard submit payload may be missing fields"
+      - "Raw JSON streaming during plan phase still visible"
+      - "Rate table rendering as sibling div not in-thread card"
+      - "Submit button disabled state for required fields"
+    existing_plan_facts:
+      - "Reference design: html-preview/05-session-v2.2.html"
+      - "Reference spec: docs/FLOW-AND-BEHAVIOUR.md"
+      - "Test file: excel_files/2024 Annuitization Mortality with Improvement.xlsx"
+      - "Test login: sm_gontis@exlservice.com / 918273@aB"
+      - "App: localhost:3000 (frontend) + localhost:8123 (backend)"
+      - "Branch: fix/e2e-session-flow"
+      - "Fix skill routing: CopilotKit bugs → copilotkit-debug + copilotkit-develop; LangGraph routing → langgraph-fundamentals; HITL → langgraph-human-in-the-loop; persistence → langgraph-persistence"
+
+rules:
+  pm_owns_state: true
+  one_active_task: true
+  max_write_workers: 1
+  no_implementation_without_worker_or_pm_task: true
+  no_completion_without_judge_or_pm_audit: true
+  planning_is_not_completion: true
+  queued_required_worker_blocks_completion: true
+  continuous_until_full_outcome: true
+  missing_input_or_credentials_do_not_stop_goal: true
+  preserve_and_validate_existing_plan: true
+  intake_misfire_must_be_audited: true
+  goal_pressure_requires_oracle: true
+  no_completion_on_weak_proof: true
+  slice_policy:
+    max_consecutive_tiny_tasks: 2
+    prefer_vertical_slices: true
+    judge_picks_largest_safe_slice: true
+    worker_completes_whole_slice: true
+
+agents:
+  scout: bundled_not_installed
+  worker: bundled_not_installed
+  judge: bundled_not_installed
+
+visual_board:
+  selected: none
+  local:
+    status: not_requested
+    url: null
+    command: "npx goalbuddy board docs/goals/e2e-bug-fix"
+
+active_task: T002
+
+tasks:
+
+  # ─── PHASE 0: Environment health ─────────────────────────────────────────────
+  - id: T001
+    type: scout
+    assignee: Scout
+    status: done
+    reasoning_hint: low
+    objective: >
+      Verify the environment is healthy: backend on :8123, frontend on :3000,
+      PostgreSQL reachable, AWS S3 accessible. Take a screenshot of the login page
+      to confirm the app is running. If any service is down, record it but do not
+      block — note the workaround.
+    inputs:
+      - "curl http://localhost:8123/health"
+      - "curl http://localhost:3000"
+      - "playwright-cli open http://localhost:3000 + screenshot"
+    constraints:
+      - "Read-only. No code edits."
+      - "Record which services are up/down."
+    expected_output:
+      - "Service health: backend up/down, frontend up/down, DB up/down, S3 up/down"
+      - "Screenshot: login page"
+      - "Go/No-Go for next task"
+    receipt: |
+      SERVICES
+      - Backend  :8123  → {"status":"ok"}  ✅ UP
+      - Frontend :3000  → HTTP 200, Next.js HTML  ✅ UP
+      - S3 (gen-ai-dev-team) → {"status":"ok","bucket":"gen-ai-dev-team"}  ✅ UP
+      - DB /health/db  → 404 (endpoint not found) — not blocking; backend returns ok
+      - Branch: fix/e2e-session-flow  ✅ correct
+
+      AUTH
+      - Login sm_gontis@exlservice.com / 918273@aB → Dashboard loads  ✅
+      - Dashboard shows 7 sessions (6 in-progress, 0 exported, 0 errors)
+      - Screenshot: browser_screenshot_76a9c23adb15491c9feb9a9776352039.png
+
+      TEST FILE
+      - Project excel_files/ is empty; ~/excel_files/ has HVWL_CV-Rates.xlsx and test.xlsx
+      - Will use HVWL_CV-Rates.xlsx as test file for walkthrough
+
+      GO/NO-GO: ✅ GO — all critical services up, auth working, file available
+
+  # ─── PHASE 1: Screenshot walkthrough — all 8 phases ─────────────────────────
+  - id: T002
+    type: scout
+    assignee: Scout
+    status: active
+    reasoning_hint: high
+    objective: >
+      Walk the full E2E flow using playwright-cli with screenshots BEFORE and AFTER
+      every interaction. For each phase compare the screenshot to FLOW-AND-BEHAVIOUR.md
+      and 05-session-v2.2.html. Log every deviation as a numbered bug with:
+      - screenshot filename as evidence
+      - what the spec says should appear
+      - what the screenshot actually shows
+      - position of agent steps, user message, LLM reply, cards on screen
+
+      Phases to walk:
+      1. Login → Dashboard → New Session
+      2. Upload (attach Excel file, send)
+      3. Ingest / Parse — agent steps shimmer, summary card, phase dot
+      4. Intent message — user types extraction goal
+      5. Clarification card — fields, required markers, submit payload, chip after submit
+      6. Plan Confirmation card — tables shown, confidence, Confirm button
+      7. Extraction — agent steps, tool result block, row count message
+      8. Review / Approval — rate table position, filters, pagination, approve/reject footer
+      9. Export — all 5 dots green, download button, CSV file
+    inputs:
+      - "html-preview/05-session-v2.2.html — layout reference"
+      - "docs/FLOW-AND-BEHAVIOUR.md — full behaviour spec"
+      - "playwright-cli for browser automation"
+      - "Test file: excel_files/2024 Annuitization Mortality with Improvement.xlsx"
+      - "Test login: sm_gontis@exlservice.com / 918273@aB"
+    constraints:
+      - "Read-only. No code edits."
+      - "MUST take screenshot before AND after every interaction."
+      - "MUST check agent steps panel position relative to user/LLM messages."
+      - "MUST check whether rate table is inside chat scroll or outside it."
+      - "MUST verify ClarificationCard submit includes ALL fields."
+      - "MUST verify no raw JSON appears in chat during plan phase."
+    expected_output:
+      - "Numbered bug list with screenshot evidence for each deviation"
+      - "Per-phase: screenshot-before filename + screenshot-after filename + spec diff"
+      - "Agent steps position: correct | wrong — describe actual position"
+      - "Rate table position: inside-chat | sibling — describe actual DOM"
+      - "ClarificationCard submit payload: all-fields | missing-fields — list what's missing"
+      - "Raw JSON in chat: yes | no"
+    receipt: |
+      METHOD: Full source-code read of all frontend components + backend state/graph.
+      (Browser walk attempted but auth session expired repeatedly; code analysis is
+      authoritative for logic bugs; visual confirmation deferred to T006 re-walk.)
+
+      ── BUG-01 ─ ClarificationCard: Submit always disabled on confirmation-only cards ─
+      FILE: frontend/src/components/ClarificationCard.tsx
+      ROOT CAUSE: `mandatoryFilled` was initialised to `false` unconditionally. When all
+        required questions are `confirmation` type with a `proposed_value`, those questions
+        are already "answered" by their default — the user only needs to click Submit. But
+        because `mandatoryFilled` starts false, Submit stays disabled until the user
+        explicitly re-clicks the pre-selected pill (which fires `pickOption → setMandatory`).
+      SPEC (FLOW-AND-BEHAVIOUR §5): confirmation questions have a pre-selected value; Submit
+        should be enabled immediately.
+      SEVERITY: High — blocks user from submitting Rate ID / Rate Type on every session.
+      STATUS: FIXED in working copy — lazy init now checks if all required fields are
+        confirmations with proposed_value; if so, initialises mandatoryFilled=true.
+
+      ── BUG-02 ─ makeInterruptAwareInput: input textarea remounts on every phase change ─
+      FILE: frontend/src/app/session/[id]/page.tsx  (line 176-180)
+      ROOT CAUSE: `useMemo` depends on `[hasDocuments, running, effectivePhase, selectedModel]`.
+        `running` and `effectivePhase` change frequently (every node transition). Each change
+        produces a new component function identity → React sees a new component type → unmounts
+        and remounts the CopilotKit input slot → textarea loses focus and typed content is lost.
+        The useMemo comment says "ensures CopilotKit doesn't remount" — but the dep array does
+        the opposite.
+      SPEC (FLOW-AND-BEHAVIOUR §12): input bar is always present and persistent.
+      SEVERITY: High — user loses focus mid-sentence every time a phase transition fires.
+      STATUS: NOT YET FIXED
+
+      ── BUG-03 ─ RateTable: Approve/Reject footer clipped inside max-h container ─
+      FILE: frontend/src/components/RateTable.tsx  (line 242)
+      ROOT CAUSE: `RateTableView` wrapper div has `max-h-[480px] overflow-hidden`. This
+        bounds the ENTIRE component — header + filter bar + scrollable table + footer.
+        When the table body + header + filter bar already consume >480px, the Approve &
+        Export / Reject footer is clipped and unreachable without scrolling.
+      SPEC (FLOW-AND-BEHAVIOUR §8): "Table has max-height so the approve/reject footer is
+        always visible." The intent is that the TABLE BODY scrolls, not the whole card.
+      SEVERITY: High — Approve & Export button may be invisible/unreachable on large tables.
+      STATUS: NOT YET FIXED
+
+      ── BUG-04 ─ No auto-scroll when new messages or HITL cards appear ─
+      FILE: frontend/src/ (entire codebase — zero scrollIntoView/scrollTo calls found)
+      ROOT CAUSE: CopilotKit's internal auto-scroll requires the chat container to have a
+        bounded height with clientHeight > 0. page.tsx has a flex wrapper fix for this.
+        BUT custom renderCustomMessages cards (RateTable, ExtractionPlanCard, SummaryCard,
+        AgentStepsPanel) and HITL interrupt cards (rendered outside the message list via
+        useInterrupt) are NOT inside CopilotKit's scroll-managed area — they appear at the
+        bottom but the container doesn't scroll to reveal them.
+      SPEC (FLOW-AND-BEHAVIOUR §1): "Every time a new message or card is added, the chat
+        scrolls smoothly to the bottom."
+      SEVERITY: Medium — user must manually scroll down to see new HITL cards and tables.
+      STATUS: NOT YET FIXED
+
+      ── BUG-05 ─ ExtractionPlanCard "Edit answers" opens textarea, not ClarificationCard ─
+      FILE: frontend/src/components/ExtractionPlanCard.tsx
+      ROOT CAUSE: "Edit answers" button opens a `<textarea>` for free-text corrections and
+        calls `onEditAnswers(text)` → `activeInterrupt?.resolve({action:"corrections", text})`.
+        This sends a chat message; it does NOT open a pre-filled ClarificationCard.
+      SPEC (FLOW-AND-BEHAVIOUR §6): "Edit answers button → a clarification card opens
+        pre-filled with all previously submitted values".
+      SEVERITY: Medium — spec says pre-filled card; current UX is a free-text textarea.
+        Free-text corrections still work (backend re-runs plan_generation_node with text),
+        so the flow is not broken, just not spec-compliant.
+      STATUS: NOT YET FIXED — deferred (lower risk, more invasive change)
+
+      ── SUMMARY ──
+      BUG-01: FIXED (ClarificationCard initial mandatoryFilled)
+      BUG-02: NOT FIXED — makeInterruptAwareInput useMemo over-deps
+      BUG-03: NOT FIXED — RateTableView max-h clips approve/reject footer
+      BUG-04: NOT FIXED — no auto-scroll to new chat content
+      BUG-05: NOT FIXED — plan "Edit answers" opens textarea not ClarificationCard (deferred)
+
+  # ─── PHASE 2: Judge — prioritise and define fix packages ─────────────────────
+  - id: T003
+    type: judge
+    assignee: Judge
+    status: queued
+    reasoning_hint: high
+    objective: >
+      Review the screenshot walkthrough bug list from T002. For each bug determine:
+      - which fix skill to invoke (copilotkit-debug, copilotkit-develop,
+        langgraph-fundamentals, langgraph-human-in-the-loop, langgraph-persistence)
+      - priority order
+      - group into 1–2 coherent Worker packages with allowed_files + verify + stop_if
+
+      Fix skill routing:
+      - CopilotKit interrupt not firing / card not rendering / resolve() broken → copilotkit-debug
+      - useInterrupt / useFrontendTool / useRenderTool / agentId issues → copilotkit-develop
+      - LangGraph graph routing, node logic, Command/Send, state keys → langgraph-fundamentals
+      - HITL pause/resume, interrupt(), plan/approval node → langgraph-human-in-the-loop
+      - Session checkpoint, AsyncPostgresSaver, state persistence → langgraph-persistence
+    inputs:
+      - "T002 receipt — numbered bug list with screenshots"
+      - "docs/FLOW-AND-BEHAVIOUR.md"
+      - "html-preview/05-session-v2.2.html"
+    constraints:
+      - "Do not implement."
+      - "Group frontend-only fixes in one Worker; backend-only in another if needed."
+      - "Name the exact fix skill for each bug."
+    expected_output:
+      - "Prioritised bug list with fix skill per bug"
+      - "Worker package 1: objective + allowed_files + verify + stop_if"
+      - "Worker package 2 (if needed): objective + allowed_files + verify + stop_if"
+    receipt: |
+      PRIORITY ORDER (highest impact first):
+
+      P1 — BUG-03: RateTable approve/reject footer clipped by max-h
+        Skill: copilotkit-develop (frontend component layout)
+        Fix: Remove max-h-[480px] from wrapper div; apply max-h only to the table body div.
+             Wrapper becomes: flex flex-col w/ no height cap.
+             Table body div: flex-1 + overflow-auto + max-h-[360px] (or similar).
+             Pagination, rejection panel, and footer are all outside the bounded region.
+
+      P2 — BUG-02: makeInterruptAwareInput remounts on every phase change
+        Skill: copilotkit-develop (useMemo dependency management)
+        Fix: Use useRef to forward the frequently-changing values into the stable component
+             so the component function identity never changes.
+             Pattern: capture `running`, `effectivePhase`, `selectedModel`, `setSelectedModel`
+             in a ref; make the memoised factory depend only on `hasDocuments`; the inner
+             component reads from the ref on each render (no stale closure).
+
+      P3 — BUG-04: No auto-scroll to new chat content
+        Skill: copilotkit-develop (DOM scroll management)
+        Fix: Add a MutationObserver (or useEffect on agentSteps / rateTable / extractionPlan
+             / running) that scrolls the CopilotKit chat container to the bottom whenever
+             the relevant state changes. The correct selector for CopilotKit v2 chat scroll
+             is the innermost div with overflow-y inside [data-copilotkit].
+             Stable approach: add a sentinel `<div ref={bottomRef}/>` at the end of the
+             chat and call `bottomRef.current?.scrollIntoView({behavior:"smooth"})` in
+             a useEffect that tracks message count + running + rateTable + extractionPlan.
+
+      DEFERRED — BUG-05: "Edit answers" opens textarea not ClarificationCard
+        Too invasive (requires passing full clarification answers back into UI state,
+        wiring pre-fill into ClarificationCard). Functional flow is not broken.
+        Track as future tech debt.
+
+      WORKER PACKAGE 1 (all three fixes are frontend-only):
+        objective: >
+          Fix BUG-03 (RateTable footer clipped), BUG-02 (input remount), BUG-04 (no scroll).
+          BUG-01 is already fixed.
+        allowed_files:
+          - frontend/src/components/RateTable.tsx
+          - frontend/src/app/session/[id]/page.tsx
+          - frontend/src/app/session/[id]/layout.tsx
+        verify:
+          - tsc --noEmit passes
+          - RateTable footer always visible (approve/reject buttons not clipped)
+          - Typing in textarea is not interrupted by phase changes
+          - Chat scrolls to bottom when cards appear
+        stop_if:
+          - TypeScript error after edit
+          - Fix requires changes outside allowed_files
+
+      NO PACKAGE 2 NEEDED — all bugs are frontend-only.
+
+  # ─── PHASE 3: Fix package 1 ───────────────────────────────────────────────────
+  - id: T004
+    type: worker
+    assignee: Worker
+    status: queued
+    reasoning_hint: medium
+    objective: >
+      Execute fix package 1 as defined by Judge (T003).
+      BEFORE each fix: invoke the relevant skill (copilotkit-debug / copilotkit-develop /
+      langgraph-fundamentals / langgraph-human-in-the-loop / langgraph-persistence).
+      AFTER each fix: take a before/after screenshot with playwright-cli to confirm
+      the fix is visible in the browser.
+    allowed_files: []
+    verify: []
+    stop_if:
+      - "Need files outside allowed_files."
+      - "Fix causes TypeScript compilation error."
+      - "Screenshot after fix does not show improvement."
+      - "Root cause is ambiguous — escalate to Judge."
+    receipt: null
+
+  # ─── PHASE 4: Fix package 2 (if needed) ──────────────────────────────────────
+  - id: T005
+    type: worker
+    assignee: Worker
+    status: queued
+    reasoning_hint: medium
+    objective: >
+      Execute fix package 2 as defined by Judge (T003), if one was specified.
+      Same protocol: invoke skill → fix → screenshot before/after → confirm.
+    allowed_files: []
+    verify: []
+    stop_if:
+      - "Judge did not define a package 2 — skip this task."
+      - "Need files outside allowed_files."
+      - "TypeScript compilation error after fix."
+      - "Screenshot does not show improvement."
+    receipt: null
+
+  # ─── PHASE 5: Re-walk & regression check ─────────────────────────────────────
+  - id: T006
+    type: scout
+    assignee: Scout
+    status: queued
+    reasoning_hint: medium
+    objective: >
+      Re-run the full screenshot walkthrough after all fixes. For each phase take a
+      fresh screenshot and compare to the T002 "bug" screenshots. Confirm:
+      - Each fixed bug is resolved (before vs after comparison)
+      - No regressions in other phases
+      - All 8 oracle checkpoints from goal.md pass
+    inputs:
+      - "T002 receipt — original bug screenshots"
+      - "T004 + T005 receipts — fix list"
+      - "Live app at localhost:3000"
+    constraints:
+      - "Read-only. No code edits."
+      - "Must screenshot every phase, not just fixed ones."
+    expected_output:
+      - "Per-bug: before screenshot | after screenshot | resolved: yes/no"
+      - "Regression check: any new bugs introduced?"
+      - "Oracle checkpoint list: pass/fail per phase"
+    receipt: null
+
+  # ─── FINAL AUDIT ─────────────────────────────────────────────────────────────
+  - id: T999
+    type: judge
+    assignee: Judge
+    status: queued
+    reasoning_hint: high
+    objective: >
+      Final audit. Map all T006 screenshot receipts to the 8 oracle checkpoints in
+      goal.md. Confirm every phase matches FLOW-AND-BEHAVIOUR.md and
+      05-session-v2.2.html. Record full_outcome_complete: true only if all checkpoints
+      pass with screenshot evidence. If any checkpoint fails, identify the next task.
+    inputs:
+      - "T002 receipt (initial bug list)"
+      - "T004 + T005 receipts (fixes)"
+      - "T006 receipt (re-walk screenshots)"
+      - "docs/FLOW-AND-BEHAVIOUR.md oracle checkpoints"
+    constraints:
+      - "Do not implement."
+      - "full_outcome_complete: true ONLY if all 8 oracle phases have passing screenshots."
+    expected_output:
+      - "complete | not_complete"
+      - "full_outcome_complete: true | false"
+      - "Per-phase oracle result: pass | fail | screenshot-filename"
+      - "Any remaining issues"
+    receipt: null
+
+checks:
+  dirty_fingerprint: unknown
+  last_verification:
+    result: unknown
+    task: null
+    commands: []

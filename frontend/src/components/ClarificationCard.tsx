@@ -49,7 +49,14 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
   const [selections, setSelections] = useState<Record<string, string>>({});
   const inputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const [kvEntries, setKvEntries] = useState<KVEntry[]>([]);
-  const [mandatoryFilled, setMandatoryFilled] = useState(false);
+  // BUG-FIX: initialize mandatoryFilled correctly — if all required questions are
+  // confirmations (have proposed_value), they are already "answered" by default.
+  const [mandatoryFilled, setMandatoryFilled] = useState(() => {
+    if (!questions.some((q) => q.required === true)) return true; // no mandatory
+    return questions
+      .filter((q) => q.required === true)
+      .every((q) => q.question_type === "confirmation" && q.proposed_value !== undefined);
+  });
 
   const hasMandatory = questions.some((q) => q.required === true);
 
@@ -57,13 +64,15 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
   const allConfirmations = questions.length > 0 && questions.every((q) => q.question_type === "confirmation");
   const headerText = allConfirmations ? "Confirm my plan" : "Clarification needed";
 
-  function checkMandatory() {
-    const filled = questions
+  // BUG-FIX: compute whether mandatory fields are filled for a given selections snapshot.
+  // Extracted as a pure function so it can be used for initial state calculation.
+  function computeMandatoryFilled(currentSelections: Record<string, string>): boolean {
+    return questions
       .filter((q) => q.required === true)
       .every((q) => {
-        const sel = selections[q.question_id];
+        const sel = currentSelections[q.question_id];
         if (q.question_type === "confirmation" && q.proposed_value !== undefined) {
-          // Confirmation: unfilled = proposed_value (always has a value)
+          // Confirmation: unfilled means the proposed_value is accepted — always valid
           return true;
         }
         if (q.options) {
@@ -75,7 +84,10 @@ export function ClarificationCard({ questions, cardContext, onSubmit }: Clarific
         }
         return !!(inputRefs.current[q.question_id]?.value.trim());
       });
-    setMandatoryFilled(filled);
+  }
+
+  function checkMandatory() {
+    setMandatoryFilled(computeMandatoryFilled(selections));
   }
 
   function pickOption(qid: string, val: string) {

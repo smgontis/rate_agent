@@ -10,8 +10,21 @@ import { useInterruptAwareInput } from "@/hooks/useInterruptAwareInput";
 import { useInterruptBridge } from "@/contexts/InterruptBridgeContext";
 import { ModelSelector, type ModelId } from "@/components/ModelSelector";
 
+// Props forwarded from the stable ref — avoids remounting when these values change.
+// BUG-02 FIX: frequently-changing values (running, phase, model) are passed via a
+// MutableRefObject so the component factory never recreates on phase transitions.
+export interface InputPropsRef {
+  running: boolean;
+  effectivePhase: string;
+  selectedModel?: ModelId;
+  setSelectedModel?: (id: ModelId) => void;
+}
+
 interface Props extends CopilotChatInputProps {
   hasDocuments: boolean;
+  // New stable-ref pattern (preferred)
+  propsRef?: React.RefObject<InputPropsRef>;
+  // Legacy direct props (kept for backward compat when propsRef is not provided)
   running?: boolean;
   phase?: string;
   selectedModel?: ModelId;
@@ -22,16 +35,31 @@ interface Props extends CopilotChatInputProps {
  * Custom input slot for CopilotChat — correct CopilotKit v2 pattern.
  *
  * Pass as a component reference (not JSX) to the `input` slot:
- *   <CopilotChat input={makeInterruptAwareInput(hasDocuments)} />
+ *   <CopilotChat input={makeInterruptAwareInput(hasDocuments, propsRef)} />
  *
  * CopilotKit passes all its internal props (onSubmitMessage, onAddFile,
  * isRunning, textArea, sendButton, etc.) to this component. We intercept
  * onSubmitMessage to route through interrupt logic, then render the
  * standard CopilotChatInput with the rest unchanged.
  */
-export function InterruptAwareInput({ hasDocuments, running, phase, selectedModel, onModelChange, onSubmitMessage, ...rest }: Props) {
+export function InterruptAwareInput({
+  hasDocuments,
+  propsRef,
+  running: runningProp,
+  phase,
+  selectedModel: selectedModelProp,
+  onModelChange,
+  onSubmitMessage,
+  ...rest
+}: Props) {
+  // Read from ref (stable, no remount) or fall back to direct props (legacy)
+  const running = propsRef ? (propsRef.current?.running ?? false) : (runningProp ?? false);
+  const effectivePhase = propsRef ? (propsRef.current?.effectivePhase ?? "") : (phase ?? "");
+  const selectedModel = propsRef ? propsRef.current?.selectedModel : selectedModelProp;
+  const setSelectedModel = propsRef ? propsRef.current?.setSelectedModel : onModelChange;
+
   const { getActive } = useInterruptBridge();
-  const { handleSubmit, placeholder } = useInterruptAwareInput(hasDocuments, running, phase);
+  const { handleSubmit, placeholder } = useInterruptAwareInput(hasDocuments, running, effectivePhase);
 
   // Re-render when interrupt bridge changes so Reply badge updates
   const [, forceUpdate] = useState(0);
@@ -89,8 +117,8 @@ export function InterruptAwareInput({ hasDocuments, running, phase, selectedMode
                 <div className="flex items-center justify-between px-2 py-2">
                   <div className="flex items-center gap-1">
                     {addMenuButton}
-                    {selectedModel && onModelChange && (
-                      <ModelSelector value={selectedModel} onChange={onModelChange} disabled={running} inline />
+                    {selectedModel && setSelectedModel && (
+                      <ModelSelector value={selectedModel} onChange={setSelectedModel} disabled={running} inline />
                     )}
                   </div>
                   {sendButton}
@@ -105,32 +133,32 @@ export function InterruptAwareInput({ hasDocuments, running, phase, selectedMode
 }
 
 /**
- * Factory that closes over `hasDocuments` and returns a stable component
- * reference suitable for the CopilotChat `input` slot.
+ * Factory that closes over `hasDocuments` and a stable ref for frequently-changing
+ * props, returning a stable component reference for the CopilotChat `input` slot.
+ *
+ * BUG-02 FIX: By depending only on hasDocuments (not running/phase/model), the
+ * factory is only called when a file is first attached — the component function
+ * identity stays stable, so CopilotKit never unmounts/remounts the textarea.
  *
  * Usage:
+ *   const inputPropsRef = useRef<InputPropsRef>({ running, effectivePhase, selectedModel, setSelectedModel });
+ *   useEffect(() => { inputPropsRef.current = { ... }; });  // keep ref fresh every render
  *   const inputComponent = useMemo(
- *     () => makeInterruptAwareInput(!!session.fileNames?.length),
- *     [session.fileNames?.length]
+ *     () => makeInterruptAwareInput(!!session.fileNames?.length, inputPropsRef),
+ *     [!!session.fileNames?.length],                        // stable — never triggers on phase change
  *   );
  *   <CopilotChat input={inputComponent} />
  */
 export function makeInterruptAwareInput(
   hasDocuments: boolean,
-  running = false,
-  phase = "",
-  selectedModel?: ModelId,
-  onModelChange?: (modelId: ModelId) => void,
+  propsRef?: React.RefObject<InputPropsRef>,
 ): InputSlotComponent {
   function WrappedInput(props: CopilotChatInputProps) {
     return (
       <InterruptAwareInput
         {...props}
         hasDocuments={hasDocuments}
-        running={running}
-        phase={phase}
-        selectedModel={selectedModel}
-        onModelChange={onModelChange}
+        propsRef={propsRef}
       />
     );
   }

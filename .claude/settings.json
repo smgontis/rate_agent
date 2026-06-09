@@ -647,7 +647,14 @@
       "Bash(git commit -m ' *)",
       "Bash(git remote *)",
       "Bash(git branch *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "WebFetch(domain:aws.amazon.com)",
+      "WebFetch(domain:www.linkedin.com)",
+      "WebFetch(domain:community.aws)",
+      "WebFetch(domain:builder.aws.com)",
+      "WebFetch(domain:strands-agents.github.io)",
+      "WebFetch(domain:aws-samples.github.io)",
+      "WebFetch(domain:boto3.amazonaws.com)"
     ],
     "additionalDirectories": [
       "\\tmp",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { CopilotChat, CopilotChatConfigurationProvider, useAgentContext } from "@copilotkit/react-core/v2";
@@ -13,7 +13,7 @@ import { SourcePreview, SourcePreviewView, type SourcePreviewData } from "@/comp
 import { useRateSession } from "@/hooks/useRateSession";
 import { useAgentActions } from "@/hooks/useAgentActions";
 import { useStallDetector } from "@/hooks/useStallDetector";
-import { makeInterruptAwareInput } from "@/components/InterruptAwareInput";
+import { makeInterruptAwareInput, type InputPropsRef } from "@/components/InterruptAwareInput";
 
 const PHASE_DOT: Record<SessionPhase, string> = {
   idle:            "bg-ink-faint",
@@ -171,12 +171,19 @@ function ChatPanel({ session, onPhaseChange, onSessionRename }: { session: RateS
   const effectivePhase = (phase !== "idle" ? phase : localPhase) as SessionPhase;
 
   // Stable component reference for the CopilotChat input slot.
-  // useMemo ensures CopilotKit doesn't remount the input on every render.
+  // BUG-02 FIX: factory depends ONLY on hasDocuments so the component identity
+  // never changes when running/effectivePhase/selectedModel update — those values
+  // are forwarded via a ref so the inner component always reads the latest value
+  // without causing a remount.
   const hasDocuments = !!session.fileNames?.length;
+  const inputPropsRef = useRef<InputPropsRef>({ running, effectivePhase, selectedModel, setSelectedModel });
+  useEffect(() => {
+    inputPropsRef.current = { running, effectivePhase, selectedModel, setSelectedModel };
+  });
   const inputComponent = useMemo(
-    () => makeInterruptAwareInput(hasDocuments, running, effectivePhase, selectedModel, setSelectedModel),
+    () => makeInterruptAwareInput(hasDocuments, inputPropsRef),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [hasDocuments, running, effectivePhase, selectedModel],
+    [hasDocuments],
   );
   const [previewData, setPreviewData] = useState<SourcePreviewData | null>(null);
   const [showPreview, setShowPreview] = useState(false);
