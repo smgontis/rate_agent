@@ -181,8 +181,7 @@ def _require_real_infra():
     missing = []
     if not config.bucket_name:
         missing.append("BUCKET_NAME")
-    if not config.lambda_mcp_url and not config.excel_mcp_url:
-        missing.append("LAMBDA_MCP_URL or EXCEL_MCP_URL")
+    # inline MCP — no external URL required
     if missing:
         pytest.skip(f"Real-infra test skipped — missing: {', '.join(missing)}")
 
@@ -226,7 +225,7 @@ async def test_real_data_e2e_full_pipeline():
 
     tracer.header(f"REAL-DATA PIPELINE TRACE  {ts_str}")
     tracer.emit("CONFIG", f"bucket={bucket}")
-    tracer.emit("CONFIG", f"lambda_mcp_url={config.lambda_mcp_url or '(docker MCP)'}")
+    tracer.emit("CONFIG", f"inline_mcp_port={config.inline_mcp_port}")
     tracer.emit("CONFIG", f"bedrock_model={config.bedrock_model_id}")
     tracer.emit("CONFIG", f"region={config.aws_default_region}")
     tracer.emit("CONFIG", f"excel_file={_EXCEL_PATH}")

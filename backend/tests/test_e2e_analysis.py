@@ -100,8 +100,7 @@ def _require_real_infra():
     missing = []
     if not config.bucket_name:
         missing.append("BUCKET_NAME")
-    if not config.lambda_mcp_url and not config.excel_mcp_url:
-        missing.append("LAMBDA_MCP_URL or EXCEL_MCP_URL")
+    # inline MCP — no external URL required
     if missing:
         pytest.skip(f"Real-infra test skipped — missing: {', '.join(missing)}")
     if not _EXCEL_PATH.exists():
@@ -534,7 +533,7 @@ async def test_real_data_e2e_with_analysis():
     report = _MarkdownReport(md_path)
 
     bucket = app_config.bucket_name
-    mcp_url = app_config.lambda_mcp_url or app_config.excel_mcp_url or "(docker)"
+    mcp_url = f"http://127.0.0.1:{app_config.inline_mcp_port}/mcp (inline)"
     model_id = app_config.bedrock_model_id
 
     report.write_header(_EXCEL_FILENAME, _S3_KEY, bucket, mcp_url, model_id)

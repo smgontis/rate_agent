@@ -17,6 +17,8 @@ from typing import Any, Literal, Optional
 
 from src.logging_config import node_log, step_log
 
+import uuid as _uuid
+from langchain_core.callbacks.manager import adispatch_custom_event
 from copilotkit.langgraph import copilotkit_emit_message, copilotkit_emit_state
 from src.agent.interrupt import copilotkit_interrupt
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
@@ -349,8 +351,6 @@ async def plan_generation_node(
             "progress_message": "Reading documents and identifying rate formats…",
             "agent_steps": [],  # clear parse-turn steps immediately
         }
-        if state.get("render_summary_card"):
-            ui_state["render_summary_card"] = state["render_summary_card"]
         await copilotkit_emit_state(config, ui_state)
 
         documents = state.get("documents", [])
@@ -409,9 +409,6 @@ async def plan_generation_node(
                 },
             )
 
-        # Include render_extraction_plan in the checkpoint update so the plan card
-        # is visible when plan_confirmation_hitl_node fires the HITL interrupt.
-        render_plan = state.get("render_extraction_plan")
         update_dict: dict[str, Any] = {
             "phase": "plan_ready",
             "extraction_plan": extraction_plan,
@@ -420,8 +417,6 @@ async def plan_generation_node(
             "agent_steps": accumulated_steps,
             "plan_tool_call_count": cumulative_tool_calls,
         }
-        if render_plan:
-            update_dict["render_extraction_plan"] = render_plan
 
         node_log(logger, "node.exit", "plan_generation_node", thread_id, phase="plan_ready",
                  duration_ms=(_time.perf_counter() - _plan_start) * 1000,
@@ -458,10 +453,7 @@ async def plan_confirmation_hitl_node(
                                 "has_plan" if state.get("extraction_plan") else "no_plan"])
 
         if correction_count >= _MAX_CORRECTIONS:
-            ui = {"phase": "idle"}
-            if state.get("render_extraction_plan"):
-                ui["render_extraction_plan"] = state["render_extraction_plan"]
-            await copilotkit_emit_state(config, ui)
+            await copilotkit_emit_state(config, {"phase": "idle"})
             return Command(
                 goto="start_over_node",
                 update={
@@ -473,12 +465,7 @@ async def plan_confirmation_hitl_node(
                 },
             )
 
-        # Emit render state so the frontend displays the plan card BEFORE we interrupt.
-        # Without this the interrupt fires before the state snapshot reaches the frontend,
-        # making the plan card invisible (BUG-V2-03).
         pre_interrupt_ui: dict[str, Any] = {"phase": "plan_ready"}
-        if state.get("render_extraction_plan"):
-            pre_interrupt_ui["render_extraction_plan"] = state["render_extraction_plan"]
         if state.get("agent_steps"):
             pre_interrupt_ui["agent_steps"] = state["agent_steps"]
         await copilotkit_emit_state(config, pre_interrupt_ui)
@@ -569,10 +556,7 @@ async def plan_clarification_hitl_node(
         node_log(logger, "node.enter", "plan_clarification_hitl_node", thread_id,
                  phase=state.get("phase", ""),
                  input_summary=[f"questions:{len(questions)}"])
-        ui: dict[str, Any] = {"phase": "plan_ready"}
-        if state.get("render_extraction_plan"):
-            ui["render_extraction_plan"] = state["render_extraction_plan"]
-        await copilotkit_emit_state(config, ui)
+        await copilotkit_emit_state(config, {"phase": "plan_ready"})
 
         # Frontend ClarifyingQuestionsSchema expects [{question_id, question, context?}] objects.
         # The LLM's ask_clarifying_questions tool returns mixed formats; normalise here,
@@ -661,7 +645,7 @@ async def start_over_node(
              phase=state.get("phase", ""),
              input_summary=[f"corrections:{state.get('plan_correction_count', 0)}",
                             f"error:{state.get('error', '')[:60]}"])
-    await copilotkit_emit_state(config, {"phase": "idle", "render_extraction_plan": None})
+    await copilotkit_emit_state(config, {"phase": "idle"})
 
     fire_background_reviewers(state, thread_id)
     node_log(logger, "node.exit", "start_over_node", thread_id,
@@ -778,16 +762,16 @@ async def _run_plan_generation(
         logger.warning("client.get_tools() timed out after 15s")
         await copilotkit_emit_message(
             runnable_config,
-            "Document reading tools timed out — the MCP server did not respond in 15 seconds. "
-            "Check that the Lambda MCP service is reachable, then retry.",
+            "Document reading tools timed out — the inline MCP server did not respond. "
+            "This is unexpected; check backend logs and retry.",
         )
         return _fallback_plan(documents), None, {}, 0
     except Exception as exc:
-        logger.warning("MCP server unreachable: %s", exc)
+        logger.warning("MCP server error: %s", exc)
         await copilotkit_emit_message(
             runnable_config,
-            "Document reading tools are unavailable — the MCP server could not be reached. "
-            "Check that the PDF/Excel MCP service is running, then retry.",
+            "Document reading tools are unavailable — the inline MCP server failed to load. "
+            "Check backend logs and retry.",
         )
         return _fallback_plan(documents), None, {}, 0
     filtered_mcp = [t for t in mcp_tools if t.name in PLAN_MCP_TOOLS]
@@ -849,12 +833,15 @@ async def _run_plan_generation(
         system_prompt += user_message_context
 
     from src.config import config as app_config
-    from src.agent.nodes.chat import _resolve_model_id
-    model_id = _resolve_model_id(state.get("model_id"))
-    llm = ChatBedrockConverse(
-        model_id=model_id,
-        region_name=app_config.aws_default_region,
-    )
+    from src.agent.nodes.chat import _resolve_model_id, _is_sonnet
+    model_id = _resolve_model_id(state.get("model_id"), state)
+    thinking_enabled = _is_sonnet(model_id)
+    llm_kwargs: dict = {"model_id": model_id, "region_name": app_config.aws_default_region}
+    if thinking_enabled:
+        llm_kwargs["additional_model_request_fields"] = {
+            "thinking": {"type": "enabled", "budget_tokens": app_config.plan_thinking_budget}
+        }
+    llm = ChatBedrockConverse(**llm_kwargs)
     llm_with_tools = llm.bind_tools(all_tools)
     user_msg = "Analyze the uploaded documents and produce an extraction plan."
     if pending_correction:
@@ -923,6 +910,19 @@ async def _run_plan_generation(
                 )
             ))
 
+        # Emit reasoning step before each LLM call (Sonnet only)
+        _reasoning_step: dict | None = None
+        if thinking_enabled:
+            _reasoning_step = {
+                "type": "reasoning",
+                "label": "Reasoning",
+                "status": "running",
+                "reasoning": "",
+            }
+            _steps.append(_reasoning_step)
+            _ui["agent_steps"] = list(_steps)
+            await copilotkit_emit_state(runnable_config, _ui)
+
         try:
             # emit-messages:False suppresses raw LLM text/JSON from streaming
             # into the chat panel while the plan is being generated.
@@ -933,9 +933,27 @@ async def _run_plan_generation(
                 timeout=_LLM_TIMEOUT,
             )
             _thread_id = runnable_config.get("configurable", {}).get("thread_id", "unknown")
+            _llm_duration_s = round(_time.perf_counter() - _llm_start, 1)
             step_log(logger, "plan_generation_node", _thread_id, "llm",
                      f"bedrock_round_{_round + 1}",
-                     duration_ms=(_time.perf_counter() - _llm_start) * 1000)
+                     duration_ms=_llm_duration_s * 1000)
+
+            # Extract and finalise the reasoning step
+            if thinking_enabled and _reasoning_step is not None:
+                thinking_text = ""
+                if isinstance(response.content, list):
+                    for block in response.content:
+                        if isinstance(block, dict) and block.get("type") == "thinking":
+                            thinking_text = block.get("thinking", "")
+                            break
+                _reasoning_step.update({
+                    "status": "done",
+                    "reasoning": thinking_text,
+                    "duration_s": _llm_duration_s,
+                })
+                _ui["agent_steps"] = list(_steps)
+                await copilotkit_emit_state(runnable_config, _ui)
+
         except asyncio.TimeoutError:
             _consecutive_timeouts += 1
             logger.warning(
@@ -998,8 +1016,11 @@ async def _run_plan_generation(
             if tool_name == "renderExtractionPlan":
                 try:
                     _last_render_tables = tool_args.get("tables")
-                    _ui["render_extraction_plan"] = tool_args
-                    await copilotkit_emit_state(runnable_config, _ui)
+                    await adispatch_custom_event(
+                        "manually_emit_tool_call",
+                        {"name": "renderExtractionPlan", "args": tool_args, "id": str(_uuid.uuid4())},
+                        config=runnable_config,
+                    )
                     messages.append(ToolMessage(content="renderExtractionPlan:ok", tool_call_id=tc["id"]))
                 except Exception as e:
                     messages.append(ToolMessage(content=f"Error: {e}", tool_call_id=tc["id"]))

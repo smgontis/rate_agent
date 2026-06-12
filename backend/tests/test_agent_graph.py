@@ -41,7 +41,7 @@ def _aws_env(monkeypatch):
     # moto-mocked bucket rather than the real one read at import time from .env.
     from src.config import config as _config
     monkeypatch.setattr(_config, "bucket_name", TEST_BUCKET)
-    monkeypatch.setattr(_config, "output_prefix", "output/")
+    monkeypatch.setattr(_config, "s3_outputs_prefix", "outputs")
 
 
 def _make_cir_document(**overrides) -> dict[str, Any]:

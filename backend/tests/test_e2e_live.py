@@ -126,7 +126,7 @@ def _aws_env(monkeypatch):
     from src.config import config as _cfg
 
     monkeypatch.setattr(_cfg, "bucket_name", TEST_BUCKET)
-    monkeypatch.setattr(_cfg, "output_prefix", "output/")
+    monkeypatch.setattr(_cfg, "s3_outputs_prefix", "outputs")
     monkeypatch.setattr(_cfg, "use_inline_pdf", True)
 
 

@@ -1,7 +1,7 @@
 """
 Central application configuration via Pydantic BaseSettings.
 
-All environment variables are validated at startup.  Missing required values
+All environment variables are validated at startup. Missing required values
 raise a clear ValidationError with remediation guidance rather than failing
 silently at the first boto3 / DB call.
 """
@@ -20,31 +20,45 @@ class AppConfig(BaseSettings):
     )
 
     # S3 — single bucket, session-folder layout
-    bucket_name: str
-    output_prefix: str = "output/"
+    bucket_name: str = "exl-genai-RateExtractionAgent"
+    s3_inputs_prefix: str = "inputs"
+    s3_outputs_prefix: str = "outputs"
 
     # Bedrock
-    bedrock_model_id: str = "us.anthropic.claude-sonnet-4-20250514-v1:0"
+    bedrock_model_id: str = "us.anthropic.claude-sonnet-4-6"
     aws_default_region: str = "us-east-1"
-
-    # MCP servers
-    pdf_mcp_url: str = "http://localhost:5001/mcp"
-    excel_mcp_url: str = "http://localhost:8017/mcp"
-    excel_files_path: str = "/data/excel"
-    # When set, a single Lambda endpoint replaces both Docker MCP servers
-    lambda_mcp_url: str = ""
 
     # Aurora / Postgres (optional — in-memory checkpointer used when absent)
     database_url: str | None = None
 
     # Feature flags
-    use_inline_pdf: bool = False
+    use_inline_pdf: bool = True
+
+    # Inline MCP server port (FastMCP runs on this port inside the backend process)
+    inline_mcp_port: int = 5100
 
     # Tunable thresholds
     drift_threshold: float = 0.3
     synthesis_threshold: int = 3
     max_corrections: int = 5
     max_llm_rounds: int = 16
+
+    # Server
+    port: int = 8123
+    cors_origins: list[str] = ["http://localhost:3000"]
+
+    # Database connection pool
+    db_pool_min_size: int = 2
+    db_pool_max_size: int = 10
+    db_pool_max_idle: float = 60.0
+
+    # S3 presigned URL TTLs (seconds)
+    presigned_put_ttl: int = 300
+    presigned_get_ttl: int = 86400
+
+    # LLM thinking budgets (tokens)
+    chat_thinking_budget: int = 5000
+    plan_thinking_budget: int = 10000
 
 
 # Module-level singleton — import `config` anywhere rather than re-reading env

@@ -76,12 +76,7 @@ async def approval_hitl_node(
                  phase=state.get("phase", ""),
                  input_summary=[f"rows:{total_rows}", f"flagged:{flagged_count}"])
 
-        # Emit render state so the frontend displays the rate table card BEFORE we interrupt.
-        # Without this the interrupt fires before the snapshot reaches the frontend,
-        # making the rate table invisible during the approval step (BUG-V2-04).
         pre_interrupt_ui: dict[str, Any] = {"phase": "review_ready"}
-        if state.get("render_extraction_plan"):
-            pre_interrupt_ui["render_extraction_plan"] = state["render_extraction_plan"]
         if state.get("agent_steps"):
             pre_interrupt_ui["agent_steps"] = state["agent_steps"]
         await copilotkit_emit_state(config, pre_interrupt_ui)
@@ -254,7 +249,7 @@ def _build_csv(cir_document: dict[str, Any]) -> tuple[bytes, str]:
 def _build_output_key(source_file: str, schema_type: str) -> str:
     base = source_file.rsplit(".", 1)[0].rsplit("/", 1)[-1]
     ts = datetime.utcnow().strftime("%Y%m%d%H%M%S")
-    return f"{config.output_prefix}{base}_{schema_type}_{ts}.csv"
+    return f"{config.s3_outputs_prefix}/{base}_{schema_type}_{ts}.csv"
 
 
 def _upload_to_s3(csv_bytes: bytes, output_key: str) -> None:
@@ -273,12 +268,6 @@ def _upload_to_s3(csv_bytes: bytes, output_key: str) -> None:
         raise RuntimeError(f"S3 put_object failed: {exc}") from exc
 
 
-def _generate_presigned_get_url(output_key: str, ttl_seconds: int = 86400) -> str:
-    import boto3
-
-    s3 = boto3.client("s3")
-    return s3.generate_presigned_url(
-        "get_object",
-        Params={"Bucket": config.bucket_name, "Key": output_key},
-        ExpiresIn=ttl_seconds,
-    )
+def _generate_presigned_get_url(output_key: str) -> str:
+    from src.agent.tools.s3 import generate_presigned_get_url
+    return generate_presigned_get_url(output_key)

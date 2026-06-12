@@ -30,6 +30,7 @@ class RunAgentInput(_RunAgentInput):
     state: _Any = None
 
 from src.agent.graph import compile_graph
+from src.agent.tools.inline_mcp_server import start_server as _start_inline_mcp
 from src.agent.tools.s3 import generate_presigned_put_url, verify_upload
 from src.config import config
 from src.db.connection import run_migrations
@@ -63,16 +64,12 @@ class _GraphProxy:
 def _validate_env() -> None:
     # AppConfig (Pydantic BaseSettings) already validates required fields at import time.
     # Log effective configuration here for operator visibility.
-    logger.info("BUCKET_NAME=%s OUTPUT_PREFIX=%s BEDROCK_MODEL_ID=%s",
-                config.bucket_name, config.output_prefix, config.bedrock_model_id)
-    if config.use_inline_pdf:
-        logger.info("USE_INLINE_PDF=true — using inline PDF parser (pdf-reader-mcp not required)")
-    else:
-        logger.warning(
-            "USE_INLINE_PDF not set — pdf-reader-mcp must be reachable at %s "
-            "or ingest_node will fail on PDFs. Set USE_INLINE_PDF=true for local dev.",
-            config.pdf_mcp_url,
-        )
+    logger.info(
+        "BUCKET_NAME=%s S3_INPUTS_PREFIX=%s S3_OUTPUTS_PREFIX=%s BEDROCK_MODEL_ID=%s",
+        config.bucket_name, config.s3_inputs_prefix, config.s3_outputs_prefix,
+        config.bedrock_model_id,
+    )
+    logger.info("Inline MCP server will run on port %d", config.inline_mcp_port)
 
 
 def _assert_routes(app: FastAPI) -> None:
@@ -85,17 +82,18 @@ async def lifespan(app: FastAPI):
     global _graph
     _validate_env()
     _assert_routes(app)
+    _start_inline_mcp(port=config.inline_mcp_port)
     database_url = config.database_url
     if database_url:
         from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
         from psycopg_pool import AsyncConnectionPool
         async with AsyncConnectionPool(
             conninfo=database_url,
-            min_size=2,
-            max_size=10,
+            min_size=config.db_pool_min_size,
+            max_size=config.db_pool_max_size,
             kwargs={"autocommit": True, "prepare_threshold": 0},
             check=AsyncConnectionPool.check_connection,
-            max_idle=60.0,
+            max_idle=config.db_pool_max_idle,
             open=False,
         ) as pool:
             await pool.open()
@@ -117,7 +115,7 @@ app = FastAPI(title="Rate Extraction Agent", version="1.0.0", lifespan=lifespan)
 app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=config.cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -347,7 +345,7 @@ async def _bootstrap_agent(s3_keys: list[str], thread_id: str) -> None:
         logger.exception("_bootstrap_agent failed for thread_id=%s", thread_id)
 
 
-_MID_FLOW_PHASES = {"parsing", "plan_generating", "plan_ready", "extracting", "review_ready"}
+_MID_FLOW_PHASES = {"parsing", "plan_generating", "extracting", "review_ready"}
 
 
 @app.post("/upload-complete")
@@ -840,4 +838,4 @@ if __name__ == "__main__":
         if hasattr(asyncio, "SelectorEventLoopPolicy"):
             asyncio.set_event_loop_policy(asyncio.SelectorEventLoopPolicy())
 
-    uvicorn.run("main:app", host="0.0.0.0", port=8123, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=config.port, reload=True)
